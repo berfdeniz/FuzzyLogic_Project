@@ -1,0 +1,130 @@
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+NOTE: exploratory analysis on the FULL dataset (n=303); no split exists yet.
+
+==============================================================================
+A. CHEST PAIN: 4-level vs 2-level coding
+==============================================================================
+ cp   n  disease  rate_%  ci95_lo  ci95_hi
+1.0  23        7    30.4     15.6     50.9
+2.0  50        9    18.0      9.8     30.8
+3.0  86       18    20.9     13.7     30.7
+4.0 144      105    72.9     65.1     79.5
+
+ cp2   n  disease  rate_%  ci95_lo  ci95_hi
+   0 159       34    21.4     15.7     28.4
+   1 144      105    72.9     65.1     79.5
+
+cp 4-level: chi2=81.82 dof=3 p=1.25e-17 CramerV=0.520 MI=0.2050 bits
+
+cp 2-level: chi2=80.82 dof=1 p=2.47e-19 CramerV=0.516 MI=0.2017 bits
+
+homogeneity among cp=1,2,3 (n=159): chi2=1.47 dof=2 p=0.479 V=0.096
+ typical(1) vs atypical+nonanginal(2,3), Fisher p=0.275
+
+information retained by 2-level: 98.4%  (loss 1.6%)
+likelihood-ratio test 4-level vs 2-level: LR=1.39, df=2, p=0.498
+AIC 4-level=339.9  AIC 2-level=337.3
+
+==============================================================================
+B. HR% (220-age) vs Tanaka (208-0.7*age) vs raw thalach
+==============================================================================
+                 mean     std     min       p5      p25   median      p75      p95      max   skew  AUC(lower=risk)  rho_age  rho_oldpeak
+thalach       149.607  22.875  71.000  108.100  133.500  153.000  166.000  181.900  202.000 -0.535            0.745   -0.392       -0.432
+HRpct_220      90.339  12.807  46.405   66.529   83.282   92.857  100.000  107.116  117.470 -0.669            0.699   -0.021       -0.351
+HRpct_Tanaka   87.986  12.584  44.072   64.344   80.383   90.800   97.084  104.758  114.571 -0.687            0.717   -0.148       -0.382
+
+HRpct_220 >= 100%: 79 rows; >= 110%: 8; < 60%: 4
+below 85% (220-age): 92 (30.4%); below 85% (Tanaka): 105 (34.7%)
+
+lowest 5 HRpct_220:
+ age  thalach  hrp  target
+67.0     71.0 46.4       1
+57.0     88.0 54.0       1
+59.0     90.0 55.9       1
+53.0     95.0 56.9       1
+60.0     96.0 60.0       0
+highest 5 HRpct_220:
+ age  thalach   hrp  target
+54.0    195.0 117.5       1
+63.0    179.0 114.0       0
+77.0    162.0 113.3       1
+52.0    190.0 113.1       0
+59.0    182.0 113.0       0
+
+hrp disease rate by band
+       count  mean
+hrp               
+<70       28  82.1
+70-84     64  67.2
+85-99    132  35.6
+>=100     79  32.9
+
+hrp_t disease rate by band
+       count  mean
+hrp_t             
+<70       33  84.8
+70-84     72  63.9
+85-99    152  33.6
+>=100     46  30.4
+
+in-sample logistic AUC (descriptive only, not model selection):
+ age+thalach      AUC=0.753 deviance=359.2 coef=[0.178, -0.931]
+ age+HRpct_220    AUC=0.751 deviance=361.0 coef=[0.51, -0.839]
+ HRpct_220 alone  AUC=0.699 deviance=376.7 coef=[-0.814]
+ thalach alone    AUC=0.745 deviance=360.9 coef=[-0.993]
+
+==============================================================================
+C. CP - EXANG ASSOCIATION
+==============================================================================
+exang  0.0  1.0  All
+cp                  
+1.0     19    4   23
+2.0     46    4   50
+3.0     75   11   86
+4.0     64   80  144
+All    204   99  303
+
+cp 4-level x exang: chi2=66.01 dof=3 p=3.05e-14 CramerV/phi=0.467
+
+cp 2-level x exang: chi2=65.32 dof=1 p=6.38e-16 CramerV/phi=0.464
+OR(exang | asymptomatic vs symptomatic) = 9.21 [5.15, 16.47]
+P(exang=1 | asym)=0.556  P(exang=1 | sympt)=0.119
+
+disease rate by cp2 x exang:
+             n  disease  rate_%
+cp2 exang                      
+0   0.0    140       28    20.0
+    1.0     19        6    31.6
+1   0.0     64       35    54.7
+    1.0     80       70    87.5
+
+I(Y;exang)=0.1391  I(Y;exang|cp2)=0.0500  I(Y;exang|cp4)=0.0514
+I(Y;cp2)=0.2017  I(Y;cp2|exang)=0.1126
+I(Y;cp4)=0.2050  I(Y;cp4|exang)=0.1173
+I(Y;cp2,exang) joint=0.2517
+
+LR test add exang to cp2: LR=18.06 p=2.14e-05
+LR test add cp2 to exang: LR=44.34 p=2.76e-11
+ OR(disease | exang) within cp2=0: 1.84 [0.52, 5.77]
+ OR(disease | exang) within cp2=1: 5.72 [2.39, 14.75]
+
+==============================================================================
+D. RULE-CELL OCCUPANCY (crisp approximation of fuzzy cells)
+==============================================================================
+2-level cp (108 cells), full n=303: non-empty=68 (63%), >=3=33, >=5=16, empty=40
+2-level cp (108 cells), expected train n~212: non-empty=68 (63%), >=3=16, >=5=8, empty=40
+4-level cp (216 cells), full n=303: non-empty=88 (41%), >=3=38, >=5=16, empty=128
+4-level cp (216 cells), expected train n~212: non-empty=88 (41%), >=3=16, >=5=9, empty=128

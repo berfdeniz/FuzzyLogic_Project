@@ -1,0 +1,54 @@
+Synthetic stability test of the LSE (consequent) step of grid ANFIS, constant consequents.
+gbell MFs on clinical universes (genfis-like init), binary inputs: zero-gradient trapmf.
+Synthetic data only; MF gradient phase not simulated; MATLAB's own LSE routine is NOT reproduced.
+50 replicates per cell; test n=2000; coverage grid = 2048 points spanning the universes.
+
+== A: [2 2 2 2 2] 32 rules, n_train=194 (params=32, params/n=0.16)
+   numerical rank deficiency: median 0, max 2;  condition number: median 6.7e+02, max 5.1e+17
+   rules with total normalized firing <0.5: median 2; <0.05: median 0;  NaN firing rows: 0
+   min-norm (SVD)              fail= 0  max|theta| med= 3.40e+01  test out[0,1]= 12.5%  grid out[0,1]= 56.9%  grid range=[-4.75e+02, 6.43e+02]  test AUC=0.726
+   normal equations            fail= 0  max|theta| med= 3.49e+01  test out[0,1]= 12.5%  grid out[0,1]= 56.9%  grid range=[-4.75e+02, 6.43e+02]  test AUC=0.725
+   recursive LSE (gamma=1e6)   fail= 0  max|theta| med= 3.29e+01  test out[0,1]= 12.4%  grid out[0,1]= 56.8%  grid range=[-1.02e+02, 2.77e+02]  test AUC=0.726
+   centered min-norm (+p0)     fail= 0  max|theta| med= 3.40e+01  test out[0,1]= 12.5%  grid out[0,1]= 56.9%  grid range=[-4.75e+02, 6.43e+02]  test AUC=0.726
+
+== A: [2 2 2 2 2] 32 rules, n_train=242 (params=32, params/n=0.13)
+   numerical rank deficiency: median 0, max 1;  condition number: median 4.8e+02, max 1.7e+17
+   rules with total normalized firing <0.5: median 1; <0.05: median 0;  NaN firing rows: 0
+   min-norm (SVD)              fail= 0  max|theta| med= 3.74e+01  test out[0,1]= 11.1%  grid out[0,1]= 53.2%  grid range=[-4.71e+03, 3.63e+03]  test AUC=0.730
+   normal equations            fail= 0  max|theta| med= 3.74e+01  test out[0,1]= 11.1%  grid out[0,1]= 53.2%  grid range=[-8.45e+03, 5.09e+03]  test AUC=0.730
+   recursive LSE (gamma=1e6)   fail= 0  max|theta| med= 3.64e+01  test out[0,1]= 11.0%  grid out[0,1]= 52.9%  grid range=[-2.95e+02, 2.38e+02]  test AUC=0.731
+   centered min-norm (+p0)     fail= 0  max|theta| med= 3.74e+01  test out[0,1]= 11.1%  grid out[0,1]= 53.0%  grid range=[-4.71e+03, 3.63e+03]  test AUC=0.730
+
+== A: [2 2 2 2 2] 32 rules, n_train=303 (params=32, params/n=0.11)
+   numerical rank deficiency: median 0, max 0;  condition number: median 3.6e+02, max 2.9e+03
+   rules with total normalized firing <0.5: median 0; <0.05: median 0;  NaN firing rows: 0
+   min-norm (SVD)              fail= 0  max|theta| med= 1.53e+01  test out[0,1]=  9.7%  grid out[0,1]= 49.1%  grid range=[-1.84e+02, 2.63e+02]  test AUC=0.744
+   normal equations            fail= 0  max|theta| med= 1.53e+01  test out[0,1]=  9.7%  grid out[0,1]= 49.1%  grid range=[-1.84e+02, 2.63e+02]  test AUC=0.744
+   recursive LSE (gamma=1e6)   fail= 0  max|theta| med= 1.53e+01  test out[0,1]=  9.7%  grid out[0,1]= 49.0%  grid range=[-1.42e+02, 2.06e+02]  test AUC=0.744
+   centered min-norm (+p0)     fail= 0  max|theta| med= 1.53e+01  test out[0,1]=  9.7%  grid out[0,1]= 49.1%  grid range=[-1.84e+02, 2.63e+02]  test AUC=0.744
+
+== B': [3 2 3 3 2] 108 rules, n_train=194 (params=108, params/n=0.56)
+   numerical rank deficiency: median 12, max 21;  condition number: median 2.6e+19, max 2.9e+20
+   rules with total normalized firing <0.5: median 64; <0.05: median 26;  NaN firing rows: 0
+   min-norm (SVD)              fail= 0  max|theta| med= 5.52e+05  test out[0,1]= 40.1%  grid out[0,1]= 92.5%  grid range=[-1.80e+07, 7.42e+07]  test AUC=0.601
+   normal equations            fail= 0  max|theta| med= 9.85e+05  test out[0,1]= 40.5%  grid out[0,1]= 93.4%  grid range=[-2.34e+07, 7.42e+07]  test AUC=0.600
+   recursive LSE (gamma=1e6)   fail= 0  max|theta| med= 2.74e+02  test out[0,1]= 28.6%  grid out[0,1]= 86.2%  grid range=[-4.04e+02, 3.71e+02]  test AUC=0.650
+   centered min-norm (+p0)     fail= 0  max|theta| med= 5.52e+05  test out[0,1]= 40.1%  grid out[0,1]= 92.6%  grid range=[-1.80e+07, 7.42e+07]  test AUC=0.601
+
+== B': [3 2 3 3 2] 108 rules, n_train=242 (params=108, params/n=0.45)
+   numerical rank deficiency: median 7, max 20;  condition number: median 1.9e+20, max 2.2e+22
+   rules with total normalized firing <0.5: median 60; <0.05: median 23;  NaN firing rows: 0
+   min-norm (SVD)              fail= 0  max|theta| med= 2.69e+05  test out[0,1]= 32.9%  grid out[0,1]= 90.3%  grid range=[-4.32e+06, 3.48e+06]  test AUC=0.630
+   normal equations            fail= 0  max|theta| med= 2.25e+06  test out[0,1]= 33.1%  grid out[0,1]= 90.9%  grid range=[-1.86e+09, 5.29e+07]  test AUC=0.630
+   recursive LSE (gamma=1e6)   fail= 0  max|theta| med= 2.55e+02  test out[0,1]= 24.6%  grid out[0,1]= 83.8%  grid range=[-4.07e+02, 3.67e+02]  test AUC=0.667
+   centered min-norm (+p0)     fail= 0  max|theta| med= 2.69e+05  test out[0,1]= 32.9%  grid out[0,1]= 90.3%  grid range=[-4.32e+06, 3.48e+06]  test AUC=0.630
+
+== B': [3 2 3 3 2] 108 rules, n_train=303 (params=108, params/n=0.36)
+   numerical rank deficiency: median 4, max 15;  condition number: median 2.9e+19, max 8.1e+21
+   rules with total normalized firing <0.5: median 55; <0.05: median 20;  NaN firing rows: 0
+   min-norm (SVD)              fail= 0  max|theta| med= 4.62e+05  test out[0,1]= 27.9%  grid out[0,1]= 88.5%  grid range=[-9.28e+07, 1.30e+08]  test AUC=0.651
+   normal equations            fail= 0  max|theta| med= 5.46e+06  test out[0,1]= 28.1%  grid out[0,1]= 88.6%  grid range=[-1.93e+08, 1.32e+08]  test AUC=0.650
+   recursive LSE (gamma=1e6)   fail= 0  max|theta| med= 2.78e+02  test out[0,1]= 20.9%  grid out[0,1]= 81.8%  grid range=[-4.68e+02, 4.47e+02]  test AUC=0.684
+   centered min-norm (+p0)     fail= 0  max|theta| med= 4.62e+05  test out[0,1]= 27.9%  grid out[0,1]= 88.5%  grid range=[-9.28e+07, 1.30e+08]  test AUC=0.651
+
+oracle AUC (true risk score) mean 0.788

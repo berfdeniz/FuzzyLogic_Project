@@ -1,0 +1,15 @@
+Synthetic Sugeno/ANFIS-like model: 1 continuous input (2 gbell MFs) + 1 binary input (2 MFs),
+4 rules, constant consequents by least squares (hybrid-style), MF params by gradient descent,
+200 epochs, central finite-difference gradients. Python re-implementation, NOT MATLAB.
+
+zero-gradient trapmf  No=[-1 -0.5 0.4 0.6]  Yes=[0.4 0.6 1.5 2]
+  max |dLoss/dparam| (binary MFs) over training: 0.00e+00
+  max |param change| (binary MFs): 0.00e+00
+  memberships after training  mu_No(0),mu_No(1) = [1. 0.]  mu_Yes(0),mu_Yes(1) = [0. 1.]
+
+default-style gbellmf No=[0.5 2 0]  Yes=[0.5 2 1]
+  max |dLoss/dparam| (binary MFs) over training: 4.16e-11
+  max |param change| (binary MFs): 1.67e-10
+  memberships after training  mu_No(0),mu_No(1) = [1.     0.0588]  mu_Yes(0),mu_Yes(1) = [0.0588 1.    ]
+
+zero-gradient design keeps binary MFs fixed and crisp: PASS

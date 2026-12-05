@@ -1,0 +1,53 @@
+PLACEHOLDER MFs (not final): crossovers age 45/60, HR% 70/85, oldpeak 1/2; Ruspini partitions;
+open outer shoulders extend to +/-1000. Model ranges: {'age': (25.0, 80.0), 'hr': (40.0, 130.0), 'op': (0.0, 6.5)}
+test grid: 130944 points, continuous inputs from range_lo-50% to range_hi+50%, incl. exact bounds,
+bounds +/- 1 ulp and all MF breakpoints; binary inputs in {0,1}.
+
+1) Per-input fuzzification (Mamdani, open shoulders)
+   age: sum(mu) in [1.000000, 1.000000], min over points of max(mu) = 0.500
+  [PASS] age: every value belongs to >=1 MF (max mu >= 0.5) and partition sums to 1
+   cp : sum(mu) in [1.000000, 1.000000], min over points of max(mu) = 1.000
+  [PASS] cp: every value belongs to >=1 MF (max mu >= 0.5) and partition sums to 1
+   hr : sum(mu) in [1.000000, 1.000000], min over points of max(mu) = 0.500
+  [PASS] hr: every value belongs to >=1 MF (max mu >= 0.5) and partition sums to 1
+   op : sum(mu) in [1.000000, 1.000000], min over points of max(mu) = 0.500
+  [PASS] op: every value belongs to >=1 MF (max mu >= 0.5) and partition sums to 1
+   ex : sum(mu) in [1.000000, 1.000000], min over points of max(mu) = 1.000
+  [PASS] ex: every value belongs to >=1 MF (max mu >= 0.5) and partition sums to 1
+
+2) Full 108-rule Mamdani (rule labels from the isotonic algorithm on synthetic data)
+   rule labels: Low=5 Medium=103 High=0
+   min over points of strongest rule firing = 0.500; no-rule-fired points = 0
+   output range on grid = [18.31, 50.00]; theoretical centroid bounds (101 sample points) = [18.31, 81.69]; NaN = 0
+  [PASS] at least one rule fires at every point (strongest firing >= 0.5)
+  [PASS] output finite and within centroid bounds everywhere
+   stress test, 20 random rule tables (all three labels): output range = [18.31, 81.69], NaN/no-rule-fired = 0, min strongest firing = 0.500
+  [PASS] random rule tables: valid output within centroid bounds everywhere
+   centroid of Low alone: 18.31 with 101 sample points vs 18.57 continuous
+   points outside model ranges: 107688; max |y(original) - y(clipped)| = 0.00e+00
+  [PASS] outside the ranges, output equals output at the range bound (no clipping needed)
+
+3) Same rules, CLOSED shoulders (outer MFs end at the range bound) - for contrast
+   no-rule-fired points: inside ranges 0, outside ranges 107688  -> MATLAB would return 50 (or error with NoRuleFiredMessage='error')
+
+4) ANFIS candidate A (32 rules; gbell on model ranges, zero-gradient trapmf binary)
+   min total raw firing = 1.34e-01; NaN/Inf outputs = 0; raw outputs outside [0,1] = 58.6% (diagnostic, reported)
+  [PASS] ANFIS A: total firing > 0 and finite output at every grid point
+
+5) Input validation (same rule for Mamdani, ANFIS and logistic regression)
+   cp=0.5 -> Mamdani cp memberships [[0.5, 0.5]] (meaningless partial value)
+   ANFIS raw firing for cp=0.5 / cp=3 / exang=-1: [1.1086, 0.0, 0.0] -> outputs [0.436, nan, nan]
+   [55.0, 0.5, 85.0, 1.0, 0.0] -> rejected: ['cp_asym not in {0,1}']
+   [55.0, 3.0, 85.0, 1.0, 0.0] -> rejected: ['cp_asym not in {0,1}']
+   [55.0, 1.0, 85.0, 1.0, -1.0] -> rejected: ['exang not in {0,1}']
+   [55.0, 1.0, nan, 1.0, 0.0] -> rejected: ['hr not finite']
+   [inf, 1.0, 85.0, 1.0, 0.0] -> rejected: ['age not finite']
+   [55.0, 0.0, 85.0, -inf, 1.0] -> rejected: ['op not finite']
+   [55.0, nan, 85.0, 1.0, 0.0] -> rejected: ['cp_asym not in {0,1}']
+  [PASS] rejects non-{0,1} binary values, NaN and +/-Inf (with reason)
+   (monotone rule table with all labels: Low=19 Medium=70 High=19)
+   finite values outside model ranges [[120.0, 1.0, 160.0, 8.0, 1.0], [-5.0, 0.0, 10.0, 0.0, 0.0], [18.0, 1.0, 150.0, 7.5, 0.0]] -> accepted: [True, True, True], Mamdani output [81.69, 18.31, 50.0] (at range bound: [81.69, 18.31, 50.0]), no-rule-fired 0
+  [PASS] finite out-of-range continuous values are accepted and give valid output
+  [PASS] input validation accepts every grid point
+
+OVERALL: PASS

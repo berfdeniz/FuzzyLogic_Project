@@ -1,0 +1,27 @@
+A) Mamdani, MATLAB trapmf/trimf formulas, age universe [25 80], oldpeak universe [0 6.5]
+   closed shoulders: outer MF ends exactly at the universe bound (c = d = 80)
+   open shoulders:   outer MF core extends far beyond the universe (c = d = 200)
+   no rule fired -> output = midpoint of output range (documented evalfis behaviour)
+
+   age   oldpeak | closed: output (no-rule-fired) | open: output | open, input clipped to universe
+     28     1.2   |   50.000  (no )             |   50.000    |   50.000
+     60     3.0   |   78.555  (no )             |   78.555    |   78.555
+     80     3.0   |   81.455  (no )             |   81.455    |   81.455
+     81     3.0   |   50.000  (YES)             |   81.455    |   81.455
+     90     3.0   |   50.000  (YES)             |   81.455    |   81.455
+     20     0.0   |   50.000  (YES)             |   18.545    |   18.545
+     60     7.0   |   50.000  (YES)             |   78.555    |   78.555
+
+   open shoulders: output for out-of-range input == output for clipped input: PASS
+
+B) ANFIS-style gbell grid (3 MFs, genfis-like init a=(hi-lo)/4, b=2) on age universe [25 80]
+   age   normalized weight of [Young, Middle, Old]
+       25  [0.941 0.055 0.004]
+       28  [0.913 0.083 0.004]
+       52  [0.053 0.895 0.053]
+       80  [0.004 0.055 0.941]
+       85  [0.003 0.031 0.967]
+      100  [0.006 0.037 0.958]
+      150  [0.072 0.195 0.733]
+      400  [0.236 0.32  0.445]
+     2000  [0.315 0.333 0.352]

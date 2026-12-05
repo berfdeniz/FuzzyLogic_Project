@@ -1,0 +1,169 @@
+
+==============================================================================
+1. SHAPE / MISSING / DUPLICATES (Cleveland processed)
+==============================================================================
+shape: (303, 15)
+missing per column:
+ ca      4
+thal    2
+rows with any missing (all 13 features): 6
+rows with any missing (scope B, 11 features): 0
+exact duplicate rows: 0
+
+==============================================================================
+2. TARGET DISTRIBUTION
+==============================================================================
+num
+0    164
+1     55
+2     36
+3     35
+4     13
+binary (num>0):
+ target
+0    164
+1    139
+
+==============================================================================
+3. CONTINUOUS VARIABLES (scope B)
+==============================================================================
+              n     mean     std       var    min     p5    p25  median    p75    p95    max   skew  shapiro_p
+age       303.0   54.439   9.039    81.697   29.0   40.0   48.0    56.0   61.0   68.0   77.0 -0.208      0.006
+trestbps  303.0  131.690  17.600   309.751   94.0  108.0  120.0   130.0  140.0  160.0  200.0  0.703      0.000
+chol      303.0  246.693  51.777  2680.849  126.0  175.1  211.0   241.0  275.0  326.9  564.0  1.130      0.000
+thalach   303.0  149.607  22.875   523.266   71.0  108.1  133.5   153.0  166.0  181.9  202.0 -0.535      0.000
+oldpeak   303.0    1.040   1.161     1.348    0.0    0.0    0.0     0.8    1.6    3.4    6.2  1.263      0.000
+
+values to check:
+ chol > 400: [417.0, 407.0, 564.0, 409.0]
+ trestbps >= 180: [180.0, 180.0, 180.0, 192.0, 200.0]
+ oldpeak == 0 share: 32.7%
+ thalach < 100: [71.0, 88.0, 90.0, 95.0, 96.0, 96.0, 97.0, 99.0]
+
+==============================================================================
+4. CATEGORICAL VARIABLES: counts and disease rate (%)
+==============================================================================
+
+sex
+       n  disease_%
+sex                
+0.0   97       25.8
+1.0  206       55.3
+
+cp
+       n  disease_%
+cp                 
+1.0   23       30.4
+2.0   50       18.0
+3.0   86       20.9
+4.0  144       72.9
+
+fbs
+       n  disease_%
+fbs                
+0.0  258       45.3
+1.0   45       48.9
+
+restecg
+           n  disease_%
+restecg                
+0.0      151       37.1
+1.0        4       75.0
+2.0      148       54.1
+
+exang
+         n  disease_%
+exang                
+0.0    204       30.9
+1.0     99       76.8
+
+slope
+         n  disease_%
+slope                
+1.0    142       25.4
+2.0    140       65.0
+3.0     21       57.1
+
+==============================================================================
+5. ASSOCIATION WITH TARGET (num>0), ranked by mutual information
+==============================================================================
+     var type  mean_y0  mean_y1  median_y0  median_y1         test      p        effect  mutual_info
+      cp  cat      NaN      NaN        NaN        NaN   Chi-square 0.0000 CramerV=0.520       0.1421
+   exang  cat      NaN      NaN        NaN        NaN   Chi-square 0.0000 CramerV=0.425       0.0964
+ oldpeak cont   0.5866   1.5741        0.2        1.4 Mann-Whitney 0.0000 AUC=0.735 (+)       0.0953
+   slope  cat      NaN      NaN        NaN        NaN   Chi-square 0.0000 CramerV=0.389       0.0779
+ thalach cont 158.3780 139.2590      161.0      142.0 Mann-Whitney 0.0000 AUC=0.745 (-)       0.0563
+     sex  cat      NaN      NaN        NaN        NaN   Chi-square 0.0000 CramerV=0.270       0.0397
+    chol cont 242.6402 251.4748      234.5      249.0 Mann-Whitney 0.0354 AUC=0.570 (+)       0.0231
+ restecg  cat      NaN      NaN        NaN        NaN   Chi-square 0.0066 CramerV=0.182       0.0167
+trestbps cont 129.2500 134.5683      130.0      130.0 Mann-Whitney 0.0260 AUC=0.574 (+)       0.0161
+     fbs  cat      NaN      NaN        NaN        NaN   Chi-square 0.7813 CramerV=0.016       0.0003
+     age cont  52.5854  56.6259       52.0       58.0 Mann-Whitney 0.0000 AUC=0.637 (+)       0.0000
+
+==============================================================================
+6. SPEARMAN CORRELATION AMONG CONTINUOUS INPUTS
+==============================================================================
+            age  trestbps   chol  thalach  oldpeak
+age       1.000     0.292  0.191   -0.392    0.260
+trestbps  0.292     1.000  0.136   -0.040    0.150
+chol      0.191     0.136  1.000   -0.038    0.034
+thalach  -0.392    -0.040 -0.038    1.000   -0.432
+oldpeak   0.260     0.150  0.034   -0.432    1.000
+
+==============================================================================
+7. DISEASE RATE BY CLINICAL BINS (descriptive only)
+==============================================================================
+
+age
+         n  disease_%
+age                  
+<45     55       25.5
+45-54   88       34.1
+55-64  119       63.0
+>=65    41       48.8
+
+trestbps
+           n  disease_%
+trestbps               
+<120      60       38.3
+120-129   75       46.7
+130-139   70       38.6
+140-159   72       51.4
+>=160     26       65.4
+
+chol
+           n  disease_%
+chol                   
+<200      49       40.8
+200-239   98       39.8
+240-299  111       52.3
+>=300     45       48.9
+
+hr_pct_pred
+               n  disease_%
+hr_pct_pred                
+<70%          28       82.1
+70-84%        64       67.2
+85-99%       132       35.6
+>=100%        79       32.9
+
+oldpeak
+          n  disease_%
+oldpeak               
+0        99       26.3
+(0,1]    81       38.3
+(1,2]    73       53.4
+>2       50       86.0
+
+==============================================================================
+8. OTHER SITES: missingness of scope-B variables (external validation check)
+==============================================================================
+
+processed.hungarian.data: n=294, complete scope-B rows=95, chol==0 rows=0, disease%=36.1
+ missing %: {'trestbps': 0.3, 'chol': 7.8, 'thalach': 0.3, 'fbs': 2.7, 'restecg': 0.3, 'exang': 0.3, 'slope': 64.6}
+
+processed.switzerland.data: n=123, complete scope-B rows=46, chol==0 rows=123, disease%=93.5
+ missing %: {'trestbps': 1.6, 'thalach': 0.8, 'oldpeak': 4.9, 'fbs': 61.0, 'restecg': 0.8, 'exang': 0.8, 'slope': 13.8}
+
+processed.va.data: n=200, complete scope-B rows=87, chol==0 rows=49, disease%=74.5
+ missing %: {'trestbps': 28.0, 'chol': 3.5, 'thalach': 26.5, 'oldpeak': 28.0, 'fbs': 3.5, 'exang': 26.5, 'slope': 51.0}

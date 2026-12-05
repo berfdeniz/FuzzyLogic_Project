@@ -1,0 +1,28 @@
+1) Hand-solvable toy cases
+   chain p~=[0.6 0.3 0.8], v=[2. 1. 1.] -> q=[0.5 0.5 0.8]  (hand: [0.5 0.5 0.8], sklearn: [0.5 0.5 0.8])
+  [PASS] chain equals hand solution and sklearn PAV
+   2x2 grid p~=[0.5 0.2 0.6 0.9] -> q=[0.35 0.35 0.6  0.9 ]  (hand: [0.35 0.35 0.6 0.9])
+  [PASS] 2x2 partial order equals hand solution
+   empty middle cell (p~=p0=0.45, v=m=2) -> q=[0.2   0.325 0.325]  (hand: [0.2 0.325 0.325])
+  [PASS] empty cell is pulled to its supported neighbour
+
+2) Full 108-cell lattice on synthetic data (placeholder MFs, NOT the final MFs)
+   cells=108, adjacency constraints=270 (expected 72+72+72+54=270)
+  [PASS] no constraint links cp=0 and cp=1 sub-lattices
+   injected violation: cell (age=High,cp=asym,hr=Low,op=High,ex=1) p~ set to 0.05 -> p*=0.8023
+  [PASS] injected violation corrected (p* >= all lower neighbours)
+   runs: 40 (20 synthetic datasets x m in {2,5}), n=240 each
+   raw p~ order violations (before isotonic), total: 3640
+   empty cells (S=0), total over runs: 64;  cells moved >0.05 by isotonic: 1140
+   max KKT residual: 1.44e-15
+   max |q - q(permuted cell order)|: 1.67e-15
+   max |q - q(cp sub-lattices solved separately)|: 1.11e-15
+   max |q_NNLS - q_SLSQP| (independent solver, 6 runs): 1.22e-08
+   p* within 1e-6 of a label threshold: 0
+  [PASS] KKT optimality conditions hold (<1e-8) -> unique global optimum
+  [PASS] solution invariant to cell ordering (<1e-8)
+  [PASS] joint solve == separate cp sub-lattice solves (<1e-8)
+  [PASS] independent solver agrees (<1e-6)
+  [PASS] labels (unrounded p*) never violate the order
+
+OVERALL: PASS
