@@ -1,0 +1,178 @@
+{
+  "adjacency_constraints": 270,
+  "cells_per_table": 108,
+  "data_file": "data/raw/processed.cleveland.data",
+  "data_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "description": "Fold-wise isotonic Mamdani rule tables; each table uses only the training records of its split",
+  "fold_fingerprints_csv_sha256": "6c5cbbbfa397c956fdfa8651825378ab2c17b017742c5094b0cc05462a13bf28",
+  "fold_log_csv": "cleveland_rule_tables_fold_log.csv",
+  "fold_log_csv_sha256": "6ef1f09f895cfdac34efc8f6e1d346a50824737e52071577c280d71401068921",
+  "fold_manifest": "data/splits/cleveland_nested_cv_manifest.json",
+  "fold_plan_csv_sha256": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "generated_by": "pipeline/make_rules.py",
+  "kkt_tolerance": 1e-08,
+  "m_candidates": [
+    0.5,
+    2.0
+  ],
+  "membership_functions": {
+    "is_final": true,
+    "name": "final v1 (age 50/70 h=5, HR% 70/85 h=5, oldpeak 1/2 h=0.5, binary crisp trapmf; open shoulders +/-1000)",
+    "sets": [
+      [
+        "age",
+        [
+          [
+            "trapmf",
+            [
+              -1000.0,
+              -1000.0,
+              45,
+              55
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              45,
+              55,
+              65,
+              75
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              65,
+              75,
+              1000.0,
+              1000.0
+            ]
+          ]
+        ]
+      ],
+      [
+        "cp_asym",
+        [
+          [
+            "trapmf",
+            [
+              -1,
+              -0.5,
+              0.4,
+              0.6
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              0.4,
+              0.6,
+              1.5,
+              2
+            ]
+          ]
+        ]
+      ],
+      [
+        "hr_pct",
+        [
+          [
+            "trapmf",
+            [
+              -1000.0,
+              -1000.0,
+              65,
+              75
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              65,
+              75,
+              80,
+              90
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              80,
+              90,
+              1000.0,
+              1000.0
+            ]
+          ]
+        ]
+      ],
+      [
+        "oldpeak",
+        [
+          [
+            "trapmf",
+            [
+              -1000.0,
+              -1000.0,
+              0.5,
+              1.5
+            ]
+          ],
+          [
+            "trimf",
+            [
+              0.5,
+              1.5,
+              2.5
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              1.5,
+              2.5,
+              1000.0,
+              1000.0
+            ]
+          ]
+        ]
+      ],
+      [
+        "exang",
+        [
+          [
+            "trapmf",
+            [
+              -1,
+              -0.5,
+              0.4,
+              0.6
+            ]
+          ],
+          [
+            "trapmf",
+            [
+              0.4,
+              0.6,
+              1.5,
+              2
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "n_tables": 612,
+  "p0": "disease prevalence of the training records of the split",
+  "rules_csv": "cleveland_rule_tables.csv",
+  "rules_csv_sha256": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2",
+  "summary_csv": "cleveland_rule_tables_summary.csv",
+  "summary_csv_sha256": "674f823cea32679f9b846df468bbfbfdca7dea53a5ac6faad9fd1fef2c69809e",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}

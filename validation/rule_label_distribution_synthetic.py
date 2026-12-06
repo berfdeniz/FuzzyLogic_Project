@@ -5,8 +5,10 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from isotonic_synthetic import cells, edges, iso_nnls, labels
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from isotonic_synthetic import cells, edges, labels
 from mf_coverage_synthetic import fuzzify, mamdani, placeholder_mamdani_mfs
+from pipeline.rules import A_FULL, EDGES, solve_isotonic
 
 
 def gen(rng, n):
@@ -17,11 +19,14 @@ def gen(rng, n):
 
 
 if __name__ == "__main__":
-    C, E = cells(), edges(cells())
+    C = cells()
+    assert edges(C) == EDGES
     spec = placeholder_mamdani_mfs(True)
     print("Synthetic only, placeholder MFs. n_train=240, test n=2000, 20 replicates per setting.")
-    print("Mamdani output depends only on the 3 rule labels; p* is not used at inference.\n")
+    print("Mamdani output depends only on the 3 rule labels; p* is not used at inference.")
+    print("Isotonic solutions are KKT-certified (nnls, exact partition fallback when nnls fails the certificate).\n")
     print(" m  | mean support S_r | labels Low/Med/High (mean) | Mamdani AUC | p* AUC (cell-level, reference) | oracle AUC")
+    fallbacks, worst = 0, 0.0
     for m in (0.5, 2, 5):
         res = []
         for r in range(20):
@@ -31,7 +36,9 @@ if __name__ == "__main__":
             mus = fuzzify(spec, X)
             W = np.stack([np.min(np.stack([mus[j][:, c[j]] for j in range(5)], 1), 1) for c in C], 1)
             S, Y = W.sum(0), (W * y[:, None]).sum(0)
-            q, _ = iso_nnls((Y + m * y.mean()) / (S + m), S + m, E)
+            q, kkt, solver = solve_isotonic((Y + m * y.mean()) / (S + m), S + m, EDGES, A_FULL)
+            fallbacks += solver != "nnls"
+            worst = max(worst, kkt)
             L = labels(q)
             yhat, _, _ = mamdani(spec, Xt, L, C)
             mt = fuzzify(spec, Xt)
@@ -41,3 +48,4 @@ if __name__ == "__main__":
                         roc_auc_score(yt, et)))
         a = np.array(res).mean(0)
         print(f" {m:<3} | {a[0]:16.2f} | {a[1]:6.1f} / {a[2]:5.1f} / {a[3]:5.1f}       | {a[4]:11.3f} | {a[5]:30.3f} | {a[6]:.3f}")
+    print(f"\nisotonic solves: 60; max KKT residual {worst:.1e}; solved by the exact fallback: {fallbacks}")

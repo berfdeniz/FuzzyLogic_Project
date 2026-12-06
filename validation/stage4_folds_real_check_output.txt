@@ -1,0 +1,29 @@
+Stage 4 check of the saved Cleveland fold plan.
+Uses record identities and class labels for the split checks only. No rule generation, no model,
+no prediction and no performance metric is computed.
+
+  [PASS] raw data file unchanged (SHA-256 equals the Stage 3 report value)  (a74b7efa387bc9d1...)
+  [PASS] fold file, fingerprint file and data file hashes match the manifest
+  [PASS] plan covers exactly the records that pass input validation  (303 records, 0 rejected)
+  [PASS] blocks: final-model block + repeats x outer folds, nothing else  (51 blocks)
+  [PASS] columns and codes well-formed
+  [PASS] every block lists every record exactly once  (n=303)
+  [PASS] final-model block: all records in training, inner folds 1..k_inner
+  [PASS] outer test folds partition the records in every repeat
+  [PASS] inner folds cover exactly the outer training set (test records: inner_fold 0)
+  [PASS] all repeats have different outer partitions
+  [PASS] training and evaluation records disjoint in every split  (306 splits)
+  [PASS] training + evaluation = all records (outer) or the outer training set (inner)
+  [PASS] outer test records never enter an inner split
+  [PASS] outer folds stratified: per-class test counts differ by at most 1  (class totals [164, 139])
+  [PASS] inner folds stratified within every training set (incl. final-model block)
+  [PASS] folds regenerate byte-identically from the recorded seeds with the installed libraries  (installed {'python': '3.11.2', 'numpy': '2.4.6', 'scipy': '1.17.1', 'scikit-learn': '1.9.1', 'pandas': '3.1.2'} vs manifest {'numpy': '2.4.6', 'pandas': '3.1.2', 'python': '3.11.2', 'scikit-learn': '1.9.1', 'scipy': '1.17.1'})
+  [PASS] the three model slots receive identical splits (306 per model)
+  [PASS] model slots' fingerprints equal the saved fingerprint file
+
+  outer folds: 50; training size 242-243, test size 60-61, positives per test fold 27-28
+  inner splits: 250; inner training size 193-195, inner validation size 48-49
+  final-model block: training size 303; inner validation size 60-61
+
+checks passed: 18/18
+OVERALL: PASS

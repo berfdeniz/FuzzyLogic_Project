@@ -1,0 +1,15 @@
+Stage 4: deterministic nested CV folds for the Cleveland data (no model, no rule generation)
+data file: data/raw/processed.cleveland.data
+SHA-256: a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8 (matches the Stage 3 report)
+records: 303; rejected by input validation: 0
+finite values outside the model ranges (kept, evaluated with open shoulders): {'age': 0, 'hr_pct': 0, 'oldpeak': 0}
+
+records in the plan: 303 (class counts [164, 139])
+design: 10 repeats x stratified 5-fold outer CV, stratified 5-fold inner CV; plus the final-model block (all records, 5 inner folds)
+base seed 20261205; 61 derived seeds listed in the manifest
+saved plan: data/splits/cleveland_nested_cv_folds.csv
+saved fingerprints: data/splits/cleveland_nested_cv_fingerprints.csv
+saved manifest: data/splits/cleveland_nested_cv_manifest.json
+fold file SHA-256: 6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db
+fingerprint file SHA-256: 6c5cbbbfa397c956fdfa8651825378ab2c17b017742c5094b0cc05462a13bf28
+library versions: {'python': '3.11.2', 'numpy': '2.4.6', 'scipy': '1.17.1', 'scikit-learn': '1.9.1', 'pandas': '3.1.2'}

@@ -1,0 +1,90 @@
+Stage 4b synthetic validation of candidate v2 membership functions (NOT FINAL).
+No real data is read. No MATLAB. Rules are generated on synthetic data only.
+
+A) Parameter table (MATLAB type and parameters; -/+1000 = open shoulder)
+  age      Genc          trapmf  [-1000 -1000 45 55]
+  age      Orta          trapmf  [45 55 65 75]
+  age      Ileri         trapmf  [65 75 1000 1000]
+  cp_asym  Semptomatik   trapmf  [-1 -0.5 0.4 0.6]
+  cp_asym  Asemptomatik  trapmf  [0.4 0.6 1.5 2]
+  hr_pct   Dusuk         trapmf  [-1000 -1000 65 75]
+  hr_pct   Azalmis       trapmf  [65 75 80 90]
+  hr_pct   Yeterli       trapmf  [80 90 1000 1000]
+  oldpeak  Normal        trapmf  [-1000 -1000 0.5 1.5]
+  oldpeak  Sinirda       trimf   [0.5 1.5 2.5]
+  oldpeak  Belirgin      trapmf  [1.5 2.5 1000 1000]
+  exang    Yok           trapmf  [-1 -0.5 0.4 0.6]
+  exang    Var           trapmf  [0.4 0.6 1.5 2]
+  [PASS] candidate equals the reported table
+  [PASS] parameters ordered a <= b <= c <= d in every set
+  [PASS] candidate is marked NOT final
+  [PASS] check_spec accepts the candidate (5 inputs, levels 3-2-3-3-2)
+  [PASS] real-data rule generation job still refuses the non-final candidate
+
+B) Continuous inputs: coverage, overlap, crossovers, cores, boundaries
+  [PASS] age: memberships in [0,1]
+  [PASS] age: sum of memberships = 1 (Ruspini)  (max dev 0.0e+00, 60015 points)
+  [PASS] age: max membership >= 0.5 everywhere
+  [PASS] age: at most 2 sets overlap, and only adjacent ones
+  [PASS] age: crossovers 50 and 70 give 0.5 / 0.5
+  [PASS] age: argmax set = crisp category (<50 / 50-70 / >70)
+  [PASS] age: membership 1 exactly on the cores ((-1000.0, 45.0), (55.0, 65.0), (75.0, 1000.0))
+  [PASS] age: two sets overlap exactly on (c-h, c+h), h = 5
+  [PASS] age: lower set non-increasing and upper set non-decreasing in x (higher-risk set: Ileri)
+  [PASS] age: at domain bounds 25 / 80 the outer set is 1
+  [PASS] age: out-of-range finite values = membership at nearest bound  (30002 points)
+  INFO age: membership sum at -1000 / +1000 = 1 / 1; at -1001 / +1001 / -1e6 / +1e6 = 0 / 0 / 0 / 0
+  [PASS] hr_pct: memberships in [0,1]
+  [PASS] hr_pct: sum of memberships = 1 (Ruspini)  (max dev 0.0e+00, 60015 points)
+  [PASS] hr_pct: max membership >= 0.5 everywhere
+  [PASS] hr_pct: at most 2 sets overlap, and only adjacent ones
+  [PASS] hr_pct: crossovers 70 and 85 give 0.5 / 0.5
+  [PASS] hr_pct: argmax set = crisp category (<70 / 70-85 / >85)
+  [PASS] hr_pct: membership 1 exactly on the cores ((-1000.0, 65.0), (75.0, 80.0), (90.0, 1000.0))
+  [PASS] hr_pct: two sets overlap exactly on (c-h, c+h), h = 5
+  [PASS] hr_pct: lower set non-increasing and upper set non-decreasing in x (higher-risk set: Dusuk)
+  [PASS] hr_pct: at domain bounds 40 / 130 the outer set is 1
+  [PASS] hr_pct: out-of-range finite values = membership at nearest bound  (30002 points)
+  INFO hr_pct: membership sum at -1000 / +1000 = 1 / 1; at -1001 / +1001 / -1e6 / +1e6 = 0 / 0 / 0 / 0
+  [PASS] oldpeak: memberships in [0,1]
+  [PASS] oldpeak: sum of memberships = 1 (Ruspini)  (max dev 0.0e+00, 60012 points)
+  [PASS] oldpeak: max membership >= 0.5 everywhere
+  [PASS] oldpeak: at most 2 sets overlap, and only adjacent ones
+  [PASS] oldpeak: crossovers 1 and 2 give 0.5 / 0.5
+  [PASS] oldpeak: argmax set = crisp category (<1 / 1-2 / >2)
+  [PASS] oldpeak: membership 1 exactly on the cores ((-1000.0, 0.5), (1.5, 1.5), (2.5, 1000.0))
+  [PASS] oldpeak: two sets overlap exactly on (c-h, c+h), h = 0.5
+  [PASS] oldpeak: lower set non-increasing and upper set non-decreasing in x (higher-risk set: Belirgin)
+  [PASS] oldpeak: at domain bounds 0 / 6.5 the outer set is 1
+  [PASS] oldpeak: out-of-range finite values = membership at nearest bound  (30002 points)
+  INFO oldpeak: membership sum at -1000 / +1000 = 1 / 1; at -1001 / +1001 / -1e6 / +1e6 = 0 / 0 / 0 / 0
+
+C) Binary inputs (cp_asym, exang): crisp trapmf
+  [PASS] cp_asym: value 0 -> (Semptomatik 1, Asemptomatik 0), value 1 -> (0, 1), exactly
+  [PASS] cp_asym: identical to the trimf [-1 0 1]/[0 1 2] form used so far at 0 and 1
+  [PASS] exang: value 0 -> (Yok 1, Var 0), value 1 -> (0, 1), exactly
+  [PASS] exang: identical to the trimf [-1 0 1]/[0 1 2] form used so far at 0 and 1
+  INFO why invalid values must be rejected: trapmf at 0.4 -> (1, 0), 0.45 -> (0.75, 0.25), 0.5 -> (0.5, 0.5), 0.55 -> (0.25, 0.75), 0.6 -> (0, 1)
+  [PASS] cp_asym: 13 invalid values rejected with a reason (0.5, 0.4, 0.6, 1e-9, 1+-1e-12, -1, 2, 3, 4, NaN, +-Inf)
+  [PASS] exang: 13 invalid values rejected with a reason (0.5, 0.4, 0.6, 1e-9, 1+-1e-12, -1, 2, 3, 4, NaN, +-Inf)
+  [PASS] valid binary 0/1 with in- and out-of-range finite continuous values are accepted
+  [PASS] non-finite continuous values are rejected
+
+D) Whole system on a full-factorial grid
+  [PASS] strongest rule firing >= 0.5 at every grid point  (161840 points)
+  [PASS] at most 8 rules fire at any point (2 x 1 x 2 x 2 x 1)
+  [PASS] points where no rule fires: 0
+
+E) Rule generation and Mamdani output on synthetic data
+  [PASS] m=0.5: KKT residual <= 1e-08  (7.1e-16, solver nnls)
+  [PASS] m=0.5: trapmf and trimf binary forms give identical rule tables
+  [PASS] m=0.5: rule table monotone in age(+), HR%(-), oldpeak(+), exang(+)
+  [PASS] m=2: KKT residual <= 1e-08  (6.9e-16, solver nnls)
+  [PASS] m=2: trapmf and trimf binary forms give identical rule tables
+  [PASS] m=2: rule table monotone in age(+), HR%(-), oldpeak(+), exang(+)
+  INFO m=2 label counts (Low/Medium/High): [14, 41, 53]
+  [PASS] Mamdani output finite at every grid point
+  [PASS] Mamdani output inside [0, 100]  (range 18.31-81.69)
+  [PASS] out-of-range points give the same output as the clipped point  (max diff 0.0e+00)
+
+58/58 checks passed

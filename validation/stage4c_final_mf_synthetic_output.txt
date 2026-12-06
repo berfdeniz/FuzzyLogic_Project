@@ -1,0 +1,101 @@
+Stage 4c synthetic validation of the FINAL membership functions and the updated input validation.
+No real data is read. No MATLAB. Rules are generated on synthetic data only.
+
+A) Final definition
+  age      Genc          trapmf  [-1000 -1000 45 55]
+  age      Orta          trapmf  [45 55 65 75]
+  age      Ileri         trapmf  [65 75 1000 1000]
+  cp_asym  Semptomatik   trapmf  [-1 -0.5 0.4 0.6]
+  cp_asym  Asemptomatik  trapmf  [0.4 0.6 1.5 2]
+  hr_pct   Dusuk         trapmf  [-1000 -1000 65 75]
+  hr_pct   Azalmis       trapmf  [65 75 80 90]
+  hr_pct   Yeterli       trapmf  [80 90 1000 1000]
+  oldpeak  Normal        trapmf  [-1000 -1000 0.5 1.5]
+  oldpeak  Sinirda       trimf   [0.5 1.5 2.5]
+  oldpeak  Belirgin      trapmf  [1.5 2.5 1000 1000]
+  exang    Yok           trapmf  [-1 -0.5 0.4 0.6]
+  exang    Var           trapmf  [0.4 0.6 1.5 2]
+  [PASS] FINAL_MF is marked final
+  [PASS] FINAL_MF equals the approved table (report 0.1)
+  [PASS] FINAL_MF sets are identical to the validated candidate v2
+  [PASS] Mamdani binary MFs = Stage 3 ANFIS binary trapmf (cp_asym and exang)
+  [PASS] parameters ordered a <= b <= c <= d
+  [PASS] check_spec accepts FINAL_MF
+  [PASS] input acceptance limit equals the open-shoulder end (1000)
+  [PASS] rule generation job accepts FINAL_MF
+  [PASS] placeholder and candidate specs are still refused
+
+B) Continuous inputs on [-1000, 1000]: coverage, overlap, crossovers, cores, boundaries
+  [PASS] age: memberships in [0,1], sum = 1 (Ruspini)  (max dev 0.0e+00, 71943 points incl. +-1000 and +-1 ulp)
+  [PASS] age: max membership >= 0.5 everywhere
+  [PASS] age: at most 2 adjacent sets overlap, exactly on (c-h, c+h)
+  [PASS] age: 0.5/0.5 at 50 and 70; argmax set = crisp category elsewhere
+  [PASS] age: membership 1 exactly on the cores
+  [PASS] age: lower set non-increasing, upper set non-decreasing
+  [PASS] age: at -1000, +1000 and just inside: outer set = 1, others 0
+  [PASS] age: values between the model range and +-1000 = membership at nearest bound  (41642 points)
+  [PASS] hr_pct: memberships in [0,1], sum = 1 (Ruspini)  (max dev 0.0e+00, 71898 points incl. +-1000 and +-1 ulp)
+  [PASS] hr_pct: max membership >= 0.5 everywhere
+  [PASS] hr_pct: at most 2 adjacent sets overlap, exactly on (c-h, c+h)
+  [PASS] hr_pct: 0.5/0.5 at 70 and 85; argmax set = crisp category elsewhere
+  [PASS] hr_pct: membership 1 exactly on the cores
+  [PASS] hr_pct: lower set non-increasing, upper set non-decreasing
+  [PASS] hr_pct: at -1000, +1000 and just inside: outer set = 1, others 0
+  [PASS] hr_pct: values between the model range and +-1000 = membership at nearest bound  (41405 points)
+  [PASS] oldpeak: memberships in [0,1], sum = 1 (Ruspini)  (max dev 0.0e+00, 72000 points incl. +-1000 and +-1 ulp)
+  [PASS] oldpeak: max membership >= 0.5 everywhere
+  [PASS] oldpeak: at most 2 adjacent sets overlap, exactly on (c-h, c+h)
+  [PASS] oldpeak: 0.5/0.5 at 1 and 2; argmax set = crisp category elsewhere
+  [PASS] oldpeak: membership 1 exactly on the cores
+  [PASS] oldpeak: lower set non-increasing, upper set non-decreasing
+  [PASS] oldpeak: at -1000, +1000 and just inside: outer set = 1, others 0
+  [PASS] oldpeak: values between the model range and +-1000 = membership at nearest bound  (41963 points)
+
+C) Input validation (shared by all models): continuous limits
+  [PASS] age: -1000, 1000 and values just inside are accepted
+  [PASS] age: values just outside (+-1 ulp), +-1000.5, +-1e6, 1e300 are rejected with reason 'outside'  (e.g. 'age outside [-1000, 1000]')
+  [PASS] age: NaN, +Inf, -Inf are rejected with reason 'not finite'
+  [PASS] age: validation does not clip or modify the data
+  [PASS] hr_pct: -1000, 1000 and values just inside are accepted
+  [PASS] hr_pct: values just outside (+-1 ulp), +-1000.5, +-1e6, 1e300 are rejected with reason 'outside'  (e.g. 'hr_pct outside [-1000, 1000]')
+  [PASS] hr_pct: NaN, +Inf, -Inf are rejected with reason 'not finite'
+  [PASS] hr_pct: validation does not clip or modify the data
+  [PASS] oldpeak: -1000, 1000 and values just inside are accepted
+  [PASS] oldpeak: values just outside (+-1 ulp), +-1000.5, +-1e6, 1e300 are rejected with reason 'outside'  (e.g. 'oldpeak outside [-1000, 1000]')
+  [PASS] oldpeak: NaN, +Inf, -Inf are rejected with reason 'not finite'
+  [PASS] oldpeak: validation does not clip or modify the data
+  [PASS] several invalid fields in one record: every reason is reported  (['age outside [-1000, 1000]', 'hr_pct not finite', 'oldpeak outside [-1000, 1000]', 'cp_asym not in {0,1}', 'exang not in {0,1}'])
+
+D) Binary inputs: crisp trapmf
+  [PASS] cp_asym: 0 -> (Semptomatik 1, Asemptomatik 0), 1 -> (0, 1), exactly
+  [PASS] exang: 0 -> (Yok 1, Var 0), 1 -> (0, 1), exactly
+  [PASS] cp_asym: 15 intermediate/invalid values rejected (0.4-0.6, 1e-9, 1+-1e-12, -1, 2-4, NaN, +-Inf)
+  [PASS] exang: 15 intermediate/invalid values rejected (0.4-0.6, 1e-9, 1+-1e-12, -1, 2-4, NaN, +-Inf)
+
+E) One validation path for Mamdani, ANFIS and logistic regression
+  rejected line 4: age outside [-1000, 1000]
+  rejected line 11: hr_pct not finite
+  rejected line 21: oldpeak outside [-1000, 1000]
+  rejected line 31: cp_asym not in {0,1}
+  rejected line 41: exang not in {0,1}
+  [PASS] rejected records are listed with line number and reason
+  [PASS] value exactly 1000 is kept (line 51)
+  [PASS] the fold plan contains only validated records
+  [PASS] the three model slots receive identical splits and the same record set
+  [PASS] rule generation refuses any training set containing a rejected record (never used silently)
+  [PASS] rule generation accepts a training set with a value exactly at 1000
+
+F) All 108 rules on valid synthetic inputs
+  [PASS] grid points all pass input validation  (93000 points)
+  [PASS] strongest rule firing >= 0.5 at every grid point; no point without a firing rule
+  [PASS] each of the 108 rules reaches firing strength 1 somewhere on the grid
+  [PASS] at each rule's core point that rule alone fires with strength 1
+  [PASS] 200,000 random valid inputs: strongest firing >= 0.5, at most 8 rules fire
+
+G) Rule generation and Mamdani output with FINAL_MF (synthetic)
+  [PASS] m=0.5: KKT <= 1e-08 and table monotone in age(+), HR%(-), oldpeak(+), exang(+)  (KKT 7.1e-16, solver nnls)
+  [PASS] m=2: KKT <= 1e-08 and table monotone in age(+), HR%(-), oldpeak(+), exang(+)  (KKT 6.9e-16, solver nnls)
+  [PASS] Mamdani output finite and inside [0, 100] on the grid  (range 18.31-81.69)
+  [PASS] output at +-1000 equals output at the model-range bound
+
+65/65 checks passed

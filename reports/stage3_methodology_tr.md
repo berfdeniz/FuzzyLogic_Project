@@ -11,6 +11,19 @@
 
 ## 0. Değişiklik günlüğü
 
+**Sürüm 4.3** (2026-12-06, onaylı güncelleme):
+- **3.1 girdi doğrulaması:** Sürekli girdilerde yalnızca −1000 ≤ x ≤ 1000 aralığındaki sonlu değerler kabul ediliyor (sınırlar dahil). Dışındakiler nedeniyle reddediliyor, kırpılmıyor. Üç model için ortak. Uygulama `pipeline/data.py`, test `validation/stage4c_final_mf_synthetic.py`. K18 buna göre güncellendi.
+- Üyelik fonksiyonlarının nihai parametreleri Aşama 4b raporunda.
+
+**Sürüm 4.2** (2026-12-06, onaylı düzeltme):
+- **Bölüm 2, kırılma noktaları:** "Kaynakları Aşama 3 raporunda verildi" cümlesi kaldırıldı, çünkü bu rapor o kaynakları içermiyordu. Yerine Aşama 4b MF gerekçelendirme belgesine yönlendirme kondu.
+
+**Sürüm 4.1** (2026-12-06, onaylı düzeltme):
+- **4.3 tablosu, m = 5 satırı:** Etiket dağılımı 9,2 / 98,8 / 0,1 yerine 9,1 / 98,9 / 0,0.
+  - Nedeni: 60 izotonik çözümden biri (m = 5, 15. tekrar) SciPy `nnls` tarafından uyarı verilmeden optimum olmayan şekilde çözülmüştü. Ayrıntılar Aşama 4 raporunda, 5.1 ve 5.2 bölümlerinde.
+  - Değişmeyenler: AUC değerleri ile m = 0,5 ve m = 2 satırları. m kararı etkilenmiyor.
+  - Betik: `validation/rule_label_distribution_synthetic.py` artık KKT ile doğrulanan çözücüyü kullanıyor.
+
 **Sürüm 4** (son hâl):
 - **m aday kümesi kesinleşti:** m ∈ {0,5, 2}, eşitlikte m = 2. O1 ve O3 seçenekleri kaldırıldı (4.3, 6.1).
 - **Girdi doğrulaması kesinleşti** ve üç modelin tamamına uygulanıyor (3):
@@ -63,7 +76,7 @@
 
 - **Duyarlılık analizinde değişenler:** cp için 4 kategori, HR% için 220 − yaş (Bölüm 9).
 - **Tanım aralıkları:** Bunlar **operasyonel model tanım aralıkları.** Klinik eşik değiller ve makalede öyle adlandırılmayacaklar. Mamdani ve ANFIS'te aynı aralıklar kullanılacak.
-- **Kırılma noktaları:** HR%'de %85, oldpeak'te 1 ve 2 mm gibi değerler kaynaklı eşik adayları. Kaynakları Aşama 3 raporunda verildi. Üyelik fonksiyonlarının kesin parametreleri henüz belirlenmedi. Kaynakla desteklenmeyen hiçbir değer "klinik eşik" olarak sunulmayacak.
+- **Kırılma noktaları:** Üyelik fonksiyonlarının kesin parametreleri bu raporda belirlenmedi. Bu raporun kaynak listesi (Bölüm 11) yalnızca HR% formülünün kaynağını (Tanaka 2001) içeriyor; kırılma noktalarının kaynağını içermiyor. Kırılma noktalarının kaynakları ve hangi parametrelerin operasyonel olduğu `reports/stage4b_mf_parameter_justification_tr.md` belgesinde ele alınıyor. Kaynakla desteklenmeyen hiçbir değer "klinik eşik" olarak sunulmayacak.
 - **Açık omuzlu dış fonksiyonlar:** Her sürekli girdinin en dış iki kümesinin parametreleri tanım aralığının çok dışına uzatılır. Örneğin İleri yaş: trapmf [55 65 1000 1000]. Bu tasarımın kapsama özellikleri 4.2'de doğrulandı.
 
 **Çıktı:**
@@ -91,9 +104,10 @@ Aynı kural **üç modelin tamamına** (Mamdani, ANFIS, lojistik regresyon) uygu
 | Girdi | Geçerli | Reddedilen (nedenle raporlanır) |
 |---|---|---|
 | cp_asym, exang | Yalnızca 0 ya da 1 | Diğer her değer (0,5, 3, −1, NaN, …) |
-| age, HR%, oldpeak | Sonlu her sayı | NaN, +Inf, −Inf |
+| age, HR%, oldpeak | Sonlu ve −1000 ≤ x ≤ 1000 (sınırlar dahil) | NaN, +Inf, −Inf; \|x\| > 1000 |
 
-- Operasyonel tanım aralıklarının **dışındaki sonlu** sürekli değerler **reddedilmez.** Açık omuzlu fonksiyonlarla değerlendirilir. Bu değerlerin sayısı ayrıca raporlanır.
+- Operasyonel tanım aralıklarının dışında kalan ama [−1000, 1000] içindeki sonlu sürekli değerler **reddedilmez.** Açık omuzlu fonksiyonlarla değerlendirilir. Bu değerlerin sayısı ayrıca raporlanır.
+- **[−1000, 1000] dışındaki değerler reddedilir** (sürüm 4.3, onaylı). Değerler kırpılmaz ya da otomatik düzeltilmez. Gerekçe: açık omuzlar ±1000'de bitiyor; bu sınırın dışında hiçbir küme üyelik almıyor ve hiçbir kural ateşlenmiyor (Aşama 4b raporu, 0.6).
 - Her veri kümesi için (Cleveland eğitim/test katları, Macaristan) reddedilen kayıt sayısı ve nedeni raporlanır. Örnek nedenler: "cp_asym 0/1 değil", "oldpeak sonlu değil".
 - Cleveland'da ve Macaristan'ın tam kayıtlarında bu kuralla reddedilen kayıt beklenmiyor (Bölüm 8.1). Kural yanlış girdiye karşı güvence sağlıyor.
 - Gerekçe (sentetik test, 4.2): Geçersiz ikili değerler Mamdani'de anlamsız ara üyelik (cp = 0,5 → 0,5 / 0,5), ANFIS'te NaN (cp = 3, exang = −1) üretiyor.
@@ -167,7 +181,7 @@ Başka fonksiyonlarla (örneğin üyelik toplamı 1 olmayan Gauss kümeleri ya d
 |---|---|---|---|---|---|
 | 0,5 | 2,71 | 18,9 / 45,0 / 44,0 | 0,731 | 0,749 | 0,777 |
 | 2 | 2,71 | 15,1 / 82,4 / 10,5 | 0,705 | 0,748 | 0,777 |
-| 5 | 2,71 | 9,2 / 98,8 / 0,1 | 0,663 | 0,747 | 0,777 |
+| 5 | 2,71 | 9,1 / 98,9 / 0,0 | 0,663 | 0,747 | 0,777 |
 
 - Hücre başına destek küçük olduğunda m = 5'te küçültme baskın geliyor. Hücrelerin büyük çoğunluğu "Orta" oluyor ve Mamdani'nin ayrım gücü düşüyor.
 - p*'ın sıralama bilgisi korunuyor. Kayıp, p*'ın üç etikete indirgenmesinden kaynaklanıyor.
@@ -383,7 +397,7 @@ MATLAB şu an kurulu değil ve şimdilik kurulmayacak. Aşağıdaki kontrollerin
 **Eşdeğerlik, kapsama ve girdi doğrulama**
 - [ ] **K16.** Aynı parametrelerle MATLAB `evalfis` ve Python tahminleri ≤ 1e-6 farkla aynı mı?
 - [ ] **K17.** Kapsama ızgarasında (aralık sınırları, ±1 ulp ve aralığın %50 dışı) NaN yok ve toplam ateşleme > 0 mı? `OutOfRangeInputValueMessage` uyarıları sayılır.
-- [ ] **K18.** Geçersiz girdiler (ikili 0,5 / 3 / −1, sürekli NaN / ±Inf) `evalfis`'e verilmeden girdi doğrulamasıyla nedenleriyle reddediliyor mu? Aralık dışı sonlu değerler kabul ediliyor mu?
+- [ ] **K18.** Geçersiz girdiler (ikili 0,5 / 3 / −1, sürekli NaN / ±Inf, \|x\| > 1000) `evalfis`'e verilmeden girdi doğrulamasıyla nedenleriyle reddediliyor mu? [−1000, 1000] içindeki aralık dışı sonlu değerler kabul ediliyor mu?
 
 **Karar kuralları**
 - K6 geçerse trapmf kullanılır. K6 başarısız, K7 geçerse F0 kullanılır. İkisi de başarısızsa F3 kullanılır.

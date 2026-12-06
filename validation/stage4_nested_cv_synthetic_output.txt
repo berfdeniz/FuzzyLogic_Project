@@ -1,0 +1,76 @@
+Stage 4 synthetic validation: nested CV infrastructure and per-fold rule generation
+Synthetic data only. Placeholder MFs (NOT final). No model is trained or evaluated.
+
+synthetic data: n=303, positives=172 (56.8%)
+
+1) Fold plan (synthetic labels)
+  [PASS] same seeds -> byte-identical fold file  (SHA-256 d7c433dc4a140ecc...)
+  [PASS] different base seed -> different folds
+  [PASS] blocks: final-model block + repeats x outer folds, nothing else  (51 blocks)
+  [PASS] columns and codes well-formed
+  [PASS] every block lists every record exactly once  (n=303)
+  [PASS] final-model block: all records in training, inner folds 1..k_inner
+  [PASS] outer test folds partition the records in every repeat
+  [PASS] inner folds cover exactly the outer training set (test records: inner_fold 0)
+  [PASS] all repeats have different outer partitions
+  [PASS] training and evaluation records disjoint in every split  (306 splits)
+  [PASS] training + evaluation = all records (outer) or the outer training set (inner)
+  [PASS] outer test records never enter an inner split
+  [PASS] outer folds stratified: per-class test counts differ by at most 1  (class totals [131, 172])
+  [PASS] inner folds stratified within every training set (incl. final-model block)
+
+2) Saving, reloading, immutability and tamper detection
+  [PASS] saved fold file reloads byte-identical
+  [PASS] saving the same folds again is accepted (no change)
+  [PASS] saving different folds over existing ones is refused
+  [PASS] edited fold file is rejected (SHA-256 mismatch)
+  [PASS] edited fold file with a re-computed hash is rejected (fingerprint mismatch)
+  [PASS] fold file bound to the data: wrong data SHA-256 is rejected
+
+3) All models use the same folds
+  [PASS] every consumer received 306 splits (final block 1+5, 50 outer, 250 inner)
+  [PASS] Mamdani rule generation, ANFIS stub and LR stub received identical splits (SHA-256 fingerprints)
+  [PASS] a consumer reading the saved file receives the same splits
+  [PASS] consumer fingerprints equal the saved fingerprint table
+
+4) Per-fold isotonic rule generation (placeholder MFs, NOT final)
+   tables: 612 = 306 training sets x m in (0.5, 2.0); 108 rules each
+  [PASS] pipeline memberships == Stage 3 validated placeholder memberships
+  [PASS] constraint set == Stage 3 validated set (270 adjacency constraints, none across cp groups)
+  [PASS] KKT optimality holds in every table (unique optimum)  (max residual 5.1e-15)
+  [PASS] p* respects every order constraint; labels from unrounded p* never violate the order  (max violation 3.8e-15, label violations 0)
+  [PASS] p0 = disease rate of that training set only; n_train = training size; v = S + m
+  [PASS] S_r and Y_r equal an explicit record-by-record loop (3 tables)  (max diff 1.8e-15)
+  [PASS] cp groups independent: joint solve == two separate cp sub-lattice solves  (max diff 4.7e-15)
+  [PASS] pipeline == Stage 3 validated nnls solver wherever nnls passes the KKT check  (611 tables, max diff 0.0e+00)
+   scipy nnls returned a non-optimal solution without any warning in 1 of 612 tables [(9, 4, 2, 2.0)]
+  [PASS] those tables were solved by the exact partition fallback: KKT holds, independent SLSQP agrees  (max |fallback - SLSQP| 7.1e-09)
+  [PASS] training-row order does not change p* or labels (102 tables)  (max diff 2.6e-15, label changes 0)
+  [PASS] re-running the whole job gives bit-identical tables
+  [PASS] rule tables exported to CSV and read back exactly (unrounded p*, 17 significant digits)
+   m=0.5: 50 outer training sets, mean labels Low/Medium/High = 9.5/24.5/74.0; mean data-supported cells (S>=3) = 27.8; mean cells moved >0.05 by isotonic = 52.0; p* within 1e-6 of a threshold = 0
+   m=2: 50 outer training sets, mean labels Low/Medium/High = 5.1/41.9/61.0; mean data-supported cells (S>=3) = 27.8; mean cells moved >0.05 by isotonic = 47.6; p* within 1e-6 of a threshold = 0
+   mean empty cells (S=0) per outer training set: 6.3
+
+5) Leakage tests: held-out records must not influence any rule table
+  [PASS] outer test records replaced (random X, flipped y): every table of that outer fold unchanged  (600/600 tables bit-identical)
+  [PASS] inner validation records replaced: that inner table unchanged  (510/510 tables bit-identical)
+  [PASS] positive control: the same change alters the outer table that trains on those records  (510/510 outer tables changed)
+  [PASS] negative control: a deliberately leaky variant (p0 from all records) is detected by the same test  (leak flagged in 50/50 outer folds)
+
+6) Edge cases and guards
+  [PASS] all-negative training set: p0 = 0, every rule Low, finite
+  [PASS] all-positive training set: p0 = 1, every rule High, finite
+  [PASS] tiny training set (n=12): empty cells get p~ = p0, KKT holds, output finite  (86 empty cells)
+  [PASS] invalid training record (cp_asym = 0.5) is refused, never used silently
+  [PASS] non-binary training label is refused
+  [PASS] cp coding: 1-3 -> 0, 4 -> 1; cp = 5 or missing -> rejected with reason  (reasons: ['cp_asym not in {0,1}'], ['cp_asym not in {0,1}'])
+  [PASS] placeholder MFs are refused for rule generation unless explicitly allowed (synthetic tests only)
+
+7) Isotonic solver robustness: 10 further synthetic datasets x 306 training sets x 2 m
+   6120 isotonic solves; nnls rejected by the KKT check in 29 (0.47%), all of them solved by the exact partition fallback
+  [PASS] every rule table passes the KKT check (nnls or exact fallback)  (max residual 3.1e-14)
+  [PASS] fallback solutions agree with independent SLSQP  (29 cases, max diff 1.5e-08)
+
+checks passed: 49/49
+OVERALL: PASS

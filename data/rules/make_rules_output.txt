@@ -1,0 +1,14 @@
+Stage 4: fold-wise isotonic rule tables on the Cleveland data (no model, no prediction, no performance)
+data file: data/raw/processed.cleveland.data  SHA-256 a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8
+fold plan: data/splits/cleveland_nested_cv_manifest.json  fold CSV SHA-256 6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db
+records: 303; rejected by input validation (finite, |x| <= 1000, binary 0/1): 0
+membership functions: FINAL_MF 'final v1 (age 50/70 h=5, HR% 70/85 h=5, oldpeak 1/2 h=0.5, binary crisp trapmf; open shoulders +/-1000)' (is_final=True)
+m candidates: (0.5, 2.0); cells per table: 108; adjacency constraints: 270
+training sets: 306; tables: 612
+data/rules/cleveland_rule_tables.csv: unchanged
+data/rules/cleveland_rule_tables_summary.csv: unchanged
+data/rules/cleveland_rule_tables_fold_log.csv: unchanged
+data/rules/cleveland_rule_tables_manifest.json: unchanged
+rules CSV SHA-256: b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2
+summary CSV SHA-256: 674f823cea32679f9b846df468bbfbfdca7dea53a5ac6faad9fd1fef2c69809e
+manifest SHA-256: 64230ef5282b914874d1d150f7993392b3b29463b50d7b697ae668ef592fcf6b

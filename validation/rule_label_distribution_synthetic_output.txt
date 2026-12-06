@@ -1,7 +1,10 @@
 Synthetic only, placeholder MFs. n_train=240, test n=2000, 20 replicates per setting.
 Mamdani output depends only on the 3 rule labels; p* is not used at inference.
+Isotonic solutions are KKT-certified (nnls, exact partition fallback when nnls fails the certificate).
 
  m  | mean support S_r | labels Low/Med/High (mean) | Mamdani AUC | p* AUC (cell-level, reference) | oracle AUC
  0.5 |             2.71 |   18.9 /  45.0 /  44.0       |       0.731 |                          0.749 | 0.777
  2   |             2.71 |   15.1 /  82.4 /  10.5       |       0.705 |                          0.748 | 0.777
- 5   |             2.71 |    9.2 /  98.8 /   0.1       |       0.663 |                          0.747 | 0.777
+ 5   |             2.71 |    9.1 /  98.9 /   0.0       |       0.663 |                          0.747 | 0.777
+
+isotonic solves: 60; max KKT residual 3.7e-15; solved by the exact fallback: 1

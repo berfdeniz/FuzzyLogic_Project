@@ -1,0 +1,400 @@
+{
+  "base_seed": 20261205,
+  "columns": {
+    "inner_fold": "0 = outer test record; 1..k_inner = inner validation fold of an outer training record",
+    "line": "1-based line number of the record in data_file",
+    "outer_fold": "0 = final-model block; 1..k_outer = outer fold whose test set this block holds out",
+    "repeat": "0 = final-model block (all records); 1..repeats = nested CV repeat",
+    "set": "train = outer training set, test = outer test fold"
+  },
+  "data_file": "data/raw/processed.cleveland.data",
+  "data_sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "description": "Repeated nested cross-validation folds shared by all models (Mamdani, ANFIS, logistic regression)",
+  "fingerprint_definition": "SHA-256 of the ASCII string of the sorted 1-based line numbers joined by ','. inner_fold 0: train = outer training set, eval = outer test fold; inner_fold j > 0: train = outer training set without inner fold j, eval = inner fold j",
+  "fingerprints_csv": "cleveland_nested_cv_fingerprints.csv",
+  "fingerprints_csv_sha256": "6c5cbbbfa397c956fdfa8651825378ab2c17b017742c5094b0cc05462a13bf28",
+  "generated_by": "pipeline/make_folds.py",
+  "k_inner": 5,
+  "k_outer": 5,
+  "n_records": 303,
+  "plan_csv": "cleveland_nested_cv_folds.csv",
+  "plan_csv_sha256": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "repeats": 10,
+  "seed_derivation": "int(numpy.random.SeedSequence(key).generate_state(1)[0]) with key [base_seed, repeat] for outer splits, [base_seed, repeat, outer_fold] for inner splits, [base_seed, 0] for the final-model block",
+  "seeds": [
+    {
+      "outer_fold": 0,
+      "repeat": 0,
+      "seed": 3203859712,
+      "use": "inner folds of the final-model block"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 1,
+      "seed": 3325930350,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 1,
+      "seed": 872692501,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 1,
+      "seed": 611412022,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 1,
+      "seed": 2116165756,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 1,
+      "seed": 1477397499,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 1,
+      "seed": 1660280304,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 2,
+      "seed": 2296728442,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 2,
+      "seed": 1677632819,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 2,
+      "seed": 1701849012,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 2,
+      "seed": 1796819062,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 2,
+      "seed": 2753050663,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 2,
+      "seed": 1933842645,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 3,
+      "seed": 3892731172,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 3,
+      "seed": 1431749095,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 3,
+      "seed": 3948244454,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 3,
+      "seed": 3720573211,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 3,
+      "seed": 4184488919,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 3,
+      "seed": 3044027095,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 4,
+      "seed": 4105702859,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 4,
+      "seed": 205781902,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 4,
+      "seed": 726899500,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 4,
+      "seed": 4262352802,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 4,
+      "seed": 2995262604,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 4,
+      "seed": 360619759,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 5,
+      "seed": 1155073184,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 5,
+      "seed": 1051096261,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 5,
+      "seed": 2384203826,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 5,
+      "seed": 1687558808,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 5,
+      "seed": 3724998540,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 5,
+      "seed": 3434785648,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 6,
+      "seed": 3367232824,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 6,
+      "seed": 1265740827,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 6,
+      "seed": 4032983343,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 6,
+      "seed": 2847957404,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 6,
+      "seed": 1797427144,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 6,
+      "seed": 2782602705,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 7,
+      "seed": 3372015956,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 7,
+      "seed": 851187059,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 7,
+      "seed": 2682086243,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 7,
+      "seed": 2199812858,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 7,
+      "seed": 1008049491,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 7,
+      "seed": 2996313061,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 8,
+      "seed": 1343407932,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 8,
+      "seed": 1006692159,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 8,
+      "seed": 1727234563,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 8,
+      "seed": 672395952,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 8,
+      "seed": 3189966562,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 8,
+      "seed": 1434100217,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 9,
+      "seed": 2637677450,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 9,
+      "seed": 1827541339,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 9,
+      "seed": 2799420841,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 9,
+      "seed": 3203604268,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 9,
+      "seed": 3768696585,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 9,
+      "seed": 2517643863,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": null,
+      "repeat": 10,
+      "seed": 1743053837,
+      "use": "outer split"
+    },
+    {
+      "outer_fold": 1,
+      "repeat": 10,
+      "seed": 3569327167,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 2,
+      "repeat": 10,
+      "seed": 2946586299,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 3,
+      "repeat": 10,
+      "seed": 3402933735,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 4,
+      "repeat": 10,
+      "seed": 1685845362,
+      "use": "inner split"
+    },
+    {
+      "outer_fold": 5,
+      "repeat": 10,
+      "seed": 4156769774,
+      "use": "inner split"
+    }
+  ],
+  "splitter": "sklearn.model_selection.StratifiedKFold(shuffle=True) for outer and inner folds",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "python": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  }
+}
