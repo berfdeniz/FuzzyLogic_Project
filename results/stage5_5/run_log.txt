@@ -1,0 +1,24 @@
+start: 2026-12-13 18:34:09 +0300
+code (SHA-256):
+6d7b5f600d332d1f34531e8bf5dd74e0e3b2780ce77b71f605c48cf3a1181e56  matlab/score_inner.m
+1833ed35d0018d3151ca35c691e2505cbb81d7a29a786c762b3afe58d5fcdd46  pipeline/run_inner.py
+frozen settings and 67 frozen files unchanged before the run
+inputs.csv: written
+complete: 24846 Mamdani scores, 24846 ANFIS scores, 510 trainings
+mamdani_inner.csv: written
+anfis_inner.csv: written
+anfis_inner_models.csv: written
+anfis_inner_diagnostics.csv: written
+matlab_info.csv: written
+MATLAB against Python, largest score difference (0-100): Mamdani 1.1e-13, ANFIS recomputed from its parameters 2.8e-12 (limit 1e-06)
+logreg_inner.csv: written
+logreg_inner_diagnostics.csv: written
+logistic regression: 255 fits converged, none separated
+rounding audit mamdani: 510 score sets, 0 gaps that would stop the run, largest merged gap 2.8e-14
+rounding audit anfis: 510 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+rounding audit logreg: 255 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+selection of 51 blocks locked: SHA-256 74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66
+frozen settings and 67 frozen files unchanged after the run
+manifest.json: written
+no error; no fold skipped; outer test folds not scored
+end: 2026-12-13 18:36:36 +0300, exit code 0

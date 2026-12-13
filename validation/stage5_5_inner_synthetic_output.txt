@@ -1,0 +1,84 @@
+Stage 5.5 tests, synthetic records only
+1. complete run, seed 51
+    frozen settings and 67 frozen files unchanged before the run
+    inputs.csv: written
+    complete: 24846 Mamdani scores, 24846 ANFIS scores, 510 trainings
+    mamdani_inner.csv: written
+    anfis_inner.csv: written
+    anfis_inner_models.csv: written
+    anfis_inner_diagnostics.csv: written
+    matlab_info.csv: written
+    MATLAB against Python, largest score difference (0-100): Mamdani 1.1e-13, ANFIS recomputed from its parameters 2.8e-12 (limit 1e-06)
+    logreg_inner.csv: written
+    logreg_inner_diagnostics.csv: written
+    logistic regression: 255 fits converged, none separated
+    rounding audit mamdani: 510 score sets, 0 gaps that would stop the run, largest merged gap 4.3e-14
+    rounding audit anfis: 510 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+    rounding audit logreg: 255 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+    selection of 51 blocks locked: SHA-256 8934809ce7044a85ab63d1eaaeaf9dedb435e69cc74003e9ff04d97bc3a0a0be
+    frozen settings and 67 frozen files unchanged after the run
+    manifest.json: written
+  [PASS] 255 inner splits, both candidates, one score per record  ([24846, 24846, 12423] scores, 147 s)
+  [PASS] record identifiers equal the fold plan in every split and candidate
+  [PASS] no outer test record among the scores, no row with inner fold 0
+  [PASS] 510 trainings, each with 50 parameters and diagnostics
+  [PASS] epochs run equal epochs requested; no warning  (rank 32-32, largest condition number 6.7e+03)
+  [PASS] training sizes equal the fold plan
+  [PASS] manifest hashes equal the files  (9 files)
+2. selection recomputed independently
+  [PASS] candidate and threshold of 51 blocks x 3 models equal a separate calculation
+  [PASS] both candidates occur (the choice is exercised)  ({'mamdani': {'2': 26, '0.5': 25}, 'anfis': {'10': 47, '50': 4}})
+3. repeated run
+  [PASS] second MATLAB run gives byte-identical files  (10 files)
+4. leakage: the label of one record is flipped, rule tables are made again
+  [PASS] mamdani: scores unchanged where the record is not in the training set  (91 splits; changed in 64 of 164 splits that train on it)
+  [PASS] anfis: scores unchanged where the record is not in the training set  (91 splits; changed in 164 of 164 splits that train on it)
+  [PASS] logreg: scores unchanged where the record is not in the training set  (91 splits; changed in 164 of 164 splits that train on it)
+  [PASS] selection unchanged in every block whose outer test fold holds the record  (10 blocks; changed in 41 of 41 others)
+5. the comparison of MATLAB and Python detects wrong files
+  [PASS] altered records: stopped for Mamdani and ANFIS
+  [PASS] altered candidates: stopped for Mamdani and ANFIS
+  [PASS] altered one score: stopped for Mamdani and ANFIS
+  [PASS] rule tables of other labels: stopped
+  [PASS] missing row: refused
+  [PASS] duplicated row: refused
+6. MATLAB problems stop the run: no score file, no selection, the split is named
+  [PASS] error in training  (stopped at: repeat 0, outer fold 0, inner fold 2 | fake:train | training failed)
+  [PASS] warning in training  (stopped at: repeat 0, outer fold 0, inner fold 2 | score_inner:warning | repeat 0, outer fold 0, inner fold 2, ANFIS 50 epochs: MATLAB warning during training: Matrix is )
+  [PASS] NaN constant  (stopped at: repeat 0, outer fold 0, inner fold 2 | fuzzy:general:errFismf_InvalidParameters | Specify membership function parameters as a numeric vector.)
+  [PASS] Inf training error  (stopped at: repeat 0, outer fold 0, inner fold 2 | score_inner:failed | repeat 0, outer fold 0, inner fold 2, ANFIS 50 epochs: training returned NaN or Inf)
+  [PASS] changed binary function  (stopped at: repeat 0, outer fold 0, inner fold 2 | score_inner:binary | repeat 0, outer fold 0, inner fold 2, ANFIS 50 epochs: a binary-input function changed during trai)
+  [PASS] missing rule table  (stopped at: repeat 0, outer fold 0, inner fold 1 |  | rule table is missing or has another rule order)
+  [PASS] table of another training set  (stopped at: repeat 0, outer fold 0, inner fold 1 |  | rule table belongs to another training set)
+7. guards
+  [PASS] NaN input refused before MATLAB starts
+  [PASS] pipeline/evaluate.py still refuses records that are not synthetic
+  [PASS] the inner-only record class refuses another source and bad input
+  [PASS] lock file: writing other content refused
+  [PASS] lock file: a changed choice is detected
+  [PASS] changed settings record and changed frozen file are detected
+  [PASS] frozen files unchanged after all tests
+8. complete run on the data set with the most rank-deficient trainings (seed 54)
+    frozen settings and 67 frozen files unchanged before the run
+    inputs.csv: written
+    complete: 24846 Mamdani scores, 24846 ANFIS scores, 510 trainings
+    mamdani_inner.csv: written
+    anfis_inner.csv: written
+    anfis_inner_models.csv: written
+    anfis_inner_diagnostics.csv: written
+    matlab_info.csv: written
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 2.1e-12 (limit 1e-06)
+    logreg_inner.csv: written
+    logreg_inner_diagnostics.csv: written
+    logistic regression: 255 fits converged, none separated
+    rounding audit mamdani: 510 score sets, 0 gaps that would stop the run, largest merged gap 5.0e-14
+    rounding audit anfis: 510 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+    rounding audit logreg: 255 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+    selection of 51 blocks locked: SHA-256 8e3c33e25ee536609d2646f8246c928034035fd5e579e0c9b8ea8f16a3edae8e
+    frozen settings and 67 frozen files unchanged after the run
+    manifest.json: written
+  [PASS] complete without a warning although some trainings are rank-deficient  (38 of 510 trainings with rank below 32, smallest 29)
+9. regression against the inner scores of the K19 analysis (file from step 5.3, optional)
+  [PASS] same ANFIS scores as in step 5.3  (24240 scores, largest difference 0.0e+00)
+
+36 of 36 checks passed

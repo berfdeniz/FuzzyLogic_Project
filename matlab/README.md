@@ -4,7 +4,7 @@
 
 Scriptler çalıştırıldıkları haliyle duruyor; başlarındaki "NOT YET EXECUTED" notu bu çalıştırmadan öncesine ait.
 
-Yalnızca sentetik veri kullanılır. Gerçek projeden okunan tek dosya fold planı; içinde kayıt numaraları var, hasta bilgisi yok.
+Kontrol scriptleri yalnızca sentetik veri kullanır. Gerçek projeden okunan tek dosya fold planı; içinde kayıt numaraları var, hasta bilgisi yok.
 
 ## Çalıştırma
 Gerekenler: MATLAB ve Fuzzy Logic Toolbox.
@@ -40,6 +40,8 @@ Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Her satırda kontrol
 | `check_anfis_training.m` | K2, K6–K15, K19 |
 
 `k19_impact.m`, K19 hatasının AUC, eşik ve sınıflara etkisini ölçen ek analizdir (`reports/stage5_3_k19_impact_tr.md`). `run_all_checks` onu çalıştırmaz.
+
+`score_inner.m` kontrol scripti değildir: Aşama 5.5'te gerçek verinin iç doğrulama skorlarını üretir ve `pipeline/run_inner.py` tarafından çağrılır (`reports/stage5_5_inner_cv_tr.md`). Dış test katlarını puanlamaz.
 
 Diğer `.m` dosyaları yardımcı fonksiyonlardır. `fixtures/` klasörünü `validation/stage5_2_matlab_fixtures_synthetic.py` üretir.
 

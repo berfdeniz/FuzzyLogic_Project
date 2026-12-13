@@ -8,8 +8,9 @@ This is an academic prototype, not a clinically validated diagnostic system.
 
 ## Status
 
-All settings of the evaluation are frozen (Stage 5.4). No model has been
-evaluated on the real data yet.
+All settings of the evaluation are frozen (Stage 5.4). The inner
+cross-validation on the Cleveland data is complete (Stage 5.5). No outer test
+fold has been scored and no performance result exists yet.
 
 - The fold plan for the Cleveland data is saved in `data/splits/`: 306 splits.
   These are 10 repeats x 5 outer folds, each with 5 inner folds, plus a
@@ -26,21 +27,25 @@ evaluated on the real data yet.
   accuracy of the ANFIS solver, 6 failed rows), which stays on record as failed.
 - The settings and the SHA-256 of 67 files were frozen before any real-data
   result: `data/freeze/stage5_settings.json`.
+- Inner cross-validation: 255 inner splits were scored for all three models. The
+  choices of m, epochs and Youden threshold for each of the 51 blocks are locked
+  in `results/stage5_5/selection_locked.json`.
 
 Not done yet:
 
-- selection of m, the number of epochs and the decision thresholds on the inner
-  folds;
-- evaluation of any model (Mamdani, ANFIS, logistic regression).
+- scoring of the outer test folds (Stage 5.6);
+- performance results and sensitivity analyses (Stage 5.7).
 
-All test results in this repository come from synthetic data, with three
+All test results in this repository come from synthetic data, with four
 exceptions:
 
 - a compatibility check of the Hungarian data, which does not use the target
   variable;
 - structural checks of the saved fold plan;
 - an independent check of the fold-wise rule tables (no prediction, no
-  performance metric).
+  performance metric);
+- the inner cross-validation of Stage 5.5 and its check (selection only, no outer
+  test prediction).
 
 ## Contents
 
@@ -52,6 +57,7 @@ exceptions:
 | `analysis/` | Exploratory data analysis from Stages 2–3 and its outputs |
 | `data/raw/` | Original UCI Heart Disease files, unmodified |
 | `matlab/` | MATLAB implementation of the fuzzy models, checks on synthetic data and their results |
+| `results/stage5_5/` | Inner validation scores, locked selections, diagnostics and hashes of Stage 5.5 |
 | `data/freeze/` | Frozen settings, file hashes and ANFIS starting points of the sensitivity analysis |
 | `data/splits/` | Saved nested cross-validation folds shared by all models, with SHA-256 manifest and per-split fingerprints |
 | `data/rules/` | Fold-wise isotonic rule tables (612 tables = 306 training sets x 2 m candidates), summary, fold log and SHA-256 manifest |
