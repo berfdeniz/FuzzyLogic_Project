@@ -1,0 +1,56 @@
+Stage 3 final review. Synthetic data only, FINAL_MF, no nested CV, no MATLAB.
+
+A) p* = argmin sum_r S_r (q_r - Y_r/S_r)^2 + m sum_r (q_r - p0)^2 under the order constraints
+  [PASS] the two objectives differ by a constant only  (max spread 5.7e-14)
+  [PASS] direct minimisation of the two-term objective gives the same p*  (max diff 9.9e-09)
+
+B) Sum of soft supports over the 108 cells relative to the number of records
+   sum_r S_r / n: mean 1.178, range 1.124-1.235; records counted more than once in total weight: 34.6%
+  [PASS] sum of S_r exceeds n, so S_r and m are soft weights, not patient counts
+
+C) Monotonicity of the Mamdani output (FINAL_MF, 20 synthetic training sets x m in {0.5, 2})
+   grid (34, 2, 37, 27, 2) = 135864 points; violation = score change > 1e-9 against the risk direction between neighbours
+   m   | operators (AND, implication) | samples | tables with a violation | pairs violating (mean) | max step | max cumulative drop
+   0.5 | min, min (approved)          |     101 | 20/20                   |                 5.17 % |     4.91 |     5.84
+   0.5 | min, min (approved)          |    1001 |  3/3                    |                 5.13 % |     4.87 |     5.80
+   0.5 | product, product (reference) |     101 | 15/20                   |                 0.02 % |     1.35 |     1.35
+         Low->High jumps between neighbouring rules (non-smooth rule base): mean 3.4, max 11
+   2   | min, min (approved)          |     101 | 20/20                   |                 1.57 % |     4.44 |     4.78
+   2   | min, min (approved)          |    1001 |  3/3                    |                 1.88 % |     4.41 |     4.74
+   2   | product, product (reference) |     101 |  0/20                   |                 0.00 % |     0.00 |     0.00
+         Low->High jumps between neighbouring rules (non-smooth rule base): mean 0.0, max 0
+  [PASS] rule tables are monotone (labels never violate the order)
+   RESULT: a monotone rule table does NOT guarantee a monotone min-max-centroid output: 40/40 tables show violations
+   Traceable example (synthetic table seed 0, m=2): age 26.7, cp_asym 0, HR% 72.5, exang 0, only oldpeak changes
+   oldpeak | score (101 samples) | score (100001 samples) | strongest firing Low / Medium / High
+      0.50 |               19.66 |                  19.92 | 0.75 / 0.00 / 0.00
+      0.75 |               28.10 |                  28.40 | 0.75 / 0.25 / 0.00
+      1.00 |               31.57 |                  31.85 | 0.50 / 0.25 / 0.00
+      1.25 |               28.10 |                  28.40 | 0.75 / 0.25 / 0.00
+      1.50 |               28.10 |                  28.40 | 0.75 / 0.25 / 0.00
+      2.00 |               36.13 |                  36.38 | 0.50 / 0.50 / 0.00
+      2.50 |               50.00 |                  50.00 | 0.00 / 0.75 / 0.00
+
+D) Out-of-range inputs, not clipped, vs the same input clipped to the model range
+   max |output(unclipped) - output(clipped)| over 400 synthetic records with one input replaced (0-100 scale)
+   input     value |  Mamdani |  ANFIS A |       LR
+   age          20 |    0.000 |   12.103 |    8.725
+   age          24 |    0.000 |    2.799 |    1.750
+   age          81 |    0.000 |    2.799 |    1.750
+   age          85 |    0.000 |   12.103 |    8.729
+   age          95 |    0.000 |   24.959 |   25.666
+   hr_pct       30 |    0.000 |   14.588 |   12.675
+   hr_pct       38 |    0.000 |    3.483 |    2.548
+   hr_pct      132 |    0.000 |    3.483 |    2.549
+   hr_pct      145 |    0.000 |   19.575 |   18.891
+   oldpeak     6.6 |    0.000 |    2.351 |    1.518
+   oldpeak       7 |    0.000 |   10.390 |    7.169
+   oldpeak       9 |    0.000 |   26.722 |   24.751
+  [PASS] Mamdani: unclipped output equals clipped output exactly
+  [PASS] published Hungarian min/max (hungarian_compat_output.txt, inputs only) lie inside the model ranges
+
+E) Ties in the Mamdani score (synthetic test sets, n=61 like an outer test fold)
+   m=0.5: distinct scores among 61 records: mean 35.9; records sharing their score with another record: 53%
+   m=2: distinct scores among 61 records: mean 22.7; records sharing their score with another record: 71%
+
+checks passed: 6/6

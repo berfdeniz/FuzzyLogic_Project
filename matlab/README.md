@@ -1,0 +1,46 @@
+# MATLAB kontrol scriptleri (Aşama 5.2 ve 5.3)
+
+**Durum:** 13 Aralık 2026'da MATLAB R2026b Update 3 ile çalıştırıldı: 85 PASS, **6 FAIL (hepsi K19)**, 30 INFO, 1 MANUAL. K19 başarısız kalıyor. Ayrıntılar: `reports/stage5_3_report_tr.md`.
+
+Scriptler çalıştırıldıkları haliyle duruyor; başlarındaki "NOT YET EXECUTED" notu bu çalıştırmadan öncesine ait.
+
+Yalnızca sentetik veri kullanılır. Gerçek projeden okunan tek dosya fold planı; içinde kayıt numaraları var, hasta bilgisi yok.
+
+## Çalıştırma
+Gerekenler: MATLAB ve Fuzzy Logic Toolbox.
+
+```matlab
+cd matlab
+R = run_all_checks;
+```
+
+Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Her satırda kontrol numarası, sonuç, ölçülen değer ve kabul ölçütü bulunur.
+
+| Sonuç | Anlamı |
+|---|---|
+| PASS / FAIL | Ölçüt sağlandı / sağlanmadı |
+| INFO | Yalnızca kayıt; kabul ölçütü yok |
+| MANUAL | Gözle kontrol edilecek (108 kuralın uygulamada görünmesi) |
+| NOT RUN | Önceki bir grupta FAIL çıktığı için çalıştırılmadı |
+
+**FAIL çıkan ilk gruptan sonra çalışma kendiliğinden durur** (MATLAB hatası ve K9 uyarıları da FAIL sayılır). Sonuç raporlanmadan devam edilmez.
+
+**K19 FAIL verirse** yuvarlama kuralı değiştirilmez. Hata düzeyi raporlanır; üç model için ortak kurala gerçek veriden önce siz karar verirsiniz.
+
+## Dosyalar
+
+| Dosya | Kontroller |
+|---|---|
+| `check_environment.m` | K1 ve uyarı yakalamanın çalıştığı |
+| `check_splits.m` | P1: 306 bölme MATLAB'da aynı okunuyor mu |
+| `check_inputs.m` | K18: girdi doğrulaması |
+| `check_mamdani.m` | M1–M6 |
+| `check_anfis_setup.m` | K3–K5 |
+| `check_anfis_equivalence.m` | K16, K17 |
+| `check_anfis_training.m` | K2, K6–K15, K19 |
+
+`k19_impact.m`, K19 hatasının AUC, eşik ve sınıflara etkisini ölçen ek analizdir (`reports/stage5_3_k19_impact_tr.md`). `run_all_checks` onu çalıştırmaz.
+
+Diğer `.m` dosyaları yardımcı fonksiyonlardır. `fixtures/` klasörünü `validation/stage5_2_matlab_fixtures_synthetic.py` üretir.
+
+`results/mamdani_synthetic_check.fis` sentetik kurallar içerir. **Makale şekilleri için kullanılmaz.**

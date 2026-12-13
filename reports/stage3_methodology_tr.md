@@ -2,7 +2,7 @@
 
 **Proje:** Heart Disease Risk Assessment Using Fuzzy Logic
 **Tarih:** 2026-12-05
-**Durum:** Aşama 3 metodoloji kararları. Gerçek veride nested CV, kural üretimi, model eğitimi ve MATLAB uygulaması **henüz yapılmadı.** Bu rapordaki test sonuçlarının hepsi **sentetik veriyle** elde edildi. Tek istisna Macaristan uyum kontrolü; orada da hedef değişken kullanılmadı.
+**Durum:** Aşama 3 metodoloji kararları. Fold planı ve gerçek veride kural tabloları Aşama 4'te üretildi. Model eğitimi, performans değerlendirmesi ve MATLAB uygulaması **henüz yapılmadı.** Bu rapordaki test sonuçlarının hepsi **sentetik veriyle** elde edildi. Tek istisna Macaristan uyum kontrolü; orada da hedef değişken kullanılmadı.
 **Not:** Bu çalışma belgesi Türkçedir. Makale İngilizce yazılacak.
 
 İşaretler: ✅ kesinleşmiş karar · ⏳ MATLAB doğrulamasına bağlı
@@ -10,6 +10,15 @@
 ---
 
 ## 0. Değişiklik günlüğü
+
+**Sürüm 4.5** (2026-12-13, onaylı düzeltme; model kararı değişmedi):
+- **5.2, 108 kurallı ANFIS (B′):** Çıkarma gerekçesi tanımlanabilirlik, veri desteği ve sayısal kararsızlık (rank eksikliği) olarak yeniden yazıldı. [0, 1] dışı tahminler gerekçeden çıkarıldı.
+
+**Sürüm 4.4** (2026-12-13, onaylı düzeltme; metodoloji değişmedi):
+- **Durum satırı:** Fold planı ve kural tablolarının Aşama 4'te üretildiği yazıldı.
+- **Bölüm 1, hedef:** "≥ %50" ifadesi UCI belgesindeki tanımla değiştirildi.
+- **Bölüm 2, çıktı aralığı:** `NumSamplePoints` varsayılanı (101) MathWorks belgesinden eklendi. MATLAB ölçümü (M3) hâlâ bekleniyor.
+- **Bölüm 11:** Nadeau & Bengio (2003) DOI'si doğrulandı ve kaynak doğrulananlar listesine taşındı.
 
 **Sürüm 4.3** (2026-12-06, onaylı güncelleme):
 - **3.1 girdi doğrulaması:** Sürekli girdilerde yalnızca −1000 ≤ x ≤ 1000 aralığındaki sonlu değerler kabul ediliyor (sınırlar dahil). Dışındakiler nedeniyle reddediliyor, kırpılmıyor. Üç model için ortak. Uygulama `pipeline/data.py`, test `validation/stage4c_final_mf_synthetic.py`. K18 buna göre güncellendi.
@@ -60,7 +69,7 @@
 |---|---|
 | Kapsam | Tetkik öncesi, yorumlanabilir risk değerlendirmesi. İnvaziv olmayan, anjiyografi öncesi (seviye B). ca ve thal kapsam dışında |
 | Ana veri | UCI Cleveland, `processed.cleveland.data` (303 kayıt, SHA-256 `a74b7efa…427c8`) |
-| Hedef | num > 0, yani anjiyografik darlık ≥ %50 (ikili) |
+| Hedef | num > 0 (ikili). UCI belgesinde 0: < %50, 1: > %50 çap daralması |
 | Dış veri | UCI Macaristan. Sadece taşınabilirlik testi için (Bölüm 8) |
 | Türkiye | Sadece literatür ve tartışma bölümlerinde yer alacak. Çalışma Türk hastalarda geliştirilmiş ya da doğrulanmış gibi sunulmayacak |
 
@@ -88,7 +97,7 @@
   - Centroid, aggregate edilmiş kümenin ağırlık merkezidir. Bu yüzden en düşük değeri yalnızca Düşük kümesinin tam ateşlendiği durumda, en yüksek değeri yalnızca Yüksek kümesinin tam ateşlendiği durumda alır.
   - Sürekli integralle bu sınırlar 18,57–81,43. Önceki raporlardaki "18,6–81,4" bu değerin yuvarlanmış hali.
   - Python'da 101 eşit aralıklı örnek noktasıyla **yaklaşık 18,31–81,69.**
-  - MATLAB'ın varsayılan örnekleme sayısı henüz doğrulanmadı. Bu aralık doğrulanana kadar **kesin bir MATLAB sonucu olarak sunulmayacak** (M3). Python uygulaması doğrulanan MATLAB örneklemesine uydurulacak.
+  - MathWorks belgesine göre varsayılan örnekleme sayısı 101. MATLAB'da ölçülmesi bekleniyor (M3). Bu aralık doğrulanana kadar **kesin bir MATLAB sonucu olarak sunulmayacak** (M3). Python uygulaması doğrulanan MATLAB örneklemesine uydurulacak.
   - Sonuç olarak skorlar 0 ya da 100'e ulaşmaz. Makalede bu açıkça yazılacak.
 
 ## 3. Ana model: Mamdani FIS ✅
@@ -201,7 +210,7 @@ Aynı 5 girdi, cezasız, ayar yok. Aynı girdi doğrulaması uygulanır.
 - Başlangıç fonksiyonları model tanım aralıklarına yerleştirilir.
 - İki aday var: epoch ∈ {10, 50}. Seçim **sadece iç CV'de** yapılır. Eşitlik durumunda (AUC farkı < 0,005) 10 seçilir.
 
-**B′ hakkında makalede kullanılacak ifade:** "Mamdani ile aynı ayrıntı düzeyindeki 108 kurallı ANFIS yapısı (B′), sentetik doğrulama deneylerinde sayısal kararsızlık belirtileri gösterdiği için ana aday olarak seçilmemiştir: rank eksikliği, çok yüksek koşul sayısı ve [0, 1] dışında tahminler. Bu bulgu gerçek veride test edilmemiştir. B′'nin gerçek veride nasıl davranacağına ilişkin bir sonuç ileri sürülmemektedir."
+**B′ hakkında makalede kullanılacak ifade** (sürüm 4.5): "Mamdani ile aynı ayrıntı düzeyindeki 108 kurallı ANFIS yapısı (B′) üç nedenle kapsam dışında bırakılmıştır. Birincisi, sonuç parametreleri bu veriyle tek olarak belirlenemiyor (tanımlanabilirlik sorunu). İkincisi, veri desteği yetersiz: ikili girdiler 108 sabiti 27'lik dört bloğa ayırıyor ve bloklardan birinde 303 Cleveland kaydının yalnızca 19'u var. Üçüncüsü, benzer boyuttaki sentetik verilerde rank eksikliği ve çok yüksek koşul sayıları, yani sayısal kararsızlık görülmüştür. B′ gerçek veride değerlendirilmemiştir ve tahmin performansı hakkında bir sonuç ileri sürülmemektedir."
 
 **A modeli hakkında:** A'nın gerçek veride başarılı olacağı **henüz gösterilmedi.** Sentetik testte de bazı sınırlılıklar görüldü:
 - Test tahminlerinin %10–12'si [0, 1] dışında.
@@ -218,6 +227,8 @@ Bunlar MATLAB'da (10.1) ve gerçek veride her dış katta izlenecek (6.3).
 | [0, 1] dışında kalan test tahminleri | %10–12 | %28–40 |
 | Test AUC | 0,73–0,74 | 0,60–0,65 |
 | NaN / Inf | 0 | 0 |
+
+B′'nin çıkarılma gerekçesi rank eksikliği ve koşul sayısı satırlarına dayanıyor. [0, 1] dışı tahmin ve AUC satırları yalnızca tanı amaçlı; gerekçe değil.
 
 Bu testin sınırlılıkları: sentetik veri, gradyan aşaması simüle edilmedi, MATLAB'ın en küçük kareler yöntemi ve başlangıç formülü bilinmiyor.
 
@@ -418,11 +429,11 @@ MATLAB şu an kurulu değil ve şimdilik kurulmayacak. Aşağıdaki kontrollerin
 - Bates, Hastie & Tibshirani (2023), JASA, doi:10.1080/01621459.2023.2197686
 - DeLong ve ark. (1988), Biometrics 44(3):837–845, doi:10.2307/2531595
 - Tanaka ve ark. (2001), JACC 37(1):153–156, doi:10.1016/S0735-1097(00)01054-8
+- Nadeau & Bengio (2003), Machine Learning 52(3):239–281, doi:10.1023/A:1024068626366
 - MathWorks R2026b belgeleri: [evalfisOptions](https://www.mathworks.com/help/fuzzy/fuzzy.evalfis.evalfisoptions.html), [evalfis](https://www.mathworks.com/help/fuzzy/mamfis.evalfis.html), [trapmf](https://www.mathworks.com/help/fuzzy/trapmf.html), [trimf](https://www.mathworks.com/help/fuzzy/trimf.html), [fisvar](https://www.mathworks.com/help/fuzzy/fisvar.html), [genfisOptions](https://www.mathworks.com/help/fuzzy/genfisoptions.html), [anfis](https://www.mathworks.com/help/fuzzy/anfis.html), [anfisOptions](https://www.mathworks.com/help/fuzzy/anfisoptions.html), [tunefis](https://www.mathworks.com/help/fuzzy/tunefis.html)
 
 **Doğrulanamayanlar:**
-- Nadeau & Bengio (2003), Machine Learning 52(3). Dergi DOI'si doğrulanamadı.
-- MATLAB'ın ANFIS'te kullandığı en küçük kareler yöntemi, `genfis` gbell başlangıç formülü ve `NumSamplePoints` varsayılanı. Bunlar MATLAB'da doğrulanacak.
+- MATLAB'ın ANFIS'te kullandığı en küçük kareler yöntemi ve `genfis` gbell başlangıç formülü. Bunlar MATLAB'da doğrulanacak.
 
 ## 12. Doğrulama dosyaları
 Hepsi sentetik veriyle çalışıyor. Tek istisna `hungarian_compat.py`: Macaristan verisini kullanıyor, ama hedef değişkene hiç dokunmuyor. Her scriptin çıktısı aynı klasörde `*_output.txt` dosyasında.

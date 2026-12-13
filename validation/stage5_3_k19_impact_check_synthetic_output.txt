@@ -1,0 +1,69 @@
+1. Independent check of the MATLAB tables
+ [PASS] 1000 outer blocks: 10 synthetic data sets x 2 epoch settings x 50 blocks
+ [PASS] 6000 trained models
+ [PASS] every test record once per repeat
+ [PASS] inner_auc_matlab: Python equals MATLAB  (max difference 6.7e-16)
+ [PASS] threshold_matlab: Python equals MATLAB  (max difference 0.0e+00)
+ [PASS] auc_matlab: Python equals MATLAB  (max difference 6.7e-16)
+ [PASS] accuracy_matlab: Python equals MATLAB  (max difference 4.4e-16)
+ [PASS] inner_auc_expected: Python equals MATLAB  (max difference 6.7e-16)
+ [PASS] threshold_expected: Python equals MATLAB  (max difference 0.0e+00)
+ [PASS] auc_expected: Python equals MATLAB  (max difference 5.6e-16)
+ [PASS] accuracy_expected: Python equals MATLAB  (max difference 4.4e-16)
+ [PASS] n_test: Python equals MATLAB  (max difference 0.0e+00)
+ [PASS] changed_at_matlab_threshold: Python equals MATLAB  (max difference 0.0e+00)
+ [PASS] changed_at_expected_threshold: Python equals MATLAB  (max difference 0.0e+00)
+ [PASS] changed_at_own_thresholds: Python equals MATLAB  (max difference 0.0e+00)
+ [PASS] max_diff: Python equals MATLAB  (max difference 4.1e-12)
+
+2. Effect in the simulated nested CV (MATLAB minus expected; scores 0-100)
+ normal 10 epochs: AUC mean 0.7612 / 0.7605, mean difference +0.00065; |difference| median 0.00000, 95% 0.0057, max 0.0433; identical in 186 of 250
+        threshold |difference| median 0.00033, 95% 1.5, max 26.1; above 1 point in 17 blocks
+        classes changed, same (MATLAB) threshold 15 of 15150 (0.10%), max per block 3; expected threshold 15; own thresholds 70 (0.46%)
+        accuracy 0.6933 / 0.6927
+ normal 50 epochs: AUC mean 0.7621 / 0.7616, mean difference +0.00050; |difference| median 0.00000, 95% 0.0028, max 0.0487; identical in 210 of 250
+        threshold |difference| median 0.00031, 95% 3.2, max 17; above 1 point in 23 blocks
+        classes changed, same (MATLAB) threshold 4 of 15150 (0.03%), max per block 2; expected threshold 4; own thresholds 59 (0.39%)
+        accuracy 0.6964 / 0.6964
+ one    10 epochs: AUC mean 0.8049 / 0.8049, mean difference +0.00000; |difference| median 0.00000, 95% 0.0000, max 0.0011; identical in 211 of 250
+        threshold |difference| median 0.00018, 95% 0.0081, max 0.557; above 1 point in 0 blocks
+        classes changed, same (MATLAB) threshold 0 of 15150 (0.00%), max per block 0; expected threshold 0; own thresholds 0 (0.00%)
+        accuracy 0.7247 / 0.7247
+ one    50 epochs: AUC mean 0.8056 / 0.8056, mean difference -0.00001; |difference| median 0.00000, 95% 0.0000, max 0.0011; identical in 198 of 250
+        threshold |difference| median 0.00021, 95% 0.017, max 21.4; above 1 point in 1 blocks
+        classes changed, same (MATLAB) threshold 0 of 15150 (0.00%), max per block 0; expected threshold 0; own thresholds 17 (0.11%)
+        accuracy 0.7268 / 0.7270
+
+3. Score deviation per test record (0-100)
+ normal 10 epochs: median 1.1e-04, 95% 0.049, 99% 8.74, max 4.19e+03; above 1 point 2.13%, above 10 0.94%; outside 0-100: 9.3% / 9.4%; more than 100 points outside: 163 / 184; score range -1193 to 2117 / -2.95e+03 to 4.68e+03
+ normal 50 epochs: median 9.2e-05, 95% 0.027, 99% 3.38, max 3.62e+03; above 1 point 1.58%, above 10 0.65%; outside 0-100: 9.7% / 9.8%; more than 100 points outside: 120 / 133; score range -779 to 1543 / -2.54e+03 to 4.37e+03
+ one    10 epochs: median 1.0e-04, 95% 0.006, 99% 0.05, max 4.55; above 1 point 0.04%, above 10 0.00%; outside 0-100: 11.4% / 10.9%; more than 100 points outside: 73 / 73; score range -1190 to 413 / -1.19e+03 to 414
+ one    50 epochs: median 8.4e-05, 95% 0.004, 99% 0.03, max 1.57; above 1 point 0.03%, above 10 0.00%; outside 0-100: 11.7% / 11.2%; more than 100 points outside: 38 / 38; score range -768 to 335 / -770 to 335
+
+4. Epoch choice (10 or 50, margin 0.005)
+ normal: a different epoch number is chosen in 23 of 250 blocks; 50 epochs chosen by MATLAB scores in 62
+ one   : a different epoch number is chosen in 2 of 250 blocks; 50 epochs chosen by MATLAB scores in 58
+
+   Whole pipeline: each version uses its own epoch number, threshold and scores
+ normal: AUC mean 0.7611 / 0.7603; |difference| per block 95% 0.0099, max 0.0433; threshold |difference| 95% 7.89, max 26.1; classes changed 149 of 15150 (0.98%), max per block 12
+ one   : AUC mean 0.8045 / 0.8045; |difference| per block 95% 0.0000, max 0.0077; threshold |difference| 95% 0.01, max 1.7; classes changed 1 of 15150 (0.01%), max per block 1
+ mean over the 50 blocks (the quantity a paper would report), 10 data sets: largest AUC difference 0.0019, largest accuracy difference 0.0033
+
+   Where the large AUC differences come from (fixed epoch number)
+   outer model: rank below 32 (expected score not unique): 0 blocks
+   outer model: rank 32, condition above 1e4: 14 blocks, |AUC difference| max 0.0487, above 0.005 in 5; classes changed at the same threshold 10
+   outer model: rank 32, condition up to 1e4: 986 blocks, |AUC difference| max 0.0312, above 0.005 in 22; classes changed at the same threshold 9
+   models with rank below 32 by kind and training stage: {('normal', True): 58, ('one', True): 58}
+
+5. Systems and shrinkage formula (6000 trained models)
+ rank below 32: 116; condition number median 1.02e+03, 95% 2.09e+04, max 1.47e+16
+ largest score gap between MATLAB and the formula with lambda 1e-6: 5.11e-07; MATLAB constants smaller in norm: 6000 of 6000
+ Spearman correlation between condition number and largest deviation: 0.50
+   condition 0 to 1000: 2980 models, largest deviation median 0.0494, max 83.9
+   condition 1000 to 10000: 2523 models, largest deviation median 0.449, max 4.31e+03
+   condition 10000 to inf: 497 models, largest deviation median 1.3, max 2.44e+05
+
+6. Rounding audit of the pipeline (it stops if scores closer than 1e-8 stay different)
+ score sets that would stop the run: MATLAB 0, expected 47 of 6000
+
+ALL CHECKS PASSED

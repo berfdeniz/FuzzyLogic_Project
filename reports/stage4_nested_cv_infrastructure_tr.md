@@ -152,7 +152,7 @@
   - p* (17 anlamlı basamak, yuvarlanmamış) ve etiket.
   - İşaretler: veri destekli (S ≥ 3), |p̃ − p*| > 0,05, eşiğe 1e-6'dan yakın.
   - KKT kalıntısı ve kullanılan çözücü.
-- **Gerçek veri:** Bu aşamada çalıştırılmadı. Gerekçeler:
+- **Gerçek veri:** İlk aşamada çalıştırılmadı, 2026-12-06'da yapıldı (Bölüm 9). İlk aşamada çalıştırılmamasının gerekçeleri:
   1. Üyelik fonksiyonlarının kesin parametreleri henüz belirlenmedi (Aşama 3 raporu, Bölüm 2). Yer tutucu fonksiyonlarla üretilecek kural tabloları nihai modelde kullanılamaz.
   2. MF kararından önce gerçek verideki hücre ve etiket örüntülerini görmek MF seçimini etkileyebilir. Bu, tasarım düzeyinde sızıntı riski demek.
 
@@ -190,7 +190,7 @@
   - Düzeltilmiş sonuçta m = 5 satırının etiketleri 9,1 / 98,9 / 0,0. Raporda 9,2 / 98,8 / 0,1 yazıyor.
   - Mamdani AUC (0,663) ve p* AUC (0,747) değişmedi.
   - m = 0,5 ve m = 2 satırları birebir aynı. **m kararı etkilenmiyor.**
-- Aşama 3 raporu ve betikleri değiştirilmedi. Onay verirseniz tablo düzeltilecek ve betiğe KKT kontrolü eklenecek.
+- Düzeltme 2026-12-06'da onaylandı ve uygulandı: Aşama 3 raporunun 4.3 tablosu güncellendi, betik KKT ile doğrulanan çözücüyü kullanıyor.
 
 ## 6. Testler ve sonuçlar
 

@@ -8,7 +8,8 @@ This is an academic prototype, not a clinically validated diagnostic system.
 
 ## Status
 
-The study is at the end of Stage 4 (nested cross-validation infrastructure).
+All settings of the evaluation are frozen (Stage 5.4). No model has been
+evaluated on the real data yet.
 
 - The fold plan for the Cleveland data is saved in `data/splits/`: 306 splits.
   These are 10 repeats x 5 outer folds, each with 5 inner folds, plus a
@@ -21,14 +22,16 @@ The study is at the end of Stage 4 (nested cross-validation infrastructure).
   - 66,096 cell rows.
 - The tables were checked independently: 25/25 checks passed.
 
+- The MATLAB checks were run on synthetic data only. All passed except K19 (the
+  accuracy of the ANFIS solver, 6 failed rows), which stays on record as failed.
+- The settings and the SHA-256 of 67 files were frozen before any real-data
+  result: `data/freeze/stage5_settings.json`.
+
 Not done yet:
 
-- selection of m and of the decision threshold;
-- training and evaluation of any model (Mamdani, ANFIS, logistic regression);
-- any MATLAB work.
-
-The next stage is the selection of m on the inner folds, followed by the
-evaluation.
+- selection of m, the number of epochs and the decision thresholds on the inner
+  folds;
+- evaluation of any model (Mamdani, ANFIS, logistic regression).
 
 All test results in this repository come from synthetic data, with three
 exceptions:
@@ -48,6 +51,8 @@ exceptions:
 | `validation/` | Validation scripts and their saved outputs (`*_output.txt`) |
 | `analysis/` | Exploratory data analysis from Stages 2–3 and its outputs |
 | `data/raw/` | Original UCI Heart Disease files, unmodified |
+| `matlab/` | MATLAB implementation of the fuzzy models, checks on synthetic data and their results |
+| `data/freeze/` | Frozen settings, file hashes and ANFIS starting points of the sensitivity analysis |
 | `data/splits/` | Saved nested cross-validation folds shared by all models, with SHA-256 manifest and per-split fingerprints |
 | `data/rules/` | Fold-wise isotonic rule tables (612 tables = 306 training sets x 2 m candidates), summary, fold log and SHA-256 manifest |
 
@@ -61,6 +66,7 @@ python -I validation/hungarian_compat.py data/raw
 python -I analysis/stage2_eda.py data/raw
 python -I pipeline/make_folds.py
 python -I pipeline/make_rules.py
+python -I pipeline/make_freeze.py
 ```
 
 `pipeline/make_folds.py` and `pipeline/make_rules.py` never overwrite saved
