@@ -1,0 +1,61 @@
+Stage 5.7 package 2: matlab/score_mamdani.m and analysis C with MATLAB, synthetic records only
+  [PASS] 67 frozen files unchanged before the run
+1. faulty inputs: MATLAB must stop, name the reason and leave no score file
+  [PASS] correct input for comparison: complete  (complete: 2 jobs, 98 scores, operator prod)
+  [PASS] outcome column handed over  (stopped at: reading the files; the input file must hold the line numbers and the five inputs only)
+  [PASS] job of the final-model block  (stopped at: reading the files; the final-model block is not scored)
+  [PASS] inner and outer jobs in one call  (stopped at: reading the files; inner and outer jobs must not be mixed)
+  [PASS] one job twice  (stopped at: reading the files; a job is listed twice)
+  [PASS] one outer test fold twice with different m  (stopped at: reading the files; an outer test fold is listed twice)
+  [PASS] one rule missing  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; rule table is missing or has another rule order)
+  [PASS] another rule order  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; rule table is missing or has another rule order)
+  [PASS] rule table of another training set  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; rule table belongs to another training set)
+  [PASS] output label 4  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; MATLAB:validators:mustBeMember Invalid argument at position 1. Value      2     2     2   )
+  [PASS] age 2000  (stopped at: reading the files; records rejected by input validation)
+  [PASS] one record missing  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; split is missing or refers to records that are not in the data)
+  [PASS] unknown operator  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; MATLAB:validators:mustBeMember Invalid argument at position 2. Value      "max" must be a )
+2. a real MATLAB warning (a column name that readtable has to change)
+  [PASS] score_mamdani.m stops  (stopped at: reading the files; score_mamdani:warning MATLAB warning: MATLAB:table:ModifiedAndSavedVarnames Column headers from the file were modified t)
+  [PASS] score_grid.m of package 1 stops  (stopped at: table 1; score_grid:warning MATLAB warning: MATLAB:table:ModifiedAndSavedVarnames Column headers from the file were modified to m)
+3. complete analysis C with MATLAB
+    frozen settings and 67 frozen files unchanged before the run
+    16 files of the outer test and 61 files of package 1 unchanged; same rule tables, folds and lock file
+    1. monotonicity on the artificial grid (no record)
+    complete: 51 tables, 135864 grid points, operator prod
+    B: 51 tables; MATLAB against Python, largest score difference 9.2e-14 (limit 1e-06)
+    C_monotonicity_tables.csv: written
+    C_monotonicity_summary.csv: written
+    C_grid_axes.csv: written
+    C_grid_scores: raw scores of 51 tables written and read back, 55,432,512 bytes
+    2. inner folds
+    complete: 500 jobs, 24240 scores, operator prod
+    inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+    C_inner_scores.csv: written
+    selection_locked.json: written
+    selection of 50 blocks locked before any outer score: SHA-256 b791ff02a1f515115a57a3f233931c5247c6be4b01a1cfa67fd164ecf46363e7
+    3. outer test folds, once
+    complete: 50 jobs, 3030 scores, operator prod
+    outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 7.1e-14 (limit 1e-06); no gap that would stop the rounding
+    C_outer_scores.csv: written
+    4. measures
+    C_folds.csv: written
+    C_auc_difference.csv: written
+    C_predictions.csv: written
+    C_category_changes.json: written
+    frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+    manifest.json: written
+  [PASS] complete, MATLAB and toolbox version of the freeze  (755 s)
+  [PASS] MATLAB against Python at most 1e-6: grid, inner scores, outer scores  (9.24e-14, 9.95e-14, 7.11e-14)
+  [PASS] all 550 score sets against a separately written product inference  (largest difference 1.14e-13)
+  [PASS] no NaN or Inf, scores from 0 to 100  (24,240 inner and 3,030 outer scores)
+4. the same analysis with the Python stand-ins, and a second MATLAB run of the score sets
+  [PASS] same m and threshold in 50 blocks
+  [PASS] byte-identical measures  (C_folds.csv, C_auc_difference.csv, C_predictions.csv, C_category_changes.json)
+  [PASS] same violating pairs, step and drop in 51 tables
+  [PASS] second MATLAB run, inner scores: identical file
+  [PASS] second MATLAB run, outer scores: identical file
+5. after the run
+  [PASS] 67 frozen files unchanged; no real result of package 2 exists
+  [PASS] stored results of package 1 unchanged
+
+all 27 checks passed
