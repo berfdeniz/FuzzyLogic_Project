@@ -1,7 +1,7 @@
 # Aşama 5 Planı: Model Uygulaması ve Nested CV Değerlendirmesi
 
 **Tarih:** 2026-12-13
-**Durum:** Plan onaylandı. 5.1 ve 5.2 tamamlandı (`reports/stage5_1_5_2_report_tr.md`). 5.3 çalıştırıldı ve K19'daki 6 FAIL nedeniyle durduruldu (`reports/stage5_3_report_tr.md`). K19 başarısız kalıyor; etkisi ek kontrolde ölçüldü (`reports/stage5_3_k19_impact_tr.md`). 5.4 tamamlandı, ayarlar donduruldu (`reports/stage5_4_freeze_tr.md`). 5.5 tamamlandı: gerçek Cleveland verisinde iç CV yapıldı, seçimler kilitlendi (`reports/stage5_5_inner_cv_tr.md`). Dış test tahmini ve performans ölçütü hesaplanmadı. 5.6 için onay bekleniyor.
+**Durum:** Plan onaylandı. 5.1 ve 5.2 tamamlandı (`reports/stage5_1_5_2_report_tr.md`). 5.3 çalıştırıldı ve K19'daki 6 FAIL nedeniyle durduruldu (`reports/stage5_3_report_tr.md`). K19 başarısız kalıyor; etkisi ek kontrolde ölçüldü (`reports/stage5_3_k19_impact_tr.md`). 5.4 tamamlandı, ayarlar donduruldu (`reports/stage5_4_freeze_tr.md`). 5.5 tamamlandı: gerçek Cleveland verisinde iç CV yapıldı, seçimler kilitlendi (`reports/stage5_5_inner_cv_tr.md`). 5.6 tamamlandı: 50 dış test katı kilitli seçimlerle bir kez puanlandı, performans ölçütleri hesaplandı (`reports/stage5_6_outer_test_tr.md`). 5.7 için onay bekleniyor.
 **Dayandığı kararlar:** `reports/stage3_final_methodology_tr.md` (metodoloji) ve Aşama 4 raporu (fold planı, kural tabloları).
 
 ## 1. Başlangıç noktası
@@ -30,7 +30,7 @@
 | **5.3** MATLAB kontrolleri | K1–K19, M1–M6 ve P1 (fold eşleşmesi) | Yok | **Gerekli** | Hiçbir kontrol FAIL değil. M4 ve K16: Python ile fark ≤ 1e-6. K8–K11: tekillik uyarısı ve NaN yok. K19: çözücü hatası ölçüldü |
 | **5.4** ✅ Dondurma | ANFIS yöntemi (trapmf, F0 ya da F3) seçilir. **Üç modelin ortak yuvarlama kuralı kesinleşir.** Bütün ayarlar ve dosya hash'leri tek dosyaya yazılır | Yok | — | Onayınız |
 | **5.5** ✅ İç CV | Üç modelin iç kat skorları. m, epoch ve eşik seçilir | **Var** | Gerekli | Her dış blok için seçim dosyaya yazılır ve kilitlenir |
-| **5.6** Dış test | Yalnızca seçilen ayarla, her dış kat bir kez | **Var** | Gerekli | Üç modelin skor dosyaları tam |
+| **5.6** ✅ Dış test | Yalnızca seçilen ayarla, her dış kat bir kez | **Var** | Gerekli | Üç modelin skor dosyaları tam |
 | **5.7** Sonuçlar ve duyarlılık analizleri | Ölçütler, model farkları, tanılar, önceden tanımlı duyarlılık analizleri | **Var** | Gerekli | Sonuç raporu |
 
 Macaristan testi bu aşamada yok. Son model dondurulduktan sonra ayrı onayla yapılır.
@@ -87,4 +87,5 @@ Bu ilk deney geçici bir scriptle yapıldı. Kalıcı ve daha geniş testi `vali
 | 5.3 MATLAB kontrolleri | Yalnızca sentetik veriyle çalıştırıldı. **K19 FAIL olarak kalıyor.** Ek kontrol yapıldı. ANFIS, sınırlılıkları açıkça raporlanarak karşılaştırmada kalıyor |
 | 5.4 Dondurma | Onaylandı, tamamlandı |
 | 5.5 İç CV | Onaylandı, tamamlandı. Seçimler kilitli |
-| **5.6 ve sonrası** | **Her adım için ayrıca onay istenecek** |
+| 5.6 Dış test | Onaylandı, tamamlandı. Ölçütler ve AUC farkları da bu adımda hesaplandı |
+| **5.7 ve sonrası** | **Her adım için ayrıca onay istenecek** |

@@ -1,0 +1,36 @@
+{
+ "agreement": {
+  "anfis": 5.329070518200751e-13,
+  "limit": 1e-06,
+  "mamdani": 9.947598300641403e-14
+ },
+ "files_sha256": {
+  "anfis_outer.csv": "976b203f314fcb68a9423c319d3ff7926009cfbdcd1138d16e1e432000817d0b",
+  "anfis_outer_diagnostics.csv": "d105de0102ca288b37aa98496dd50b6628ce86fff0a6892482f24aa1a6588279",
+  "anfis_outer_models.csv": "fc4b1577b1820d6d53cc45385cdcc94f88725c18e5f13905625e3a8838039232",
+  "auc_differences.csv": "1027d85f9ef07a529461d9f3fb8898102f148a7dc2f4651077be79c7d789d953",
+  "confusion.json": "181766ccec86efc58dc9580d6aad1e428dce09648ad0c2571280d1b082342467",
+  "inputs.csv": "7d81a0fc5aac692365144f679b8c2a1bf214b9f4400918015afa52ebb8d83d7c",
+  "logreg_outer.csv": "99722cb304a4ac972c332f10efde8e0a55097c1369bf47e1c47fe172a7557326",
+  "logreg_outer_models.csv": "3e13ee3036e3b1eef8d1c3fcfef74485825981efce4ffe5a66db1d3c9f33b619",
+  "mamdani_outer.csv": "74f08e693910c55aca953ee925ccc86c4b36f945b7620245cb40f0fd20b678fa",
+  "matlab_info.csv": "1951c8515349ab2c84b0ed79deee8f1dd43b2b5aa4e8df97085d2b307b215398",
+  "metrics_folds.csv": "446b7764fc663ec4230114f4c90366ed688a989f6f3425aefa5a46062eabe107",
+  "metrics_summary.csv": "edc8d0af835176c60edebf1a0f7ffb5801f494e504ebdea2812dbfa26a97732a",
+  "predictions.csv": "0f6a3c16d895c3824cc93dd23a06666c72919576bbdbca939bdc650eb5ba5a94",
+  "scores_manifest.json": "69b1e9275ee4116ee8287d358c47fc7954f23c70f57ae0214990b412b973f1e8",
+  "selection_used.csv": "19007f497c41709d2dd81053cec2ea562cf6a6a7179eaeac9b19ccb770ad7718"
+ },
+ "folds_sha256": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+ "freeze_sha256": "a917b66542538b64c8af913de2d993699d71fd026601510e06f089769d3adae2",
+ "lock_sha256": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+ "matlab": {
+  "anfis_trainings": "50",
+  "complete": "yes",
+  "fuzzy_logic_toolbox": "26.2 (R2026b)",
+  "matlab": "26.2.0.3476561 (R2026b) Update 3"
+ },
+ "rules_sha256": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2",
+ "source": "cleveland",
+ "step": "5.6 outer test"
+}

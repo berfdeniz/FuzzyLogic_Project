@@ -43,6 +43,8 @@ Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Her satırda kontrol
 
 `score_inner.m` kontrol scripti değildir: Aşama 5.5'te gerçek verinin iç doğrulama skorlarını üretir ve `pipeline/run_inner.py` tarafından çağrılır (`reports/stage5_5_inner_cv_tr.md`). Dış test katlarını puanlamaz.
 
+`score_outer.m`, Aşama 5.6'da 50 dış test katını kilitli seçimlerle puanlar ve `pipeline/run_outer.py` tarafından çağrılır (`reports/stage5_6_outer_test_tr.md`).
+
 Diğer `.m` dosyaları yardımcı fonksiyonlardır. `fixtures/` klasörünü `validation/stage5_2_matlab_fixtures_synthetic.py` üretir.
 
 `results/mamdani_synthetic_check.fis` sentetik kurallar içerir. **Makale şekilleri için kullanılmaz.**

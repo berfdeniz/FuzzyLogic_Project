@@ -9,8 +9,8 @@ This is an academic prototype, not a clinically validated diagnostic system.
 ## Status
 
 All settings of the evaluation are frozen (Stage 5.4). The inner
-cross-validation on the Cleveland data is complete (Stage 5.5). No outer test
-fold has been scored and no performance result exists yet.
+cross-validation (Stage 5.5) and the outer test (Stage 5.6) on the Cleveland data
+are complete.
 
 - The fold plan for the Cleveland data is saved in `data/splits/`: 306 splits.
   These are 10 repeats x 5 outer folds, each with 5 inner folds, plus a
@@ -30,13 +30,19 @@ fold has been scored and no performance result exists yet.
 - Inner cross-validation: 255 inner splits were scored for all three models. The
   choices of m, epochs and Youden threshold for each of the 51 blocks are locked
   in `results/stage5_5/selection_locked.json`.
+- Outer test: the 50 outer test folds were scored once with the locked choices.
+  Mean AUC (SD over the folds): logistic regression 0.853 (0.041), Mamdani 0.829
+  (0.053), ANFIS 0.826 (0.053). No AUC difference between the models was shown
+  statistically (Nadeau-Bengio corrected resampled t-test, approximate). ANFIS
+  scores are not risk scores or probabilities. Details:
+  `reports/stage5_6_outer_test_tr.md`.
 
 Not done yet:
 
-- scoring of the outer test folds (Stage 5.6);
-- performance results and sensitivity analyses (Stage 5.7).
+- prespecified sensitivity analyses and diagnostics (Stage 5.7);
+- external test on the Hungarian data.
 
-All test results in this repository come from synthetic data, with four
+All test results in this repository come from synthetic data, with five
 exceptions:
 
 - a compatibility check of the Hungarian data, which does not use the target
@@ -45,7 +51,8 @@ exceptions:
 - an independent check of the fold-wise rule tables (no prediction, no
   performance metric);
 - the inner cross-validation of Stage 5.5 and its check (selection only, no outer
-  test prediction).
+  test prediction);
+- the outer test of Stage 5.6 and its check.
 
 ## Contents
 
@@ -58,6 +65,7 @@ exceptions:
 | `data/raw/` | Original UCI Heart Disease files, unmodified |
 | `matlab/` | MATLAB implementation of the fuzzy models, checks on synthetic data and their results |
 | `results/stage5_5/` | Inner validation scores, locked selections, diagnostics and hashes of Stage 5.5 |
+| `results/stage5_6/` | Outer test scores, metrics, predictions and hashes of Stage 5.6 |
 | `data/freeze/` | Frozen settings, file hashes and ANFIS starting points of the sensitivity analysis |
 | `data/splits/` | Saved nested cross-validation folds shared by all models, with SHA-256 manifest and per-split fingerprints |
 | `data/rules/` | Fold-wise isotonic rule tables (612 tables = 306 training sets x 2 m candidates), summary, fold log and SHA-256 manifest |
