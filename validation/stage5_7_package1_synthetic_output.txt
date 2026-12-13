@@ -1,0 +1,84 @@
+Stage 5.7 package 1 tests: synthetic records and tables only, MATLAB not started (Python stand-ins)
+1. synthetic results in the format of steps 5.5 and 5.6, seed 51
+  [PASS] synthetic lock file and outer results written  ({'mamdani': {'2': 26, '0.5': 25}, 'anfis': {'10': 46, '50': 5}})
+    frozen settings and 67 frozen files unchanged before the run
+    16 files of the outer test unchanged
+    A: diagnostics of 50 outer blocks complete
+    STAND-IN, not MATLAB
+    B: 51 tables; MATLAB against Python, largest score difference 2.8e-14 (limit 1e-06)
+    frozen settings and 67 frozen files unchanged after the run
+    A_mamdani_folds.csv: written
+    A_anfis_folds.csv: written
+    A_logreg_folds.csv: written
+    A_logreg_coefficients.csv: written
+    A_summary.csv: written
+    A_common.json: written
+    B_tables.csv: written
+    B_summary_outer_blocks.csv: written
+    B_grid_axes.csv: written
+    manifest.json: written
+    B_grid_scores: raw scores of 51 tables written and read back, 55,432,512 bytes
+  [PASS] all files written and hashed  (61 files)
+  [PASS] only synthetic tables were opened (no file of data/raw, data/rules or results)  (7 files read)
+  [PASS] no p value and no t statistic in any file; evaluate() not called
+2. A against a separate count in plain Python
+  [PASS] 50 outer blocks: labels, empty, low-support and supported rules, distinct scores; same as the table summary
+  [PASS] the final-model block is not in A
+  [PASS] ANFIS: epochs of the lock file, share outside 0-100  (234 of 3030 stand-in scores outside)
+  [PASS] logistic regression: direction counts and spread of 5 coefficients
+  [PASS] common counts
+3. B: known answers for the measures
+  [PASS] grid 34 x 2 x 37 x 27 x 2 = 135,864 points, 462,824 pairs
+  [PASS] scores that follow every risk direction: no violation
+  [PASS] one point lowered by 2.5: exactly 4 violating pairs, step and drop 1.5
+  [PASS] reversed scores: every pair violates, largest step 1, largest drop 36
+  [PASS] a difference between the two cp values is not a violation
+  [PASS] changes up to 1e-9 are not counted
+  [PASS] a table with only Medium rules gives a constant score of 50
+4. B: synthetic tables
+  [PASS] 51 tables: the final-model table (m of the lock file) and 50 outer tables
+  [PASS] violations, step and drop equal a plain loop over every grid line (4 tables)
+  [PASS] and equal the Stage 3 review function (51 tables)  (final-model table: 7.28% of pairs, largest drop 5.40 points (synthetic))
+  [PASS] summary covers the 50 outer tables only
+  [PASS] raw scores kept: 51 files of 135,864 finite values, hash in B_tables.csv and in the manifest  (55,432,512 bytes)
+  [PASS] measures recomputed from the stored raw files equal B_tables.csv
+  [PASS] rule table hash of each raw file, recomputed from the rule file in plain Python
+  [PASS] grid axes kept with the raw scores
+  [PASS] the same code accepts the product operator (needed later for analysis C; not part of package 1)
+5. repeated run
+  [PASS] byte-identical files  (61 files)
+6. problems stop the run and leave no result file
+  [PASS] MATLAB side: error
+  [PASS] MATLAB side: nan
+  [PASS] MATLAB side: short file
+  [PASS] MATLAB side: one score
+  [PASS] MATLAB side: tables swapped
+  [PASS] MATLAB side: other operator
+  [PASS] MATLAB side: other version
+  [PASS] MATLAB side: warning printed
+  [PASS] MATLAB side: warning recorded
+  [PASS] outer scores without one block
+  [PASS] a changed Mamdani score (one of several equal scores): hash and own comparison
+  [PASS] a changed Mamdani score that keeps the number of distinct scores: stopped by the hash
+  [PASS] a changed ANFIS score
+  [PASS] epochs that are not the locked ones
+  [PASS] a logistic fit that did not converge
+  [PASS] missing rule table: hash and own comparison
+  [PASS] rule table without one rule: hash and own comparison
+  [PASS] another rule order: hash and own comparison
+  [PASS] lock file without one block
+  [PASS] a changed lock file is refused
+  [PASS] an existing output folder is refused
+7. guards of the real run (the real tables are not opened)
+real rule tables are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date []: refused
+real rule tables are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date ['--approved', 'yes']: refused
+run on the real rule tables approved by the user on 2000-01-01
+  [PASS] another protocol text: stopped before any table is read
+  [PASS] the protocol file is the approved version 1.1
+  [PASS] a changed file or manifest of step 5.6 is detected
+  [PASS] frozen files unchanged; no real result of step 5.7 exists
+
+53 of 53 checks passed
+matlab/score_grid.m: NOT EXECUTED, not verified by these tests

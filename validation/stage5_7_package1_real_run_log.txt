@@ -1,0 +1,81 @@
+Sun Dec 13 20:24:38 +03 2026
+run on the real rule tables approved by the user on 2026-12-13
+10 files of step 5.5 unchanged
+frozen settings and 67 frozen files unchanged before the run
+16 files of the outer test unchanged
+A: diagnostics of 50 outer blocks complete
+complete: 51 tables, 135864 grid points, operator min
+B: 51 tables; MATLAB against Python, largest score difference 9.9e-14 (limit 1e-06)
+frozen settings and 67 frozen files unchanged after the run
+A_mamdani_folds.csv: written
+A_anfis_folds.csv: written
+A_logreg_folds.csv: written
+A_logreg_coefficients.csv: written
+A_summary.csv: written
+A_common.json: written
+B_tables.csv: written
+B_summary_outer_blocks.csv: written
+B_grid_axes.csv: written
+manifest.json: written
+B_grid_scores: raw scores of 51 tables written and read back, 55,432,512 bytes
+no error
+exit 0
+Sun Dec 13 20:36:26 +03 2026
+
+--- complete MATLAB text output of this run
+exit 0
+
+	Trial License -- for use to evaluate programs for possible purchase as an end-user only.
+
+table 1 complete
+table 2 complete
+table 3 complete
+table 4 complete
+table 5 complete
+table 6 complete
+table 7 complete
+table 8 complete
+table 9 complete
+table 10 complete
+table 11 complete
+table 12 complete
+table 13 complete
+table 14 complete
+table 15 complete
+table 16 complete
+table 17 complete
+table 18 complete
+table 19 complete
+table 20 complete
+table 21 complete
+table 22 complete
+table 23 complete
+table 24 complete
+table 25 complete
+table 26 complete
+table 27 complete
+table 28 complete
+table 29 complete
+table 30 complete
+table 31 complete
+table 32 complete
+table 33 complete
+table 34 complete
+table 35 complete
+table 36 complete
+table 37 complete
+table 38 complete
+table 39 complete
+table 40 complete
+table 41 complete
+table 42 complete
+table 43 complete
+table 44 complete
+table 45 complete
+table 46 complete
+table 47 complete
+table 48 complete
+table 49 complete
+table 50 complete
+table 51 complete
+complete: 51 tables, 135864 grid points, operator min

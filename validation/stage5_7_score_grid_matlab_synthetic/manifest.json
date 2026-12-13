@@ -1,0 +1,66 @@
+{
+ "files_sha256": {
+  "B_grid_axes.csv": "d9c7fa017f19e49b2c68450e9e1b1ce3d7a9d1a870b4f986e0a3775e4454f9ca",
+  "B_grid_scores/min_51_01.bin": "95bf776dc5e02fff7e83fb147d0aba0d725fb7137ef64416fae241d0fe154b1b",
+  "B_grid_scores/min_51_02.bin": "757bccbe0d09e6727e7d33cd970519459a183aa5ab3506583eb69ae540306fbd",
+  "B_grid_scores/min_52_01.bin": "ba48560d8999b91f8af5b9e9aff9274c057cee50176e771709078eb46c952f69",
+  "B_grid_scores/min_52_02.bin": "745dba5d0d8fa4de443413c9ab0f01c6c026cbeb60db5decfa522baad70b68d0",
+  "B_grid_scores/min_53_01.bin": "705cc85bae554c2f9529f06c24c90d60eaf7b1bb348f4cc15314a2f11dfc82f7",
+  "B_grid_scores/min_53_02.bin": "3e3faba00833bd870fa80a2eb5c73b25a882be941f7788695e2baf5ce9cf0e02",
+  "B_grid_scores/min_54_01.bin": "10c339d657787281c1abab4a09f15f8603eb082fa34b1529396d174a563ce368",
+  "B_grid_scores/min_54_02.bin": "307df354366377b47f2069196ea49bbc0cd856192b0790d164211c3b4f828655",
+  "B_grid_scores/min_55_01.bin": "a62d70aabd44ab294201176745dcec6b17c771d66f6136eaee529e0374380aff",
+  "B_grid_scores/min_55_02.bin": "3fabbc36965ee43f0ef64a7e35d1e4ea30b29a70103cd00723d2e684c59a22d9",
+  "B_grid_scores/prod_51_01.bin": "9f249445c6f0965d06c9b0676cacf59c62743e77da5323150398b3ef8e577db6",
+  "B_grid_scores/prod_51_02.bin": "4db8fdf240d5805bcfaa97c27d42e3c9e9e003bae2628c82e79c7c8d32abbf03",
+  "B_grid_scores/prod_52_01.bin": "797436915cdf26333d1ef9e8069e303696f4493fb56a0828577ec159d8783909",
+  "B_grid_scores/prod_52_02.bin": "3fc4089399afe7b14d6e0cd7836541f463eace257b2f612485070dd8decbe129",
+  "B_grid_scores/prod_53_01.bin": "f39a0363d7f33797d48b03fd705b0cc380cb20b47895404afbb2070ce1ea35b5",
+  "B_grid_scores/prod_53_02.bin": "3339fe7bef9260c2d7328b6db7b4a187cfc440879b27f9a1de629aa6ef2b860b",
+  "B_grid_scores/prod_54_01.bin": "45a9c0f174b847bd6beaf20990446c93111ce3a2364dd58e527cfbce2eea05a0",
+  "B_grid_scores/prod_54_02.bin": "cf7c4ad244efa5c58c856eb16e352f4ecd610ed2c029e8588d40d517b870d025",
+  "B_grid_scores/prod_55_01.bin": "3e637f3f691c23379d7351612c122ac97ba3862f528ba4bc911392c15f6eb409",
+  "B_grid_scores/prod_55_02.bin": "fb9f7f5d334858e99d773c04fc9e20c8acd0986f3a9dc6dcba0ae8b57db94eb5",
+  "B_summary_outer_blocks_min.csv": "b0c45c15ffa1bea5f28cdaa8df26c7c8c0fe56f769b96dee33a494752015a7ef",
+  "B_summary_outer_blocks_prod.csv": "4903596174c66d333b45bad7e8f8a0a03a184aed793825c4d33e8327ea2a90d5",
+  "B_tables_min.csv": "dd3323bf8fe8c7cc881de4d6d6e97f15c5970990e54d13fe030e4ba74d35e975",
+  "B_tables_prod.csv": "79d62e37f217d8f97cd5b2c8bf1a5176c334e88254e624e8dcf1252abe9fccfa",
+  "faulty_inputs.csv": "2042493c61cd374ccaf96285ffcdd75bf4920874bb465d47cfef934b6d233a1c",
+  "rule_tables.csv": "5d1ad0a0cb40035851a749e0ecba7fc6640064c29f1637a0d17d2358dc26ca80"
+ },
+ "grid_scores": "B_grid_scores/*.bin: raw MATLAB scores of one rule table, float64 little endian, 135,864 values; grid points of B_grid_axes.csv, age slowest, then cp_asym, hr_pct, oldpeak, exang",
+ "largest_difference": {
+  "min": {
+   "pipeline": 9.947598300641403e-14,
+   "stage3_review": 9.947598300641403e-14
+  },
+  "prod": {
+   "pipeline": 9.237055564881302e-14,
+   "stage3_review": 9.237055564881302e-14
+  }
+ },
+ "limit": 1e-06,
+ "matlab": {
+  "min": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "operator": "min",
+   "points": "135864",
+   "tables": "10",
+   "warnings": "0"
+  },
+  "prod": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "operator": "prod",
+   "points": "135864",
+   "tables": "10",
+   "warnings": "0"
+  }
+ },
+ "score_grid_sha256": "04d24699de75139d46396dd6716e590ff642c742503d830cb91835a0edd21da3",
+ "source": "synthetic rule tables only",
+ "step": "5.7 package 1, test of matlab/score_grid.m"
+}

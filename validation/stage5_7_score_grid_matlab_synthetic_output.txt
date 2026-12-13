@@ -1,0 +1,46 @@
+Stage 5.7: matlab/score_grid.m with synthetic rule tables (MATLAB is started)
+1. before the run
+  [PASS] the output folder does not exist
+  [PASS] 67 frozen files unchanged
+  [PASS] 10 synthetic rule tables of 108 rules, all different  (seeds 51 to 55, m = 0.5 and 2)
+2. operator min
+    complete: 10 tables, 135864 grid points, operator min
+    B: 10 tables; MATLAB against Python, largest score difference 9.9e-14 (limit 1e-06)
+  [PASS] MATLAB run complete, version of the freeze, no warning  (MATLAB 26.2.0.3476561 (R2026b) Update 3, Fuzzy Logic Toolbox 26.2 (R2026b), 146 s)
+  [PASS] 10 x 135,864 scores, no NaN or Inf, all from 0 to 100  (18.31 to 81.69)
+  [PASS] largest absolute difference, MATLAB against pipeline/mamdani.py, at most 1e-6  (9.95e-14; by table 7.1e-14 7.1e-14 9.9e-14 7.1e-14 9.9e-14 7.1e-14 9.9e-14 9.9e-14 9.9e-14 9.9e-14)
+  [PASS] and against the separate Stage 3 inference  (9.95e-14)
+  [PASS] same violating pairs, largest step and largest drop from both score sets  (violating pairs 11,720 to 33,715 of 462,824 (synthetic tables))
+  [PASS] second MATLAB run in another new folder: all files byte-identical  (13 files)
+3. operator prod
+    complete: 10 tables, 135864 grid points, operator prod
+    B: 10 tables; MATLAB against Python, largest score difference 9.2e-14 (limit 1e-06)
+  [PASS] MATLAB run complete, version of the freeze, no warning  (MATLAB 26.2.0.3476561 (R2026b) Update 3, Fuzzy Logic Toolbox 26.2 (R2026b), 140 s)
+  [PASS] 10 x 135,864 scores, no NaN or Inf, all from 0 to 100  (18.31 to 81.69)
+  [PASS] largest absolute difference, MATLAB against pipeline/mamdani.py, at most 1e-6  (9.24e-14; by table 9.2e-14 7.1e-14 8.5e-14 5.7e-14 7.1e-14 7.1e-14 8.5e-14 8.5e-14 7.1e-14 7.1e-14)
+  [PASS] and against the separate Stage 3 inference  (9.24e-14)
+  [PASS] same violating pairs, largest step and largest drop from both score sets  (violating pairs 0 to 290 of 462,824 (synthetic tables))
+  [PASS] second MATLAB run in another new folder: all files byte-identical  (13 files)
+  [PASS] the two operators give different scores
+4. five faulty inputs: MATLAB must stop, name the place and the reason, and leave no score file
+  [PASS] one rule missing in table 2  (exit 1; stopped at: table 2;  rule table is missing or has another rule order)
+  [PASS] another rule order  (exit 1; stopped at: table 1;  rule table is missing or has another rule order)
+  [PASS] output label 4 in table 2  (exit 1; stopped at: table 2; MATLAB:validators:mustBeMember Invalid argument at position 1. Value      2     2     2     2     2     2     )
+  [PASS] oldpeak axis missing  (exit 1; stopped at: reading the files;  grid axis is missing, incomplete or not increasing)
+  [PASS] age value 2000, outside the valid input range  (exit 1; stopped at: reading the files;  grid points rejected by input validation)
+5. raw scores kept, and state after the run
+    B_tables_min.csv: written
+    B_summary_outer_blocks_min.csv: written
+    B_grid_axes.csv: written
+    B_tables_prod.csv: written
+    B_summary_outer_blocks_prod.csv: written
+    rule_tables.csv: written
+    faulty_inputs.csv: written
+    manifest.json: written
+    B_grid_scores: raw scores of 20 tables written and read back, 21,738,240 bytes
+  [PASS] every stored file has the hash of the manifest  (28 files)
+  [PASS] 20 raw files: score hash, rule table hash and measures agree with B_tables_min.csv and B_tables_prod.csv  (21,738,240 bytes of raw scores, 21,776,032 bytes in all)
+  [PASS] only the synthetic records were opened as input
+  [PASS] 67 frozen files unchanged; no real result of step 5.7 exists
+
+all 25 checks passed

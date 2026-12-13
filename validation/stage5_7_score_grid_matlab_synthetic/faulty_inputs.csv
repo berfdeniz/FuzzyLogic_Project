@@ -1,0 +1,6 @@
+fault,exit,stopped_at,message,score_file_left
+one rule missing in table 2,1,table 2,rule table is missing or has another rule order,False
+another rule order,1,table 1,rule table is missing or has another rule order,False
+output label 4 in table 2,1,table 2,MATLAB:validators:mustBeMember Invalid argument at position 1. Value      2     2     2     2     2     2     2     2     2     2     2     2     1     1     1     2     2     2     2     3     ... must be a member of this set:     1     2     3,False
+oldpeak axis missing,1,reading the files,"grid axis is missing, incomplete or not increasing",False
+"age value 2000, outside the valid input range",1,reading the files,grid points rejected by input validation,False
