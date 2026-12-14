@@ -1,0 +1,22 @@
+Hungary: 294 raw records, code counts equal to the processed file: True
+  code | records with 0, 1, 2, 3 features of typical angina
+  1    | 10, 0, 0, 1
+  2    | 8, 95, 3, 0
+  3    | 2, 18, 34, 0
+  4    | 0, 0, 5, 118
+  [PASS] code 4: 118 of 123 have all three; the mean number never falls from code 1 to 4: 0.27, 0.95, 1.59, 2.96
+Long Beach: 200 raw records, code counts equal to the processed file: True
+  code | records with 0, 1, 2, 3 features of typical angina
+  1    | 8, 0, 0, 0
+  2    | 2, 10, 2, 0
+  3    | 0, 9, 34, 0
+  4    | 0, 0, 5, 126
+  [PASS] code 4: 126 of 131 have all three; the mean number never falls from code 1 to 4: 0.00, 1.00, 1.79, 2.96
+Switzerland: 123 raw records, code counts equal to the processed file: True
+  code | records with 0, 1, 2, 3 features of typical angina
+  1    | 4, 0, 0, 0
+  2    | 3, 0, 1, 0
+  3    | 2, 8, 4, 3
+  4    | 1, 3, 3, 91
+  [PASS] code 4: 91 of 98 have all three; the mean number never falls from code 1 to 4: 0.00, 0.50, 1.47, 2.88
+Cleveland: 282 readable raw records, the three fields are empty in all: True; not testable here
