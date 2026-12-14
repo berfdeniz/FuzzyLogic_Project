@@ -2,7 +2,7 @@
 
 **Proje:** Heart Disease Risk Assessment Using Fuzzy Logic
 **Güncelleme:** 14 Aralık 2026
-**Şu anki yer:** Bütün analizler, şekiller ve dış test tamamlandı. Geriye yalnızca makalenin yazılması kaldı.
+**Şu anki yer:** İlk plandaki analizler, şekiller ve dış test tamamlandı. Hocanın 14 Aralık'taki geri bildirimiyle makaleden önce yeni bir adım eklendi: makine öğrenmesi karşılaştırması (Bölüm 6, 14 Aralık'ta onaylandı, yürütülüyor).
 
 Bu belge aşama raporlarının yerini alır. Bağlayıcı kayıtlar ayrı dosyalarda durur (Bölüm 8); bu belge ile onlar çelişirse **bağlayıcı kayıt geçerlidir.**
 
@@ -13,7 +13,7 @@ Bu belge aşama raporlarının yerini alır. Bağlayıcı kayıtlar ayrı dosyal
 | 3 | Yapılanlar, aşama aşama |
 | 4 | Sonuçlar |
 | 5 | Değişmeyecek kararlar |
-| 6 | Kalan iş: makale |
+| 6 | Hocanın geri bildirimi, yeni plan ve makale |
 | 7 | Makalede açıkça yazılacaklar |
 | 8 | Kayıtlar ve eski raporlar |
 | Ek A, B | Literatür tablosu; veri kümesi araştırması |
@@ -39,7 +39,8 @@ Bu belge aşama raporlarının yerini alır. Bağlayıcı kayıtlar ayrı dosyal
 | 5.7 | Tanılar ve duyarlılık analizleri (A–G) | ✅ Altı paketin hepsi | 13–14 Aralık |
 | — | MATLAB ekran görüntüleri, 108 kuralın gözle kontrolü (M6), sonuç şekilleri | ✅ | 14 Aralık |
 | 6 | Son modeller ve Macaristan dış testi | ✅ Bir kez çalıştırıldı | 14 Aralık |
-| 7 | Makale | ⏳ Yazılmadı | — |
+| 7 | Göğüs ağrısı adının düzeltilmesi, makine öğrenmesi karşılaştırması | ⏳ Onaylandı, yürütülüyor (Bölüm 6) | 14 Aralık |
+| 8 | Makale ve sunum | ⏳ Yazılmadı | — |
 
 ---
 
@@ -51,7 +52,7 @@ Bu belge aşama raporlarının yerini alır. Bağlayıcı kayıtlar ayrı dosyal
 |---|---|
 | Veri | UCI Cleveland, 303 kayıt (164 hastalık yok, 139 var). Girdilerde eksik değer yok |
 | Hedef | Anjiyografide çap daralması (num > 0). Gelecekteki risk değil, o andaki hastalık durumu |
-| Girdiler | Yaş; göğüs ağrısı asemptomatik mi (cp_asym); HR% = 100 × thalach / (208 − 0,7 × yaş); oldpeak; egzersiz anjinası (exang) |
+| Girdiler | Yaş; tipik anjina var mı (kodda `cp_asym`; ad yanıltıcı, bkz. 6.2); HR% = 100 × thalach / (208 − 0,7 × yaş); oldpeak; egzersiz anjinası (exang) |
 | Dışarıda bırakılan | ca ve thal, çünkü ileri tetkik sonuçları. Kolesterol ve tansiyon bu veride zayıf ayırt ediyor |
 | **Ana model** | **Mamdani: 5 girdi, 1 çıktı (0–100), 108 kural**, min / min / max / centroid |
 | Karşılaştırma | ANFIS (32 kural, MATLAB `tunefis`) ve cezasız lojistik regresyon (Python) |
@@ -84,7 +85,7 @@ Kaynağı olanlar: yaş 50 ve 70 (ESC 2021 yaş grupları, risk eşiği değil),
 ### Aşama 2: Veri
 - Aday veri kümeleri karşılaştırıldı ve Cleveland ana veri olarak seçildi (Ek B).
 - En güçlü belirteçler: cp, exang, oldpeak, en yüksek kalp hızı. Kolesterol ve tansiyon zayıf (AUC yaklaşık 0,57), açlık şekeri ilişkisiz (p = 0,78).
-- Türkiye'den açık erişimli bir hasta verisi bulunamadı. Türkiye yalnızca giriş ve tartışma bölümlerinde yer alacak.
+- Türkiye'den açık erişimli bir hasta verisi bulunamadı. Hocanın 14 Aralık'taki isteğiyle Türkiye konusu makaleye girmeyecek.
 
 ### Aşama 3: Metodoloji
 - Model, girdiler, değerlendirme yöntemi ve karşılaştırma koşulları belirlendi.
@@ -201,7 +202,7 @@ Ortalama AUC neredeyse sabitken tekil skorlar ve sınıflar değişiyor. Yalnız
 - Lojistik regresyon formülden neredeyse hiç etkilenmiyor. Bulanık modellerde ortalama AUC az, tekil sınıflar daha çok değişiyor.
 - Formül, 303 kaydın tamamına bakıldıktan sonra seçilmişti. Bu analiz o sızıntıyı gidermez, yalnızca sonucun formüle ne kadar bağlı olduğunu gösterir.
 
-**G: dört göğüs ağrısı kategorisi, 216 kural (Mamdani).** Ana model yalnızca "asemptomatik / diğer" ayrımını kullanıyor.
+**G: dört göğüs ağrısı kategorisi, 216 kural (Mamdani).** Ana model yalnızca "tipik anjina (kod 4) / diğer" ayrımını kullanıyor.
 - Ortalama AUC 0,827 (ana analiz 0,829). Fark −0,001; katların orta %95'i −0,051 ile +0,036 arasında.
 - Sınıflar belirgin biçimde değişiyor: sensitivity 0,774'ten 0,698'e düşüyor, specificity 0,741'den 0,806'ya çıkıyor.
 - Kurallar iki katına çıkıyor ama veri aynı: 216 kuralın medyan 28'i veri destekli, 87'si boş. Ana modelde 108 kuralın 26'sı destekli, 13,5'i boş. Bu, iki kategoriye indirme gerekçesini destekliyor.
@@ -259,8 +260,8 @@ Cleveland'ın 303 kaydıyla eğitilmiş üç son model, kendi sabit eşikleriyle
 | HR% (medyan) | 90,8 | 80,5 |
 | HR% < 85 | %34,7 | %66,2 |
 | oldpeak = 0 | %32,7 | %64,5 |
-| Asemptomatik göğüs ağrısı (cp = 4) | %47,5 | %42,0 |
-| Atipik anjina (cp = 2) | %16,5 | %35,8 |
+| Tipik anjina (kod 4, bkz. 6.2) | %47,5 | %42,0 |
+| Anjina dışı ağrı (kod 2, bkz. 6.2) | %16,5 | %35,8 |
 | Egzersiz anjinası | %32,7 | %30,4 |
 
 - Dış testte AUC'nin Cleveland'dakinden yüksek çıkması modellerin orada "daha iyi" olduğunu göstermez. Hasta profili ve hastalık oranı farklı, Cleveland değeri de 50 küçük katın ortalaması.
@@ -280,35 +281,161 @@ Cleveland'ın 303 kaydıyla eğitilmiş üç son model, kendi sabit eşikleriyle
 5. 5.7'de p değeri hesaplanmaz. Hiçbir varyant ya da başlangıç performansına göre seçilmez; hepsi raporlanır.
 6. Her duyarlılık analizi dış katları bir kez puanlar. Yarım kalan çalışmanın skorları kullanılmaz; yeniden çalıştırma raporda yazılır.
 7. Macaristan verisi geliştirme ya da ayar için kullanılmadı. Dış test bir kez yapıldı ve yeniden çalıştırılmaz.
-8. Adım adım onay 14 Aralık 2026'ya kadar uygulandı. O gün kalan analizler, commit ve birleştirme için toplu yetki verildi; makale yazımından önce durulur. Yukarıdaki yöntem kuralları değişmedi.
+8. Göğüs ağrısının adı yalnızca makalede, şekillerde ve teslim kopyasında düzeltilir; dondurulmuş dosyalar değişmez (6.2).
+9. Adım adım onay 14 Aralık 2026'ya kadar uygulandı. O gün kalan analizler, commit ve birleştirme için toplu yetki verildi; makale yazımından önce durulur. Yukarıdaki yöntem kuralları değişmedi.
 
 **Hemen durdurulan durumlar:** hash uyuşmazlığı, MATLAB uyarısı ya da hatası, NaN/Inf, hiç kural ateşlenmemesi, MATLAB–Python farkının 1e-6'yı aşması, yakınsamayan lojistik regresyon, yuvarlama durdurma kuralı.
 
 ---
 
-## 6. Kalan iş: makale
+## 6. Hocanın geri bildirimi, yeni plan ve makale
 
-Analizler, modeller, şekiller ve dış test bitti. Makalenin yazımı ayrı bir adımdır ve başlamadı. Teslim 21 Aralık 2026 haftasında.
+### 6.1 Hocanın istekleri (14 Aralık 2026)
 
-### 6.1 Bölümler ve hazır malzeme
+| İstek | Projedeki karşılığı |
+|---|---|
+| Veri Cleveland kalsın, Türkiye konusu karıştırılmasın | Ana veri Cleveland. Macaristan verisi yalnızca dış test. Türkiye makaleden çıktı |
+| Bulanık mantık ile makine öğrenmesi karşılaştırılsın, hangisinin daha uygun olduğu yazılsın | Yeni analiz (6.3) |
+| İyi bir literatür taramasıyla farklılaşsın, iyi bir dergiye gönderilsin | 6.4 ve 6.5 |
+| Ders teslimi: rapor (PDF), çalışan `.fis` ya da Python dosyası, 10 dakikalık sunum | 6.6 |
+
+Önceki dönemden yarım kalan çalışma incelendi. Kodu, verisi ve metni kullanılmıyor. İki fikri uyarlanıyor: makine öğrenmesi karşılaştırması ve risk skoruyla hasta sıralama.
+
+### 6.2 Önemli düzeltme: "asemptomatik" aslında tipik anjina
+
+UCI belgesi göğüs ağrısı kodlarını 1 = tipik anjina … 4 = asemptomatik diye tanımlıyor. [Pattabhi 2026](https://doi.org/10.48550/arXiv.2611.33248) (ön baskı), bu adların ters olduğunu gösteriyor. Bu iddia UCI'nin kendi ham dosyalarında ayrıca kontrol edildi. Ham dosyalarda tipik anjinanın üç özelliği ayrı kayıtlı: göğüs kemiği arkasında olması, eforla gelmesi, dinlenince geçmesi.
+
+| Kod 4 olan hastalar | Üç özelliğin üçü de var |
+|---|---|
+| Macaristan | 118 / 123 |
+| Long Beach | 126 / 131 |
+| İsviçre | 91 / 98 |
+
+Cleveland'ın ham dosyasında bu alanlar boş. Orada kanıt, makalenin 1986 tarihli özgün Cleveland çalışmasıyla yaptığı karşılaştırma; bu kısım burada ayrıca doğrulanmadı.
+
+- **Doğru okuma:** 4 = tipik anjina, 3 = atipik anjina, 2 = anjina dışı ağrı, 1 = ağrı yok.
+- **Sonuçlarımız değişmiyor.** Model "kod 4 mü, değil mi" ayrımını kullanıyor; yalnızca bu ayrımın adı yanlıştı. Skorlar, eşikler ve AUC'ler aynı.
+- **Yorum düzeliyor.** Önceden açıklaması zor olan "ağrısız hasta en riskli" sonucu, klinik beklentiyle uyumlu hale geliyor: tipik anjinası olan hastada hastalık daha sık (%72,9).
+- **Yapılacak:** Makalede ve şekillerde girdinin adı "typical angina" olacak. Dondurulmuş dosyalardaki `cp_asym` adı değişmeyecek. Teslim için yalnızca adı düzeltilmiş bir `.fis` kopyası üretilecek, aynı skorları verdiği kontrol edilecek ve ekran görüntüleri yeniden alınacak.
+
+### 6.3 Yeni analiz: bulanık mantık mı, makine öğrenmesi mi? (14 Aralık'ta onaylandı)
+
+**Soru:** Aynı hastalarda ve aynı koşullarda, okunabilir Mamdani sistemi yaygın makine öğrenmesi modellerine göre ne kaybediyor, ne kazandırıyor?
+
+| Konu | Öneri | Neden |
+|---|---|---|
+| Yeni modeller | Random Forest, SVM (RBF), gradient boosting | En sık kullanılan üç yaklaşım. Lojistik regresyon zaten var |
+| Girdiler | Aynı beş girdi | Fark modelden gelsin, bilgiden değil |
+| Bölmeler | Aynı 306 bölmelik plan | Eşleştirilmiş, adil karşılaştırma |
+| Ayar seçimi | İç katlarda ortalama AUC; küçük ve önceden yazılmış aday listesi | Dış katlar seçime karışmaz |
+| Eşik | Aynı Youden kuralı, 9 ondalık yuvarlama | Bütün modellerde aynı |
+| Cleveland karşılaştırması | Mamdani ile üç yeni modelin AUC farkı; Nadeau–Bengio testi, üç karşılaştırma için Holm düzeltmesi | Çoklu karşılaştırma baştan hesaba katılır |
+| Macaristan | Yeni modeller kilitlendikten sonra bir kez puanlanır. Eski üç model yeniden puanlanmaz | Dış test kuralı korunur |
+
+**Ek ölçüm, hasta sıralama:** Yalnızca ilk %10, %20 ya da %30'a bakılabilse, her model gerçek hastaların yüzde kaçını yakalar? Saklanan skorlardan hesaplanır.
+
+**Ek ölçüm, girdi önemi:** Kullanıcının isteğiyle eklendi. Modellerin kendi ağırlıkları birbiriyle karşılaştırılamaz: lojistik regresyonda katsayı, Random Forest'ta düğüm kazancı, bulanık sistemde kural var; RBF çekirdekli SVM'de girdi başına ağırlık yok. Bu yüzden altı modele aynı ölçü uygulanır: bir girdinin değerleri hastalar arasında karıştırılınca dış kat AUC'si ne kadar düşüyor? Modellerin kendi ağırlıkları ayrı bir tabloda verilir.
+
+**Bağlayıcı kayıt:** [stage7_ml_protocol.json](../data/freeze/stage7_ml_protocol.json). Adaylar, tohumlar, seçim kuralı, testler ve ölçütler gerçek çalıştırmadan önce burada sabitlendi; kod ayarları bu dosyadan okur ve dosyanın değişmediğini denetler.
+
+**"Daha uygun" nasıl belirlenecek?** Tek bir sayıyla değil, önceden yazılmış ölçütlerle:
+
+| Ölçüt | Nasıl bakılacak |
+|---|---|
+| Ayırt etme | Cleveland ve Macaristan AUC'si |
+| Hata türü | Kaçırılan hasta ve yanlış alarm |
+| Sıralama | İlk %10, %20, %30'da yakalanan hastalar |
+| Açıklanabilirlik | Karar okunabilir kurallarla izlenebiliyor mu? |
+| Bilinen zayıflık | Monotonluk ihlali, az veriyle öğrenilmiş kurallar, aralık dışı skorlar |
+
+**Ne beklemeli?** Lojistik regresyon dış testte Mamdani'den daha iyi ayırt etti. Makine öğrenmesi modelleri de önde çıkabilir. Sonuç ne olursa olsun raporlanır. Savunulabilir soru "bulanık mantık daha mı iyi?" değil, "okunabilir kurallar için ayırt etme gücünden ne kadar vazgeçiliyor?" sorusudur.
+
+**Kullanılmayacak yöntem:** Makine öğrenmesine bulanık skorun kendisini tahmin ettirmek. Bu yalnızca formülün taklit edildiğini ölçer, hastalığın tahmin edildiğini göstermez.
+
+### 6.4 Özgünlük: literatür taraması (14 Aralık 2026)
+
+OpenAlex'te başlık ve özet taraması:
+
+| Arama | Kayıt | Bulunan |
+|---|---|---|
+| Bulanık + kalp + iç içe çapraz doğrulama | 1 | Hegazi 2026 |
+| Mamdani + kalp + makine öğrenmesi | 7 | En yakını yine Hegazi 2026 |
+| Bulanık + kalp + dış doğrulama ya da Macaristan | 33 | Özetlerde çoğu aynı verileri ayrı ayrı sınıflandırıyor |
+| Bulanık + izotonik ya da monotonluk kısıtı + tıp | 2 | İlgili çalışma yok |
+| Bulanık + kalp + önceliklendirme | 26 | Holzer 2006; AHP ve bulanık TOPSIS çalışmaları |
+
+**En yakın çalışmalar:**
+
+| Çalışma | Ne yapmış | Bizim farkımız |
+|---|---|---|
+| [Hegazi 2026](https://doi.org/10.3390/math14193500) | Yazarın belirlediği 45 kurallı Mamdani; Random Forest, SVM ve sinir ağıyla karşılaştırma | Kurallarımız veriden, klinik yönlere uyarak öğreniliyor. Dış testimiz var. ca ve thal kullanmıyoruz |
+| [Bahani ve ark. 2021](https://doi.org/10.1016/j.sciaf.2021.e01019) (özet) | Kümelemeyle öğrenilen bulanık kurallar; beş makine öğrenmesi modeli | Özetinde bir merkezde eğitip diğerinde test etme geçmiyor |
+| [Karakaya ve ark. 2026](https://doi.org/10.3390/diagnostics16233986) (özet) | Cleveland'da 10 × 5 iç içe çapraz doğrulama, altı model; en iyisi lojistik regresyon | Bulanık sistem yok |
+| [Hussain 2026](https://doi.org/10.5281/zenodo.23841455) (ön baskı) | Dört hastanede sızıntı denetimi ve hastaneler arası test | Bulanık sistem yok |
+| [Sengul & Kabataş 2026](https://doi.org/10.3390/sym18091466) (özet) | Uzay radyasyonu için Mamdani; skorda küçük monotonluk bozulmaları | Aynı olguyu klinik veride ve öğrenilmiş kurallarda ölçüyoruz |
+
+**Savunulabilir katkılar:**
+1. Kuralları veriden, klinik yön kısıtlarıyla öğrenen ve 108 kuralı açıkça yayımlanan bir Mamdani sistemi.
+2. Bulanık sistem ile makine öğrenmesinin aynı katlarda karşılaştırılması ve bir kez yapılan dış test.
+3. Kurallar sıralı olsa da skorun tam monoton olmadığının ölçülmesi.
+4. Göğüs ağrısı kodunun doğru okunması. Kuralları belgedeki ada göre elle yazılan sistemlerde bu hata doğrudan kurala geçebilir; literatür tablosuna "kodu nasıl okumuş" sütunu eklenecek.
+
+Bu taramada aynı tasarımda bir çalışma bulunmadı. Tarama tek veritabanını ve yalnızca başlık ile özetleri kapsıyor; makalede "ilk çalışma" denmez, "bildiğimiz kadarıyla" denir.
+
+### 6.5 Dergi seçenekleri
+
+| Dergi | Uygunluk | Dikkat |
+|---|---|---|
+| **International Journal of Fuzzy Systems** (önerilen ilk hedef) | Konu tam uyuyor; açık erişim ücreti zorunlu değil | Yöntem yeniliği iyi anlatılmalı |
+| PeerJ Computer Science | Yöntemin sağlamlığı öne çıkıyor | Açık erişim ücreti yaklaşık 1.395 USD |
+| BMC Medical Informatics and Decision Making | Klinik karar desteği | Ücret yaklaşık 3.090 USD; eski ve küçük veri eleştirilebilir |
+| Turkish Journal of Electrical Engineering & Computer Sciences | Listelenmiş bir ücret görünmüyor | Son beş yılda benzer konulu kayıt bulunmadı |
+
+Ücretler OpenAlex kaydıdır; gönderimden önce dergi sayfasından ve Web of Science listesinden doğrulanmalı. Journal of Intelligent & Fuzzy Systems'ın Web of Science durumu kaynaklarda çelişkili, doğrulanmadan hedeflenmemeli.
+
+**Gerçekçi değerlendirme:** Veri 303 kayıtlı ve 1980'lerden kalma; bulanık sistem de en yüksek AUC'yi vermiyor. Çok üst sıradaki dergilerde kabul olasılığı düşük. En güçlü yanımız, değerlendirmenin titizliği.
+
+### 6.6 Ders teslimi
+
+| İstenen | Not | Durum |
+|---|---|---|
+| Çalışan `.fis` ya da Python dosyası | %15 | ✅ Hazır; girdi adı düzeltilmiş kopya üretilecek |
+| Rapor: Title, Abstract, Introduction and Literature Review, Methodology and Application, Results and Discussion, References. Word'den PDF | %25 | ⏳ |
+| Sunum, 10 dakika (PPTX ya da PDF) | %10 | ⏳ |
+
+Üç teslim de zorunlu. Ders raporu ile dergi makalesi ayrı metinler olacak: önce ders raporu, sonra dergiye göre genişletilmiş hali.
+
+### 6.7 Takvim
+
+| Tarih | İş |
+|---|---|
+| 15 Aralık | Göğüs ağrısı adı, yeni `.fis` kopyası ve ekran görüntüleri; makine öğrenmesi protokolü, kodu, sentetik testleri |
+| 16 Aralık | Gerçek çalıştırma, dış test, bağımsız kontrol, yeni şekiller |
+| 17–18 Aralık | Ders raporu |
+| 19 Aralık | Sunum |
+| 20 Aralık | Son kontrol ve PDF |
+
+### 6.8 Makalenin bölümleri ve hazır malzeme
 
 | Bölüm | Malzeme |
 |---|---|
-| Giriş | Bölüm 2; hedef ve Türkiye bağlamı için Ek B |
-| Literatür | Ek A ve Ek E |
-| Yöntem | Ek D'deki İngilizce taslak; önce 6.2'deki düzeltmeler yapılmalı |
-| Sonuçlar | Bölüm 4 |
-| Tartışma, sınırlılıklar | Bölüm 7 |
-| Özet ve sonuç | En son yazılır |
+| Introduction and Literature Review | Bölüm 2, 6.4; Ek A, Ek E |
+| Methodology | Ek D'deki İngilizce taslak; önce 6.9'daki düzeltmeler yapılmalı |
+| Results and Discussion | Bölüm 4, 7 ve 6.3'ün sonuçları |
+| Abstract | En son yazılır |
 
-### 6.2 Yöntem taslağında (Ek D) yapılacak düzeltmeler
+### 6.9 Yöntem taslağında (Ek D) yapılacak düzeltmeler
 1. **Tablo X, oldpeak:** "Operational" yerine kaynaklı ve koşullu dayanak yazılmalı (Ek C). Geçiş genişliği operasyonel kalıyor.
 2. **3.10:** Üç DeLong karşılaştırması yapıldığı ve önceden planlanmış bir düzeltme olmadığı eklenmeli.
 3. **3.12:** F'nin üç modele, E ve G'nin yalnızca Mamdani'ye uygulandığı; Paket 3'te dış katların ikinci kez puanlandığı yazılmalı.
 4. **3.9:** Nadeau–Bengio düzeltmesinin tekrarlı çapraz doğrulamaya uyarlanması için Bouckaert & Frank 2004 kaynak gösterilebilir.
-5. **Son modellerin parametreleri** eklenmeli: Mamdani m = 2, eşik 47,28; ANFIS 10 epoch, eşik 49,80; lojistik regresyon eşiği 34,80. Katsayılar [logreg_coefficients.csv](../results/final_models/logreg_coefficients.csv) dosyasında.
+5. **Göğüs ağrısı (3.3, 3.7, 3.11):** "asymptomatic" yerine "typical angina (stored code 4)" yazılmalı; kodların ters belgelendiği kaynakla anlatılmalı (6.2).
+6. **Makine öğrenmesi modelleri** 3.7'ye eklenmeli; sonradan eklendikleri belirtilmeli.
+7. **Son modellerin parametreleri** eklenmeli: Mamdani m = 2, eşik 47,28; ANFIS 10 epoch, eşik 49,80; lojistik regresyon eşiği 34,80. Katsayılar [logreg_coefficients.csv](../results/final_models/logreg_coefficients.csv) dosyasında.
 
-### 6.3 Makaledeki şekiller
+### 6.10 Makaledeki şekiller
+
+Ekran görüntüleri, girdi adı düzeltilince yeniden alınacak.
 
 | Şekil | Dosya (`results/figures/`) |
 |---|---|
@@ -319,17 +446,16 @@ Analizler, modeller, şekiller ve dış test bitti. Makalenin yazımı ayrı bir
 | Yüzey grafiği | `app/app_6_surface.png` |
 | Dış katların AUC'leri, dış test ROC eğrileri, duyarlılık analizleri, hasta profili | `results_1` – `results_4` |
 
-### 6.4 Literatürde açık kalanlar
+### 6.11 Literatürde açık kalanlar
 - Tam metnine ulaşılamayan çalışmalar 🟡 ya da ⚠️ işaretli. Bunların sayıları makalede ancak "özette bildirildi" diye ya da kütüphaneden doğrulandıktan sonra kullanılabilir.
 - Yalnızca özeti ya da künyesi görülen yöntem kaynakları Ek E'de. En önemlileri: DeLong 1988, Detrano 1989, Jang 1993, Mamdani & Assilian 1975, Youden 1950.
-- Önceki öğrencinin yarım projesi hiç gelmedi; incelenemedi.
 - MATLAB deneme lisansı 12 Ocak 2027'de bitiyor. Yeni bir ekran görüntüsü gerekirse o tarihten önce alınmalı.
 
 ---
 
 ## 7. Makalede açıkça yazılacaklar
 
-1. **Hedef tanıdır, gelecekteki risk değil.** Cleveland hastaları anjiyografiye sevk edilmiş kişilerdir; genel nüfusu temsil etmez. "Asemptomatik" grubun en riskli çıkması bununla ilişkili olabilir.
+1. **Hedef tanıdır, gelecekteki risk değil.** Cleveland hastaları anjiyografiye sevk edilmiş kişilerdir; genel nüfusu temsil etmez.
 2. **Monotonluk garanti değil** (4.2). "Risk faktörü arttıkça skor hiç düşmez" yazılamaz.
 3. **K19 başarısız** ve ANFIS buna rağmen, açıkça belirtilerek karşılaştırmada kaldı.
 4. **ANFIS skorları** kişisel risk olarak yorumlanmaz; başlangıca duyarlıdır.
@@ -341,7 +467,8 @@ Analizler, modeller, şekiller ve dış test bitti. Makalenin yazımı ayrı bir
 10. **Duyarlılık analizleri** aynı 303 kaydı kullanır; bağımsız doğrulama değildir. Ortalama AUC neredeyse aynı kalırken tekil sınıflar değişiyor (4.6).
 11. **Dış test taşınabilirliği ölçer, klinik geçerliliği değil.** Veri eski (1989'da yayımlandı) ve anjiyografi yapılmış hastalardan. Hasta profili Cleveland'dan farklı.
 12. **Dış testte kural desteği:** kayıtların %30,4'ünde en güçlü kuralın Cleveland'daki desteği düşük.
-13. **Türkiye:** Çalışma Türk hastalarda geliştirilmiş ya da doğrulanmış gibi sunulmaz.
+13. **Göğüs ağrısı kodu:** UCI belgesindeki adlar ters. Kod 4'ün tipik anjina olarak okunduğu ve bunun nasıl doğrulandığı yazılır (6.2).
+14. **Makine öğrenmesi modelleri sonradan eklendi:** ilk sonuçlar görüldükten sonra, hocanın isteğiyle. Makalede böyle yazılır.
 
 ---
 
@@ -436,7 +563,7 @@ Kod açıklamalarında ve README dosyalarında bu adlara yapılan atıflar git g
 | En yüksek kalp hızı (atım/dk) | 149,6 | 22,9 | 71 | 153 | 202 |
 | oldpeak (mm) | 1,04 | 1,16 | 0 | 0,8 | 6,2 |
 
-Hastalık oranı asemptomatik göğüs ağrısında %72,9, diğer tiplerde %18–30. Tam çıktı: [stage2_eda_output.txt](../analysis/stage2_eda_output.txt).
+Hastalık oranı kod 4'te (tipik anjina, bkz. 6.2) %72,9, diğer kodlarda %18–30. Tam çıktı: [stage2_eda_output.txt](../analysis/stage2_eda_output.txt).
 
 ### Türkiye verisi
 
@@ -446,7 +573,7 @@ Hastalık oranı asemptomatik göğüs ağrısında %72,9, diğer tiplerde %18�
 | TURK-HF ([Kocabaş ve ark. 2026](https://doi.org/10.1002/clc.70353)) | Yalnızca kalp yetmezliği tanılı hastalar; karşılaştırma grubu yok |
 | WHO STEPS, TÜİK Sağlık Araştırması | Hedef kalp hastalığı değil ya da klinik ölçüm yok; ham veriye açık erişim bulunamadı |
 
-**Karar:** Türkiye bağlamı giriş ve tartışmada kaynaklarla işlenir; Türk hastalarda doğrulama gelecek çalışma olarak yazılır.
+**Karar (14 Aralık 2026):** Hocanın isteğiyle veri Cleveland olarak kalıyor ve Türkiye konusu makaleye girmiyor. Bu tablo yalnızca kayıt için duruyor.
 
 ## Ek C. Üyelik fonksiyonu parametreleri ve kaynakları
 
@@ -575,12 +702,14 @@ Sensitivity analyses used four chest pain categories, the 220 − age equation, 
 | Genders ve ark. 2011, EHJ 32(11):1316–1330, [doi](https://doi.org/10.1093/eurheartj/ehr014) | Test öncesi olasılık |
 | Gibbons ve ark. 2002, ACC/AHA egzersiz testi kılavuzu, tam metin sürümü (s. 6, 8, 13); dergideki özet sürümü Circulation 106(14):1883–1892, [doi](https://doi.org/10.1161/01.CIR.0000034670.06526.15) | oldpeak 1 ve 2 mm |
 | Hanley & McNeil 1982, Radiology 143(1):29–36, [doi](https://doi.org/10.1148/radiology.143.1.7063747) | AUC'nin anlamı |
+| Hussain 2026, Zenodo (ön baskı), [doi](https://doi.org/10.5281/zenodo.23841455) | UCI kalp verisinde tekrar, sızıntı, hastaneler arası test |
 | Khan ve ark. 2005, Am J Cardiol 96(9):1328–1333, [doi](https://doi.org/10.1016/j.amjcard.2005.06.082) | Kronotropik yetersizlik |
 | Knuuti ve ark. 2020, EHJ 41(3):407–477, [doi](https://doi.org/10.1093/eurheartj/ehz425) | ESC 2019 kronik koroner sendrom |
 | Lauer ve ark. 1999, JAMA 281(6):524, [doi](https://doi.org/10.1001/jama.281.6.524) | HR% 85 |
 | Luss ve ark. 2012, Ann Appl Stat 6(1):253–283, [doi](https://doi.org/10.1214/11-AOAS504) | İzotonik regresyon |
 | Mark ve ark. 1991, NEJM 325(12):849–853, [doi](https://doi.org/10.1056/NEJM199109193251204) | Duke skoru, egzersiz anjinası |
 | Nadeau & Bengio 2003, Mach Learn 52(3):239–281, [doi](https://doi.org/10.1023/A:1024068626366) | Düzeltilmiş t-testi |
+| Pattabhi 2026, arXiv (ön baskı), [doi](https://doi.org/10.48550/arXiv.2611.33248) | Göğüs ağrısı kodlarının ters belgelenmesi |
 | Tanaka ve ark. 2001, JACC 37(1):153–156, [doi](https://doi.org/10.1016/S0735-1097(00)01054-8) | En yüksek kalp hızı formülü |
 | Van Broekhoven & De Baets 2009, IEEE Trans Fuzzy Syst 17(5):1157–1174, [doi](https://doi.org/10.1109/TFUZZ.2009.2023328) | Monotonluk |
 | Varma & Simon 2006, BMC Bioinformatics 7:91, [doi](https://doi.org/10.1186/1471-2105-7-91) | Nested çapraz doğrulama |
