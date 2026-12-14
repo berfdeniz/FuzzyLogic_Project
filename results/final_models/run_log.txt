@@ -1,0 +1,13 @@
+run on the real data approved by the user on 2026-12-14
+frozen settings and 67 frozen files unchanged before the run
+locked choices of the final-model block: {'mamdani': {'candidate': '2', 'threshold': 47.276907001}, 'anfis': {'candidate': '10', 'threshold': 49.797188317}, 'logreg': {'candidate': 'none', 'threshold': 34.798145545}}
+complete: 1 training on 303 records, 10 epochs
+ANFIS recomputed from its 50 parameters in Python: largest difference 6.7e-14 (0-100, limit 1e-06); .fis file against the model 3.9e-12
+logistic regression: converged, classes not separated, largest residual of the score equations 1.2e-14
+mamdani_rules.csv: SHA-256 9cb209cb0950dfb45a2eec5af1a8c623f921713d76da2ad76356446affbf9abe
+anfis_parameters.csv: SHA-256 82da079f73980f98b534b17706b0c6138c57936f572571b7e9f9b013f3f5f1ac
+heart_risk_anfis_final.fis: SHA-256 83093947f71a372289fbabdbade0678b3300ab16123947c00e3ce03142a3078d
+logreg_coefficients.csv: SHA-256 9b883c0e2737446e7bd4a819fd99f39088927ccc15ba662a25934e562b8d654b
+thresholds.json: SHA-256 276b78ccaddd15be9ba65afcccfc608eb902aec4fdd865cef4add54a49b6e496
+frozen settings and 67 frozen files unchanged after the run
+manifest.json: SHA-256 4d2a68c304803b6ad52741bc9bbd5744a0843323c9af9865e11b4ac8af5daf90

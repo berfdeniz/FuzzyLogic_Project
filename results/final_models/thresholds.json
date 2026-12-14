@@ -1,0 +1,14 @@
+{
+ "anfis": {
+  "candidate": "10",
+  "threshold": 49.797188317
+ },
+ "logreg": {
+  "candidate": "none",
+  "threshold": 34.798145545
+ },
+ "mamdani": {
+  "candidate": "2",
+  "threshold": 47.276907001
+ }
+}

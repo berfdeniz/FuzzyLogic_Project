@@ -1,0 +1,33 @@
+{
+ "agreement_anfis": 6.661338147750939e-14,
+ "files_sha256": {
+  "anfis_parameters.csv": "82da079f73980f98b534b17706b0c6138c57936f572571b7e9f9b013f3f5f1ac",
+  "heart_risk_anfis_final.fis": "83093947f71a372289fbabdbade0678b3300ab16123947c00e3ce03142a3078d",
+  "logreg_coefficients.csv": "9b883c0e2737446e7bd4a819fd99f39088927ccc15ba662a25934e562b8d654b",
+  "mamdani_rules.csv": "9cb209cb0950dfb45a2eec5af1a8c623f921713d76da2ad76356446affbf9abe",
+  "thresholds.json": "276b78ccaddd15be9ba65afcccfc608eb902aec4fdd865cef4add54a49b6e496"
+ },
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "matlab": {
+  "complete": "yes",
+  "epochs_run": "10",
+  "first_training_error": "0.36749818690871838",
+  "fuzzy_logic_toolbox": "26.2 (R2026b)",
+  "largest_difference_fis_file": "3.907985046680551e-12",
+  "last_training_error": "0.36714822635529876",
+  "matlab": "26.2.0.3476561 (R2026b) Update 3",
+  "max_abs_constant": "42.825452737086444",
+  "records": "303",
+  "warnings": "0"
+ },
+ "performance": "not computed",
+ "records": 303,
+ "source": "cleveland",
+ "step": "final models on all Cleveland records"
+}
