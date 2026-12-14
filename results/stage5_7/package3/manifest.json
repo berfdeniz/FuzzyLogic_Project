@@ -1,0 +1,56 @@
+{
+ "agreement": {
+  "inner": 4.973799150320701e-12,
+  "limit": 1e-06,
+  "outer": 9.769962616701378e-13
+ },
+ "files_sha256": {
+  "D_folds.csv": "9f71d68282a6d5bf55616b0e91132b64ba2676361231931625f7da4c9f90521a",
+  "D_inner_diagnostics.csv": "7557d42fba58194c625c19164bc526c184cf56061acb531c226b85f2725246ae",
+  "D_inner_models.csv": "801128b7d8133ac45e1017f9e2c45e9361a81b72400df8773fd506f0f438bab0",
+  "D_inner_scores.csv": "4c6a9ee79aeb94b1336a12c5d94c9b2254cc8b04e4fdfad72b1acf3d0e7b61ce",
+  "D_outer_diagnostics.csv": "3072d81ed46305ec61a8fe82f1bfeba732dae2f0b1867c1a190c0826048ee3eb",
+  "D_outer_models.csv": "7b5098eef5d255adf3c59e8fc4757451cac9a028aa293e40bd4d1a6d3411b119",
+  "D_outer_scores.csv": "834894b41c106bc6140ff2cf4dc9c06b8d5337eb89ec9f38136fbf4c9ad70531",
+  "D_predictions.csv": "778878d94c8a7b177b0131850b028f2a31ae61cda905625b7085629c5d077148",
+  "D_reference_start0.csv": "1bbebb6c311f2c8afdfe468e1640da451111f4c085c2f6baba9753f565daaf7f",
+  "D_starts.csv": "0a4853b325e0ec52e9fbb6c20e6190b7880561074d9760fa4a1308a63fa2f611",
+  "D_summary.json": "87e019a778a574b4010d9f657c1f5fb08fa3bbc8df54443225ff1dc652ef5368",
+  "thresholds_locked.json": "10574a19c6226c3b185017e798f4bc03cb403f1a9e4f159e8faf8ee431da9c0c"
+ },
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "starts": "570f531a88714b2a9d1ae66c812d33217b77989d533132fe33feff1a76919f4f"
+ },
+ "matlab": {
+  "inner": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "scores": "242400",
+   "trainings": "5000",
+   "warnings": "0"
+  },
+  "outer": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "scores": "60600",
+   "trainings": "1000",
+   "warnings": "0"
+  }
+ },
+ "new_trainings": {
+  "inner": 5000,
+  "outer": 1000
+ },
+ "outer_folds_scored": "50 per start, each once",
+ "p_values": "not computed",
+ "protocol_sha256": "39bc113c3fddc8dbf4e6cfde9f9b82399cadf3b7aa5d441630a7ec971550e3d1",
+ "source": "cleveland",
+ "start_0": "not trained and not scored again",
+ "step": "5.7 package 3 (D)"
+}

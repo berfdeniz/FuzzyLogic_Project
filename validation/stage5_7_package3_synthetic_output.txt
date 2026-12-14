@@ -1,0 +1,126 @@
+Stage 5.7 package 3 tests: synthetic records only, MATLAB not started (Python stand-in, not an ANFIS)
+1. synthetic main analysis (5.5, 5.6) and analysis D, seed 51
+    frozen settings and 67 frozen files unchanged before the run
+    10 files of step 5.5 and 16 files of step 5.6 unchanged; same records, folds and lock file
+    1. start 0 read from the stored results: 50 folds, 3030 predictions; its inner scores give back the locked thresholds
+    2. inner folds, starts 1 to 20
+    STAND-IN, not MATLAB
+    inner: 5000 trainings, 242400 scores; recomputed from the exported parameters, largest difference 1.4e-12 (limit 1e-06); smallest rank 32, largest condition number 1.8e+04; no gap that would stop the rounding
+    D_inner_scores.csv: written
+    D_inner_models.csv: written
+    D_inner_diagnostics.csv: written
+    3. thresholds
+    thresholds_locked.json: written
+    1000 thresholds locked before any outer training: SHA-256 9d9a12e55e3512db5633f1de2f9d26fb8fae7c2954b7cafb33054bf2c78bff5e
+    4. outer training sets and outer test folds, once per start
+    STAND-IN, not MATLAB
+    outer: 1000 trainings, 60600 scores; recomputed from the exported parameters, largest difference 5.3e-13 (limit 1e-06); smallest rank 32, largest condition number 6.8e+03; no gap that would stop the rounding
+    D_outer_scores.csv: written
+    D_outer_models.csv: written
+    D_outer_diagnostics.csv: written
+    5. comparison with start 0
+    D_starts.csv: written
+    D_reference_start0.csv: written
+    D_folds.csv: written
+    D_predictions.csv: written
+    D_summary.json: written
+    frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+    manifest.json: written
+  [PASS] all files written and hashed  (13 files, 23 MB)
+  [PASS] only synthetic files, the fold plan and the frozen starting points were opened
+  [PASS] no p value, t statistic, sensitivity, specificity or accuracy; evaluate() not called
+2. trainings and their order
+  [PASS] one inner and one outer MATLAB run, both for the analysis
+  [PASS] 5,000 inner jobs = 20 starts x 50 blocks x 5 folds; 1,000 outer jobs = 20 x 50; no job twice
+  [PASS] start 0 and the final-model block are not trained
+  [PASS] epochs of the 5.5 lock file in every training  (45 blocks with 10 epochs)
+  [PASS] thresholds are locked before the outer run
+  [PASS] no outer test record in any inner score of its block; every test record once per start and repeat  (242,400 inner and 60,600 outer scores)
+3. thresholds in plain Python
+  [PASS] 1,000 Youden thresholds, lowest of equal ones
+4. measures in plain Python
+  [PASS] 20 rows, starts 1 to 20; start 0 only in its own file
+  [PASS] own threshold: D-1 (of 3,030) and D-4a (of 303) for every start  (D-1 36 to 125 (synthetic stand-in))
+  [PASS] own threshold: D-2 (20 shares), D-3 (of 60,600), D-4b (of 303, 200 comparisons)
+  [PASS] main threshold: D-1 (of 3,030) and D-4a (of 303) for every start  (D-1 10 to 84 (synthetic stand-in))
+  [PASS] main threshold: D-2 (20 shares), D-3 (of 60,600), D-4b (of 303, 200 comparisons)
+  [PASS] 1,000 fold AUCs and differences from the stored AUC of start 0
+  [PASS] mean AUC of every start, its spread over 20 starts and the largest of 1,000 fold differences
+  [PASS] threshold difference: median and largest of 1,000
+  [PASS] score difference: median, 95th percentile and largest, per start (3,030) and in all (60,600)
+  [PASS] range of each of 3,030 predictions over the 20 starts, without start 0
+5. known answer: 4 records, 2 repeats, 2 starts
+  [PASS] D-1: 1 and 2 of 8 with the own threshold, 1 and 0 of 8 with the main threshold
+  [PASS] D-3: 3 and 1 of 16; D-4a: 1 record per start; D-4b: 2 and 1 of 4 records
+  [PASS] range over the starts: one prediction of 8 moves by 15 points
+   the 1e-8 rule applies within the predictions of one start on one outer fold
+  [PASS] two scores 3e-9 apart, another start and another fold: no stop, both values kept
+  [PASS] two scores 3e-9 apart, another start, same fold: no stop, both values kept
+  [PASS] two scores 3e-9 apart, same start, another fold: no stop, both values kept
+  [PASS] two scores 3e-9 apart, same start and same fold: stopped
+  [PASS] same start and fold, 2e-8 apart: no stop (limit 1e-8 unchanged); equal after rounding: no stop
+  [PASS] the same for start 0: between folds no stop, within a fold stopped
+6. null test: start 0 through the same code must give back the main analysis
+  [PASS] no difference in any AUC, threshold, class or score
+  [PASS] start 0 is sent to MATLAB only with the purpose 'test'
+  [PASS] the analysis of real records refuses start 0 and any other set of starts
+7. repeated run
+  [PASS] byte-identical files  (13 files)
+   complete run in which two outer scores of different starts and folds lie 3e-9 apart
+  [PASS] the run is complete and keeps both scores  (start 1, fold 6/4 and start 9, fold 5/2)
+  [PASS] all measures are written
+8. problems stop the run (three starts)
+  [PASS] inner run, error: no threshold, no outer training
+  [PASS] inner run, nan: no threshold, no outer training
+  [PASS] inner run, row missing: no threshold, no outer training
+  [PASS] inner run, row twice: no threshold, no outer training
+  [PASS] inner run, one score: no threshold, no outer training
+  [PASS] inner run, split tie: no threshold, no outer training
+  [PASS] inner run, two starts exchanged: no threshold, no outer training
+  [PASS] inner run, one training missing: no threshold, no outer training
+  [PASS] inner run, warning in one training: no threshold, no outer training
+  [PASS] inner run, fewer epochs run: no threshold, no outer training
+  [PASS] inner run, other starting point: no threshold, no outer training
+  [PASS] inner run, other version: no threshold, no outer training
+  [PASS] inner run, warning printed: no threshold, no outer training
+  [PASS] inner run, warning recorded: no threshold, no outer training
+  [PASS] outer run, error: outer scores not kept, no measure
+  [PASS] outer run, nan: outer scores not kept, no measure
+  [PASS] outer run, row missing: outer scores not kept, no measure
+  [PASS] outer run, row twice: outer scores not kept, no measure
+  [PASS] outer run, one score: outer scores not kept, no measure
+  [PASS] outer run, split tie: outer scores not kept, no measure
+  [PASS] outer run, two starts exchanged: outer scores not kept, no measure
+  [PASS] outer run, one training missing: outer scores not kept, no measure
+  [PASS] outer run, warning in one training: outer scores not kept, no measure
+  [PASS] outer run, fewer epochs run: outer scores not kept, no measure
+  [PASS] outer run, other starting point: outer scores not kept, no measure
+  [PASS] outer run, other version: outer scores not kept, no measure
+  [PASS] outer run, warning printed: outer scores not kept, no measure
+  [PASS] outer run, warning recorded: outer scores not kept, no measure
+  [PASS] threshold file changed during the outer run: no manifest
+9. changed input files are refused before anything is trained
+  [PASS] inner scores of step 5.5
+  [PASS] lock file of step 5.5
+  [PASS] predictions of step 5.6
+  [PASS] fold plan
+  [PASS] a main class that does not follow from the stored score and threshold, with a matching manifest
+  [PASS] other outcomes
+  [PASS] file of the starting points
+  [PASS] an existing output folder
+  [PASS] nothing was trained in these cases
+10. guards of the real run (no real record is opened)
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date ['--approved', 'yes']: refused
+run on the real data approved by the user on 2000-01-01
+  [PASS] another protocol text: stopped before any record is read
+results/stage5_7/package3 exists: every start scores the outer test folds only once
+  [PASS] an existing result folder, also one of a failed run, blocks a second run
+  [PASS] the starting points are the frozen file
+  [PASS] frozen files unchanged; files of the stopped real run unchanged, no measure among them  (8 files)
+  [PASS] real results of package 3 unchanged  (14 files)
+
+80 of 80 checks passed
+matlab/score_anfis_starts.m: NOT EXECUTED, not verified by these tests

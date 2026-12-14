@@ -1,6 +1,6 @@
 # MATLAB kontrol scriptleri (Aşama 5.2 ve 5.3)
 
-**Durum:** 13 Aralık 2026'da MATLAB R2026b Update 3 ile çalıştırıldı: 85 PASS, **6 FAIL (hepsi K19)**, 30 INFO, 1 MANUAL. K19 başarısız kalıyor. Ayrıntılar: `reports/stage5_3_report_tr.md`.
+**Durum:** 13 Aralık 2026'da MATLAB R2026b Update 3 ile çalıştırıldı: 85 PASS, **6 FAIL (hepsi K19)**, 30 INFO, 1 MANUAL. K19 başarısız kalıyor. Özet: `reports/project_status_tr.md`. Bu dosyada adı geçen aşama raporları o belgede birleştirildi; tam metinleri git geçmişindedir.
 
 Scriptler çalıştırıldıkları haliyle duruyor; başlarındaki "NOT YET EXECUTED" notu bu çalıştırmadan öncesine ait.
 
@@ -14,7 +14,7 @@ cd matlab
 R = run_all_checks;
 ```
 
-Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Her satırda kontrol numarası, sonuç, ölçülen değer ve kabul ölçütü bulunur.
+Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Depodaki `checks_public.csv` bu dosyanın yerel klasör yolları çıkarılmış kopyasıdır. Her satırda kontrol numarası, sonuç, ölçülen değer ve kabul ölçütü bulunur.
 
 | Sonuç | Anlamı |
 |---|---|
@@ -44,6 +44,8 @@ Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Her satırda kontrol
 `score_inner.m` kontrol scripti değildir: Aşama 5.5'te gerçek verinin iç doğrulama skorlarını üretir ve `pipeline/run_inner.py` tarafından çağrılır (`reports/stage5_5_inner_cv_tr.md`). Dış test katlarını puanlamaz.
 
 `score_outer.m`, Aşama 5.6'da 50 dış test katını kilitli seçimlerle puanlar ve `pipeline/run_outer.py` tarafından çağrılır (`reports/stage5_6_outer_test_tr.md`).
+
+`score_grid.m`, `score_mamdani.m` ve `score_anfis_starts.m`, Aşama 5.7 analizlerinin skorlarını üretir.
 
 Diğer `.m` dosyaları yardımcı fonksiyonlardır. `fixtures/` klasörünü `validation/stage5_2_matlab_fixtures_synthetic.py` üretir.
 

@@ -1,0 +1,9007 @@
+{
+ "inner_scores_sha256": "4c6a9ee79aeb94b1336a12c5d94c9b2254cc8b04e4fdfad72b1acf3d0e7b61ce",
+ "main_lock_sha256": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+ "rule": "Youden on the pooled inner scores of the start; epochs locked in step 5.5",
+ "thresholds": [
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 1,
+   "threshold": 27.702171113,
+   "youden_j": 0.49707722990165726
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 1,
+   "threshold": 53.755664522,
+   "youden_j": 0.5278866652912455
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 1,
+   "threshold": 33.0597322,
+   "youden_j": 0.5117254659239392
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 1,
+   "threshold": 37.110280955,
+   "youden_j": 0.5440294438386042
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 1,
+   "threshold": 38.183505834,
+   "youden_j": 0.4926289926289926
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 1,
+   "threshold": 40.801319996,
+   "youden_j": 0.5236228595007222
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 1,
+   "threshold": 51.275521914,
+   "youden_j": 0.5126194897187264
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 1,
+   "threshold": 57.39931354,
+   "youden_j": 0.5341448318547557
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 1,
+   "threshold": 46.410258321,
+   "youden_j": 0.5133587786259541
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 1,
+   "threshold": 43.809236731,
+   "youden_j": 0.4674447174447174
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 1,
+   "threshold": 56.440465311,
+   "youden_j": 0.45368269032391173
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 1,
+   "threshold": 31.146730809,
+   "youden_j": 0.49845265112440673
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 1,
+   "threshold": 31.947510135,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 1,
+   "threshold": 35.369353182,
+   "youden_j": 0.530057251908397
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 1,
+   "threshold": 31.910812567,
+   "youden_j": 0.5395167895167896
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 1,
+   "threshold": 32.130657786,
+   "youden_j": 0.4853173784471494
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 1,
+   "threshold": 48.362711654,
+   "youden_j": 0.5492744653049997
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 1,
+   "threshold": 57.120024123,
+   "youden_j": 0.5341448318547557
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 1,
+   "threshold": 32.248086153,
+   "youden_j": 0.5542529989094875
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 1,
+   "threshold": 31.751811095,
+   "youden_j": 0.5196560196560196
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 1,
+   "threshold": 43.325450635,
+   "youden_j": 0.53538271095523
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 1,
+   "threshold": 38.411525048,
+   "youden_j": 0.5291245443917201
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 1,
+   "threshold": 38.093741076,
+   "youden_j": 0.5956949315727942
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 1,
+   "threshold": 50.846184136,
+   "youden_j": 0.5221510359869139
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 1,
+   "threshold": 53.060110429,
+   "youden_j": 0.5544635544635543
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 1,
+   "threshold": 72.713966458,
+   "youden_j": 0.41565229351488897
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 1,
+   "threshold": 31.334589203,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 1,
+   "threshold": 38.304368565,
+   "youden_j": 0.4950828691286706
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 1,
+   "threshold": 53.128201235,
+   "youden_j": 0.55139040348964
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 1,
+   "threshold": 31.086359601,
+   "youden_j": 0.5769860769860771
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 1,
+   "threshold": 38.779814997,
+   "youden_j": 0.4950828691286706
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 1,
+   "threshold": 66.671224465,
+   "youden_j": 0.5155078742865002
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 1,
+   "threshold": 36.076975932,
+   "youden_j": 0.4964582903514203
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 1,
+   "threshold": 40.077586027,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 1,
+   "threshold": 47.686782331,
+   "youden_j": 0.565929565929566
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 1,
+   "threshold": 64.182836536,
+   "youden_j": 0.4877243655869612
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 1,
+   "threshold": 43.821883026,
+   "youden_j": 0.466061481328657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 1,
+   "threshold": 52.480080502,
+   "youden_j": 0.5527817894230109
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 1,
+   "threshold": 50.189425885,
+   "youden_j": 0.45835605234460197
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 1,
+   "threshold": 32.690185831,
+   "youden_j": 0.5343980343980343
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 1,
+   "threshold": 49.117304462,
+   "youden_j": 0.5320129289594937
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 1,
+   "threshold": 49.928185699,
+   "youden_j": 0.5507874286500241
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 1,
+   "threshold": 34.054450472,
+   "youden_j": 0.5234853173784471
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 1,
+   "threshold": 45.49926609,
+   "youden_j": 0.5718375136314067
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 1,
+   "threshold": 37.399326061,
+   "youden_j": 0.5290745290745291
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 1,
+   "threshold": 52.664111913,
+   "youden_j": 0.4973523141462073
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 1,
+   "threshold": 38.023332831,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 1,
+   "threshold": 57.495760472,
+   "youden_j": 0.526511244068496
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 1,
+   "threshold": 39.610518898,
+   "youden_j": 0.547778080697928
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 1,
+   "threshold": 66.809921532,
+   "youden_j": 0.4676494676494676
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 2,
+   "threshold": 49.045656901,
+   "youden_j": 0.48971872635994784
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 2,
+   "threshold": 52.339557762,
+   "youden_j": 0.5098686472732274
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 2,
+   "threshold": 35.753084388,
+   "youden_j": 0.5193590537101986
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 2,
+   "threshold": 39.308286875,
+   "youden_j": 0.5427344601962922
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 2,
+   "threshold": 31.420280324,
+   "youden_j": 0.4832104832104833
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 2,
+   "threshold": 36.367766927,
+   "youden_j": 0.5062237810329413
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 2,
+   "threshold": 49.461242371,
+   "youden_j": 0.5001031565917062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 2,
+   "threshold": 60.670799796,
+   "youden_j": 0.5494120074272746
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 2,
+   "threshold": 44.820167727,
+   "youden_j": 0.499386586695747
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 2,
+   "threshold": 26.872979374,
+   "youden_j": 0.4903767403767403
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 2,
+   "threshold": 50.155091318,
+   "youden_j": 0.44254177841964104
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 2,
+   "threshold": 32.122003365,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 2,
+   "threshold": 30.455565399,
+   "youden_j": 0.5074616601334156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 2,
+   "threshold": 37.919148676,
+   "youden_j": 0.5351008724100326
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 2,
+   "threshold": 30.065652479,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 2,
+   "threshold": 33.917452837,
+   "youden_j": 0.4582903514201224
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 2,
+   "threshold": 48.112675873,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 2,
+   "threshold": 56.46502046,
+   "youden_j": 0.526511244068496
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 2,
+   "threshold": 47.707818488,
+   "youden_j": 0.5526853871319521
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 2,
+   "threshold": 28.653820992,
+   "youden_j": 0.5225225225225225
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 2,
+   "threshold": 41.995608121,
+   "youden_j": 0.5304999656144695
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 2,
+   "threshold": 34.193232334,
+   "youden_j": 0.5221098961556976
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 2,
+   "threshold": 45.340731011,
+   "youden_j": 0.5784333952272882
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 2,
+   "threshold": 50.222254717,
+   "youden_j": 0.5234460196292257
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 2,
+   "threshold": 51.306224275,
+   "youden_j": 0.5587633087633088
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 2,
+   "threshold": 68.390624189,
+   "youden_j": 0.42603672374664736
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 2,
+   "threshold": 34.98229579,
+   "youden_j": 0.5186025720376866
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 2,
+   "threshold": 41.014626027,
+   "youden_j": 0.4909566054604222
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 2,
+   "threshold": 48.41220391,
+   "youden_j": 0.5297846237731734
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 2,
+   "threshold": 49.569753701,
+   "youden_j": 0.5526208026208026
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 2,
+   "threshold": 40.015310317,
+   "youden_j": 0.49370744790592114
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 2,
+   "threshold": 65.188831475,
+   "youden_j": 0.5168832955092497
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 2,
+   "threshold": 35.345560222,
+   "youden_j": 0.5054672993604292
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 2,
+   "threshold": 42.94403261,
+   "youden_j": 0.4662622682660851
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 2,
+   "threshold": 48.781223239,
+   "youden_j": 0.565929565929566
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 2,
+   "threshold": 53.003032059,
+   "youden_j": 0.4820851385736882
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 2,
+   "threshold": 53.170491175,
+   "youden_j": 0.4661990234509319
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 2,
+   "threshold": 44.523394724,
+   "youden_j": 0.5520253077504984
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 2,
+   "threshold": 63.89124749,
+   "youden_j": 0.4658533260632498
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 2,
+   "threshold": 37.690523185,
+   "youden_j": 0.5243652743652745
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 2,
+   "threshold": 44.851928951,
+   "youden_j": 0.5312564472869816
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 2,
+   "threshold": 53.250122354,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 2,
+   "threshold": 40.154374751,
+   "youden_j": 0.5269926414964583
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 2,
+   "threshold": 41.652457515,
+   "youden_j": 0.58206106870229
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 2,
+   "threshold": 43.847589476,
+   "youden_j": 0.5128992628992628
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 2,
+   "threshold": 29.771783382,
+   "youden_j": 0.5060862389106664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 2,
+   "threshold": 48.062714315,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 2,
+   "threshold": 57.448475233,
+   "youden_j": 0.5175022350594869
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 2,
+   "threshold": 52.073397097,
+   "youden_j": 0.5156761177753544
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 2,
+   "threshold": 67.717918381,
+   "youden_j": 0.48423423423423406
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 3,
+   "threshold": 51.053704393,
+   "youden_j": 0.4973523141462073
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 3,
+   "threshold": 52.82788156,
+   "youden_j": 0.5098686472732274
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 3,
+   "threshold": 35.874563234,
+   "youden_j": 0.5179836324874492
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 3,
+   "threshold": 39.402254695,
+   "youden_j": 0.5592966194111233
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 3,
+   "threshold": 34.822977916,
+   "youden_j": 0.49836199836199846
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 3,
+   "threshold": 40.33069551,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 3,
+   "threshold": 50.540432135,
+   "youden_j": 0.5139949109414759
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 3,
+   "threshold": 58.354158143,
+   "youden_j": 0.5494120074272746
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 3,
+   "threshold": 47.490934232,
+   "youden_j": 0.5273309705561613
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 3,
+   "threshold": 51.663399943,
+   "youden_j": 0.47113022113022107
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 3,
+   "threshold": 57.710969295,
+   "youden_j": 0.45368269032391173
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 3,
+   "threshold": 69.160940773,
+   "youden_j": 0.48985626848222275
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 3,
+   "threshold": 30.894256268,
+   "youden_j": 0.5150952479196753
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 3,
+   "threshold": 35.738794409,
+   "youden_j": 0.5363958560523447
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 3,
+   "threshold": 32.022288681,
+   "youden_j": 0.5319410319410318
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 3,
+   "threshold": 31.831838227,
+   "youden_j": 0.4700502028746303
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 3,
+   "threshold": 48.274563311,
+   "youden_j": 0.5340072897324806
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 3,
+   "threshold": 53.00441122,
+   "youden_j": 0.5292620865139948
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 3,
+   "threshold": 48.261735961,
+   "youden_j": 0.5437568157033805
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 3,
+   "threshold": 27.008031094,
+   "youden_j": 0.5239557739557741
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 3,
+   "threshold": 39.25997571,
+   "youden_j": 0.5152327900419502
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 3,
+   "threshold": 33.455688099,
+   "youden_j": 0.529743483941957
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 3,
+   "threshold": 41.165980616,
+   "youden_j": 0.5839350801182861
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 3,
+   "threshold": 50.102613876,
+   "youden_j": 0.5310796074154853
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 3,
+   "threshold": 52.663912775,
+   "youden_j": 0.5558968058968059
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 3,
+   "threshold": 68.30057724,
+   "youden_j": 0.42741214496939683
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 3,
+   "threshold": 33.670614209,
+   "youden_j": 0.519977993260436
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 3,
+   "threshold": 36.544484219,
+   "youden_j": 0.4978337115741698
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 3,
+   "threshold": 47.810675696,
+   "youden_j": 0.5297846237731734
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 3,
+   "threshold": 31.423706538,
+   "youden_j": 0.5452497952497954
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 3,
+   "threshold": 40.588137017,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 3,
+   "threshold": 63.626833981,
+   "youden_j": 0.5272677257410083
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 3,
+   "threshold": 58.295595152,
+   "youden_j": 0.4981087958187196
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 3,
+   "threshold": 40.761724747,
+   "youden_j": 0.49304798255179927
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 3,
+   "threshold": 49.964757638,
+   "youden_j": 0.5630630630630631
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 3,
+   "threshold": 57.708164646,
+   "youden_j": 0.4752080324599408
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 3,
+   "threshold": 59.52206651,
+   "youden_j": 0.46344818100543295
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 3,
+   "threshold": 46.639348775,
+   "youden_j": 0.5582834743140088
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 3,
+   "threshold": 64.31209999,
+   "youden_j": 0.4721919302071973
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 3,
+   "threshold": 57.961798571,
+   "youden_j": 0.527846027846028
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 3,
+   "threshold": 50.11904086,
+   "youden_j": 0.5382710955230039
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 3,
+   "threshold": 51.87290404,
+   "youden_j": 0.557045595213534
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 3,
+   "threshold": 37.749694599,
+   "youden_j": 0.5283680627192078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 3,
+   "threshold": 43.752835398,
+   "youden_j": 0.5718375136314067
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 3,
+   "threshold": 38.030703827,
+   "youden_j": 0.5124897624897624
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 3,
+   "threshold": 52.026910706,
+   "youden_j": 0.5077367443779659
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 3,
+   "threshold": 51.334581123,
+   "youden_j": 0.5132384292689636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 3,
+   "threshold": 55.669259276,
+   "youden_j": 0.5251358228457466
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 3,
+   "threshold": 43.101954821,
+   "youden_j": 0.5171074154852779
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 3,
+   "threshold": 69.02262168,
+   "youden_j": 0.4737919737919738
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 4,
+   "threshold": 28.880249514,
+   "youden_j": 0.49707722990165726
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 4,
+   "threshold": 52.454075659,
+   "youden_j": 0.5112440684959769
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 4,
+   "threshold": 32.269286446,
+   "youden_j": 0.5221098961556976
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 4,
+   "threshold": 42.743841784,
+   "youden_j": 0.5464830970556163
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 4,
+   "threshold": 32.569269007,
+   "youden_j": 0.49078624078624067
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 4,
+   "threshold": 40.392160924,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 4,
+   "threshold": 56.632993089,
+   "youden_j": 0.5098686472732274
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 4,
+   "threshold": 59.410328815,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 4,
+   "threshold": 41.125868427,
+   "youden_j": 0.5172437295528898
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 4,
+   "threshold": 33.194610044,
+   "youden_j": 0.46519246519246504
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 4,
+   "threshold": 54.139458285,
+   "youden_j": 0.4550581115466612
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 4,
+   "threshold": 32.560151657,
+   "youden_j": 0.5033353964651675
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 4,
+   "threshold": 57.405550287,
+   "youden_j": 0.5112440684959769
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 4,
+   "threshold": 39.009556579,
+   "youden_j": 0.5172437295528898
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 4,
+   "threshold": 63.169128863,
+   "youden_j": 0.527846027846028
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 4,
+   "threshold": 41.848663718,
+   "youden_j": 0.4688123237741557
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 4,
+   "threshold": 51.538834441,
+   "youden_j": 0.5361391926277421
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 4,
+   "threshold": 54.054788274,
+   "youden_j": 0.5445292620865141
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 4,
+   "threshold": 50.239450115,
+   "youden_j": 0.55139040348964
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 4,
+   "threshold": 23.393419314,
+   "youden_j": 0.5221130221130221
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 4,
+   "threshold": 45.327901837,
+   "youden_j": 0.5236228595007222
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 4,
+   "threshold": 32.736968575,
+   "youden_j": 0.5415033353964653
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 4,
+   "threshold": 37.719664272,
+   "youden_j": 0.5727941682140156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 4,
+   "threshold": 47.253166776,
+   "youden_j": 0.5489367502726281
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 4,
+   "threshold": 50.628108654,
+   "youden_j": 0.5663390663390664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 4,
+   "threshold": 65.958903468,
+   "youden_j": 0.41214496939687795
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 4,
+   "threshold": 33.635628788,
+   "youden_j": 0.519977993260436
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 4,
+   "threshold": 35.311551119,
+   "youden_j": 0.48256653600165045
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 4,
+   "threshold": 50.334000907,
+   "youden_j": 0.537418211559433
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 4,
+   "threshold": 30.333877535,
+   "youden_j": 0.5452497952497954
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 4,
+   "threshold": 41.299454103,
+   "youden_j": 0.49996561446943133
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 4,
+   "threshold": 61.610244913,
+   "youden_j": 0.5133759713912385
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 4,
+   "threshold": 59.131280415,
+   "youden_j": 0.4904752080324599
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 4,
+   "threshold": 41.081325401,
+   "youden_j": 0.5006815703380589
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 4,
+   "threshold": 49.936819028,
+   "youden_j": 0.5630630630630631
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 4,
+   "threshold": 62.214730544,
+   "youden_j": 0.4967333745959701
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 4,
+   "threshold": 33.578434228,
+   "youden_j": 0.4604222543153842
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 4,
+   "threshold": 38.351923709,
+   "youden_j": 0.5679114228732549
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 4,
+   "threshold": 48.959566912,
+   "youden_j": 0.4698745910577973
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 4,
+   "threshold": 50.639377563,
+   "youden_j": 0.5454545454545454
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 4,
+   "threshold": 49.747361245,
+   "youden_j": 0.5410219379685028
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 4,
+   "threshold": 54.675691523,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 4,
+   "threshold": 38.757706368,
+   "youden_j": 0.5207344749329481
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 4,
+   "threshold": 41.542819819,
+   "youden_j": 0.5654989094874592
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 4,
+   "threshold": 38.667744487,
+   "youden_j": 0.5200655200655202
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 4,
+   "threshold": 33.493999844,
+   "youden_j": 0.5172271508149371
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 4,
+   "threshold": 49.996283218,
+   "youden_j": 0.5236228595007222
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 4,
+   "threshold": 57.023868609,
+   "youden_j": 0.5278866652912455
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 4,
+   "threshold": 40.24885214,
+   "youden_j": 0.5235823336968375
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 4,
+   "threshold": 68.485812622,
+   "youden_j": 0.47522522522522515
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 5,
+   "threshold": 29.019113468,
+   "youden_j": 0.48806822089264834
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 5,
+   "threshold": 51.397236771,
+   "youden_j": 0.5036104807097175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 5,
+   "threshold": 34.831104684,
+   "youden_j": 0.5269926414964583
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 5,
+   "threshold": 38.140343479,
+   "youden_j": 0.5516630316248636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 5,
+   "threshold": 46.620073083,
+   "youden_j": 0.4920147420147418
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 5,
+   "threshold": 43.657853937,
+   "youden_j": 0.5132384292689636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 5,
+   "threshold": 44.318610522,
+   "youden_j": 0.49934667491919393
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 5,
+   "threshold": 63.122904812,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 5,
+   "threshold": 45.236095706,
+   "youden_j": 0.5070201744820064
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 5,
+   "threshold": 30.415868505,
+   "youden_j": 0.4770679770679771
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 5,
+   "threshold": 54.852824694,
+   "youden_j": 0.4307819269651332
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 5,
+   "threshold": 32.729708297,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 5,
+   "threshold": 33.046576667,
+   "youden_j": 0.5109689842514271
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 5,
+   "threshold": 38.405689778,
+   "youden_j": 0.5261723009814614
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 5,
+   "threshold": 36.614322873,
+   "youden_j": 0.5305077805077807
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 5,
+   "threshold": 28.628351464,
+   "youden_j": 0.469293721202118
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 5,
+   "threshold": 52.054424975,
+   "youden_j": 0.5271301836187332
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 5,
+   "threshold": 50.998029881,
+   "youden_j": 0.5410219379685028
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 5,
+   "threshold": 50.998734892,
+   "youden_j": 0.5488004362050165
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 5,
+   "threshold": 23.392993136,
+   "youden_j": 0.5401310401310402
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 5,
+   "threshold": 43.362246695,
+   "youden_j": 0.53538271095523
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 5,
+   "threshold": 32.500972323,
+   "youden_j": 0.5338697476102057
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 5,
+   "threshold": 43.103499324,
+   "youden_j": 0.5721752286637782
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 5,
+   "threshold": 51.337168245,
+   "youden_j": 0.5476417666303162
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 5,
+   "threshold": 54.748679168,
+   "youden_j": 0.5620393120393121
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 5,
+   "threshold": 67.922438302,
+   "youden_j": 0.42603672374664736
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 5,
+   "threshold": 33.211617567,
+   "youden_j": 0.528987002269445
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 5,
+   "threshold": 38.97277966,
+   "youden_j": 0.5027164569149303
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 5,
+   "threshold": 42.067005621,
+   "youden_j": 0.534964558342421
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 5,
+   "threshold": 48.704317123,
+   "youden_j": 0.5526208026208026
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 5,
+   "threshold": 40.392353574,
+   "youden_j": 0.4833230176741625
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 5,
+   "threshold": 60.69862892,
+   "youden_j": 0.505742383604979
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 5,
+   "threshold": 33.4967402,
+   "youden_j": 0.49920913279691903
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 5,
+   "threshold": 41.90097849,
+   "youden_j": 0.49304798255179927
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 5,
+   "threshold": 49.147752123,
+   "youden_j": 0.5735053235053236
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 5,
+   "threshold": 54.85809607,
+   "youden_j": 0.5036104807097175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 5,
+   "threshold": 52.79167071,
+   "youden_j": 0.4432982600921531
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 5,
+   "threshold": 37.531319552,
+   "youden_j": 0.5602778350869952
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 5,
+   "threshold": 47.964707388,
+   "youden_j": 0.471169574700109
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 5,
+   "threshold": 34.39042484,
+   "youden_j": 0.5300982800982801
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 5,
+   "threshold": 43.669670919,
+   "youden_j": 0.5326318685097311
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 5,
+   "threshold": 56.039833351,
+   "youden_j": 0.5390275771955162
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 5,
+   "threshold": 40.480797387,
+   "youden_j": 0.5283680627192078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 5,
+   "threshold": 41.559439669,
+   "youden_j": 0.5744274809160306
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 5,
+   "threshold": 26.091729051,
+   "youden_j": 0.5221130221130221
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 5,
+   "threshold": 31.033452662,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 5,
+   "threshold": 48.642770878,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 5,
+   "threshold": 55.205733806,
+   "youden_j": 0.504985901932467
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 5,
+   "threshold": 50.5163155,
+   "youden_j": 0.5169711014176661
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 5,
+   "threshold": 67.473809254,
+   "youden_j": 0.48423423423423406
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 6,
+   "threshold": 30.427893614,
+   "youden_j": 0.49295096623340884
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 6,
+   "threshold": 49.952981687,
+   "youden_j": 0.5139949109414759
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 6,
+   "threshold": 34.881780371,
+   "youden_j": 0.5117254659239392
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 6,
+   "threshold": 37.869006557,
+   "youden_j": 0.5516630316248636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 6,
+   "threshold": 33.723645837,
+   "youden_j": 0.5073710073710074
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 6,
+   "threshold": 42.087996987,
+   "youden_j": 0.5236228595007222
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 6,
+   "threshold": 48.140941438,
+   "youden_j": 0.5091121656007154
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 6,
+   "threshold": 58.30590567,
+   "youden_j": 0.5494120074272746
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 6,
+   "threshold": 38.790286792,
+   "youden_j": 0.4790757906215921
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 6,
+   "threshold": 33.05104495,
+   "youden_j": 0.46949221949221953
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 6,
+   "threshold": 46.430733268,
+   "youden_j": 0.4300254452926209
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 6,
+   "threshold": 32.185486109,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 6,
+   "threshold": 52.843433338,
+   "youden_j": 0.5063613231552162
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 6,
+   "threshold": 34.69976868,
+   "youden_j": 0.5376908396946565
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 6,
+   "threshold": 55.809419396,
+   "youden_j": 0.5335790335790336
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 6,
+   "threshold": 32.938622835,
+   "youden_j": 0.49295096623340884
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 6,
+   "threshold": 46.70525173,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 6,
+   "threshold": 58.973239949,
+   "youden_j": 0.553538271095523
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 6,
+   "threshold": 46.987611384,
+   "youden_j": 0.5526853871319521
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 6,
+   "threshold": 23.373262938,
+   "youden_j": 0.5296887796887797
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 6,
+   "threshold": 44.785190318,
+   "youden_j": 0.5340072897324806
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 6,
+   "threshold": 36.580714884,
+   "youden_j": 0.5332508080599685
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 6,
+   "threshold": 44.840135562,
+   "youden_j": 0.5860669830135479
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 6,
+   "threshold": 50.072574557,
+   "youden_j": 0.5260359869138496
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 6,
+   "threshold": 49.337427809,
+   "youden_j": 0.5526208026208026
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 6,
+   "threshold": 38.32094428,
+   "youden_j": 0.40987552437934127
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 6,
+   "threshold": 32.147385184,
+   "youden_j": 0.5137198266969261
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 6,
+   "threshold": 40.755320546,
+   "youden_j": 0.5179836324874492
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 6,
+   "threshold": 51.162220304,
+   "youden_j": 0.5271946564885495
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 6,
+   "threshold": 28.878501003,
+   "youden_j": 0.5556920556920555
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 6,
+   "threshold": 38.378396524,
+   "youden_j": 0.5040918781376797
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 6,
+   "threshold": 57.246889264,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 6,
+   "threshold": 46.548370577,
+   "youden_j": 0.48270407812392535
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 6,
+   "threshold": 40.385558658,
+   "youden_j": 0.49304798255179927
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 6,
+   "threshold": 46.075241678,
+   "youden_j": 0.5597870597870598
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 6,
+   "threshold": 58.880753693,
+   "youden_j": 0.5098686472732274
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 6,
+   "threshold": 56.696672877,
+   "youden_j": 0.44054741764665417
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 6,
+   "threshold": 37.906518866,
+   "youden_j": 0.5526442473007358
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 6,
+   "threshold": 55.878258895,
+   "youden_j": 0.4710332606324972
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 6,
+   "threshold": 37.468871983,
+   "youden_j": 0.5257985257985258
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 6,
+   "threshold": 46.390397914,
+   "youden_j": 0.5347637714049929
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 6,
+   "threshold": 46.921179481,
+   "youden_j": 0.5445292620865141
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 6,
+   "threshold": 35.917433553,
+   "youden_j": 0.5477615019599753
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 6,
+   "threshold": 42.327952432,
+   "youden_j": 0.5896946564885495
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 6,
+   "threshold": 28.922084874,
+   "youden_j": 0.5253890253890252
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 6,
+   "threshold": 33.832093499,
+   "youden_j": 0.49157554501065936
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 6,
+   "threshold": 37.712924318,
+   "youden_j": 0.5283680627192078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 6,
+   "threshold": 32.064537895,
+   "youden_j": 0.526236159823946
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 6,
+   "threshold": 48.868129663,
+   "youden_j": 0.5182660850599783
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 6,
+   "threshold": 54.605874378,
+   "youden_j": 0.46539721539721546
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 7,
+   "threshold": 49.208854077,
+   "youden_j": 0.4820851385736882
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 7,
+   "threshold": 56.309915407,
+   "youden_j": 0.5008596382642185
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 7,
+   "threshold": 36.846011868,
+   "youden_j": 0.5242417990509594
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 7,
+   "threshold": 40.099955681,
+   "youden_j": 0.5414394765539803
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 7,
+   "threshold": 34.351539489,
+   "youden_j": 0.49836199836199846
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 7,
+   "threshold": 35.782681988,
+   "youden_j": 0.5075992022556908
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 7,
+   "threshold": 48.606694872,
+   "youden_j": 0.5167457533869748
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 7,
+   "threshold": 58.40857007,
+   "youden_j": 0.5584210164362835
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 7,
+   "threshold": 49.139632516,
+   "youden_j": 0.5094738276990185
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 7,
+   "threshold": 33.401658391,
+   "youden_j": 0.46519246519246504
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 7,
+   "threshold": 57.569327132,
+   "youden_j": 0.45368269032391173
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 7,
+   "threshold": 36.27405685,
+   "youden_j": 0.5005845540196685
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 7,
+   "threshold": 30.268603838,
+   "youden_j": 0.5060862389106664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 7,
+   "threshold": 36.575612061,
+   "youden_j": 0.5351008724100326
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 7,
+   "threshold": 28.791911591,
+   "youden_j": 0.534807534807535
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 7,
+   "threshold": 34.64303382,
+   "youden_j": 0.46729936042913156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 7,
+   "threshold": 48.882389656,
+   "youden_j": 0.54164087751874
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 7,
+   "threshold": 55.574698536,
+   "youden_j": 0.5327694106320062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 7,
+   "threshold": 33.723658215,
+   "youden_j": 0.5453244274809159
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 7,
+   "threshold": 23.699068998,
+   "youden_j": 0.5145372645372646
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 7,
+   "threshold": 37.805361167,
+   "youden_j": 0.5013410356921808
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 7,
+   "threshold": 45.803981468,
+   "youden_j": 0.5194965958324738
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 7,
+   "threshold": 42.550737113,
+   "youden_j": 0.5915686679045458
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 7,
+   "threshold": 47.693093643,
+   "youden_j": 0.5234460196292257
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 7,
+   "threshold": 54.013299099,
+   "youden_j": 0.5620393120393121
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 7,
+   "threshold": 75.271283068,
+   "youden_j": 0.439928478096417
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 7,
+   "threshold": 31.478489405,
+   "youden_j": 0.5137198266969261
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 7,
+   "threshold": 33.992117511,
+   "youden_j": 0.4839419572243999
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 7,
+   "threshold": 49.431799452,
+   "youden_j": 0.5297846237731734
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 7,
+   "threshold": 49.125027808,
+   "youden_j": 0.5526208026208026
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 7,
+   "threshold": 39.753853644,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 7,
+   "threshold": 63.270775354,
+   "youden_j": 0.5272677257410083
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 7,
+   "threshold": 34.725300324,
+   "youden_j": 0.48882470256516064
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 7,
+   "threshold": 41.288359974,
+   "youden_j": 0.4612186477644493
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 7,
+   "threshold": 47.833641239,
+   "youden_j": 0.5507780507780509
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 7,
+   "threshold": 34.001678016,
+   "youden_j": 0.48256653600165045
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 7,
+   "threshold": 54.456691264,
+   "youden_j": 0.481466199023451
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 7,
+   "threshold": 45.039202006,
+   "youden_j": 0.5596588955367581
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 7,
+   "threshold": 63.853772445,
+   "youden_j": 0.4811205016357687
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 7,
+   "threshold": 48.840880887,
+   "youden_j": 0.5165847665847667
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 7,
+   "threshold": 44.88734498,
+   "youden_j": 0.5326318685097311
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 7,
+   "threshold": 51.796056071,
+   "youden_j": 0.5417784196410151
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 7,
+   "threshold": 43.607143044,
+   "youden_j": 0.5138573688192007
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 7,
+   "threshold": 37.696353697,
+   "youden_j": 0.5719738276990185
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 7,
+   "threshold": 46.632506933,
+   "youden_j": 0.5100327600327601
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 7,
+   "threshold": 52.02810419,
+   "youden_j": 0.5077367443779659
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 7,
+   "threshold": 47.672950719,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 7,
+   "threshold": 56.501965123,
+   "youden_j": 0.5175022350594869
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 7,
+   "threshold": 45.321896589,
+   "youden_j": 0.5247410032715376
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 7,
+   "threshold": 65.596572232,
+   "youden_j": 0.48566748566748563
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 8,
+   "threshold": 28.705257491,
+   "youden_j": 0.4957018086789078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 8,
+   "threshold": 51.494007733,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 8,
+   "threshold": 37.144109917,
+   "youden_j": 0.5242417990509594
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 8,
+   "threshold": 42.941545626,
+   "youden_j": 0.5451881134133041
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 8,
+   "threshold": 35.794436372,
+   "youden_j": 0.4893529893529893
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 8,
+   "threshold": 37.089092557,
+   "youden_j": 0.5138573688192007
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 8,
+   "threshold": 54.477347429,
+   "youden_j": 0.5036104807097175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 8,
+   "threshold": 60.795322988,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 8,
+   "threshold": 42.287016582,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 8,
+   "threshold": 27.194770813,
+   "youden_j": 0.46478296478296466
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 8,
+   "threshold": 56.160783525,
+   "youden_j": 0.45368269032391173
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 8,
+   "threshold": 32.375283729,
+   "youden_j": 0.5241042569286845
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 8,
+   "threshold": 30.146581725,
+   "youden_j": 0.5060862389106664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 8,
+   "threshold": 37.603579729,
+   "youden_j": 0.5351008724100326
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 8,
+   "threshold": 30.412791251,
+   "youden_j": 0.540950040950041
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 8,
+   "threshold": 32.958936194,
+   "youden_j": 0.4763083694381405
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 8,
+   "threshold": 47.259540835,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 8,
+   "threshold": 60.300246471,
+   "youden_j": 0.5313939894092565
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 8,
+   "threshold": 49.148432339,
+   "youden_j": 0.5437568157033805
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 8,
+   "threshold": 29.735558773,
+   "youden_j": 0.521089271089271
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 8,
+   "threshold": 42.386533492,
+   "youden_j": 0.5291245443917201
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 8,
+   "threshold": 37.256856937,
+   "youden_j": 0.5214909566054604
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 8,
+   "threshold": 42.812607991,
+   "youden_j": 0.5721752286637782
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 8,
+   "threshold": 53.112978211,
+   "youden_j": 0.51956106870229
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 8,
+   "threshold": 51.530366471,
+   "youden_j": 0.5663390663390664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 8,
+   "threshold": 68.617796012,
+   "youden_j": 0.4184031359603879
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 8,
+   "threshold": 32.726073459,
+   "youden_j": 0.528987002269445
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 8,
+   "threshold": 40.14409085,
+   "youden_j": 0.49370744790592114
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 8,
+   "threshold": 47.898012223,
+   "youden_j": 0.5297846237731734
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 8,
+   "threshold": 49.895370982,
+   "youden_j": 0.5436117936117937
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 8,
+   "threshold": 40.08829943,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 8,
+   "threshold": 65.924911103,
+   "youden_j": 0.5168832955092497
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 8,
+   "threshold": 33.141037232,
+   "youden_j": 0.5068427205831787
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 8,
+   "threshold": 40.549705773,
+   "youden_j": 0.46755725190839703
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 8,
+   "threshold": 49.424337875,
+   "youden_j": 0.5735053235053236
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 8,
+   "threshold": 61.890243295,
+   "youden_j": 0.4710817687916924
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 8,
+   "threshold": 55.016324707,
+   "youden_j": 0.457190014441923
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 8,
+   "threshold": 44.344035418,
+   "youden_j": 0.5534007289732479
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 8,
+   "threshold": 47.901803596,
+   "youden_j": 0.45719738276990185
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 8,
+   "threshold": 37.533024363,
+   "youden_j": 0.5243652743652745
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 8,
+   "threshold": 43.826980981,
+   "youden_j": 0.5340072897324806
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 8,
+   "threshold": 51.679455654,
+   "youden_j": 0.5494120074272746
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 8,
+   "threshold": 40.019830821,
+   "youden_j": 0.5360016505054674
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 8,
+   "threshold": 41.239870348,
+   "youden_j": 0.58206106870229
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 8,
+   "threshold": 35.873754588,
+   "youden_j": 0.5063472563472564
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 8,
+   "threshold": 51.349133789,
+   "youden_j": 0.5001031565917062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 8,
+   "threshold": 48.239722934,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 8,
+   "threshold": 57.391967911,
+   "youden_j": 0.5327694106320062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 8,
+   "threshold": 43.846005212,
+   "youden_j": 0.5081788440567068
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 8,
+   "threshold": 67.215940524,
+   "youden_j": 0.48423423423423406
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 9,
+   "threshold": 30.198052849,
+   "youden_j": 0.5095935630286776
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 9,
+   "threshold": 46.473522066,
+   "youden_j": 0.5257547623959837
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 9,
+   "threshold": 35.264753985,
+   "youden_j": 0.5256172202737088
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 9,
+   "threshold": 42.482907307,
+   "youden_j": 0.5388495092693566
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 9,
+   "threshold": 52.894941866,
+   "youden_j": 0.5151515151515151
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 9,
+   "threshold": 38.223322517,
+   "youden_j": 0.5048483598101918
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 9,
+   "threshold": 44.079765038,
+   "youden_j": 0.5222474382779727
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 9,
+   "threshold": 63.471552034,
+   "youden_j": 0.5286431469637576
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 9,
+   "threshold": 42.477072132,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 9,
+   "threshold": 33.046972814,
+   "youden_j": 0.4832104832104833
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 9,
+   "threshold": 46.970117968,
+   "youden_j": 0.4376590330788803
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 9,
+   "threshold": 33.894390927,
+   "youden_j": 0.5109689842514271
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 9,
+   "threshold": 44.538239566,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 9,
+   "threshold": 35.67080083,
+   "youden_j": 0.5274672846237731
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 9,
+   "threshold": 30.939917389,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 9,
+   "threshold": 33.02203614,
+   "youden_j": 0.4853173784471494
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 9,
+   "threshold": 46.503321601,
+   "youden_j": 0.5326318685097311
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 9,
+   "threshold": 53.346563034,
+   "youden_j": 0.5486555257547625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 9,
+   "threshold": 46.78778469,
+   "youden_j": 0.5450517993456925
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 9,
+   "threshold": 32.533826512,
+   "youden_j": 0.5272317772317772
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 9,
+   "threshold": 46.795271452,
+   "youden_j": 0.5478990440822502
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 9,
+   "threshold": 35.133971977,
+   "youden_j": 0.5526442473007358
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 9,
+   "threshold": 37.121354096,
+   "youden_j": 0.5727941682140156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 9,
+   "threshold": 48.165858417,
+   "youden_j": 0.5591603053435115
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 9,
+   "threshold": 55.580424786,
+   "youden_j": 0.5696150696150695
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 9,
+   "threshold": 39.692925384,
+   "youden_j": 0.40987552437934127
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 9,
+   "threshold": 34.914979621,
+   "youden_j": 0.5276115810466955
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 9,
+   "threshold": 39.325558781,
+   "youden_j": 0.484698438896912
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 9,
+   "threshold": 39.347117448,
+   "youden_j": 0.5541166848418757
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 9,
+   "threshold": 50.015631329,
+   "youden_j": 0.5360360360360361
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 9,
+   "threshold": 41.101745606,
+   "youden_j": 0.47293858744240413
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 9,
+   "threshold": 62.864158192,
+   "youden_j": 0.512000550168489
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 9,
+   "threshold": 37.771382835,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 9,
+   "threshold": 48.232884759,
+   "youden_j": 0.4942066521264994
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 9,
+   "threshold": 48.896160687,
+   "youden_j": 0.5735053235053236
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 9,
+   "threshold": 50.281709781,
+   "youden_j": 0.5091121656007154
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 9,
+   "threshold": 33.513538324,
+   "youden_j": 0.4798156935561515
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 9,
+   "threshold": 44.767634729,
+   "youden_j": 0.5610343167595075
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 9,
+   "threshold": 59.341991972,
+   "youden_j": 0.4863004362050165
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 9,
+   "threshold": 55.580195131,
+   "youden_j": 0.5425880425880427
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 9,
+   "threshold": 54.394847151,
+   "youden_j": 0.5251358228457466
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 9,
+   "threshold": 51.506254621,
+   "youden_j": 0.5341448318547557
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 9,
+   "threshold": 31.39173598,
+   "youden_j": 0.5352451688329551
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 9,
+   "threshold": 38.10374622,
+   "youden_j": 0.5693838604143948
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 9,
+   "threshold": 32.653591391,
+   "youden_j": 0.5391072891072892
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 9,
+   "threshold": 36.057658179,
+   "youden_j": 0.5144763083694381
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 9,
+   "threshold": 48.202490822,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 9,
+   "threshold": 43.191439006,
+   "youden_j": 0.5340072897324806
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 9,
+   "threshold": 33.376325075,
+   "youden_j": 0.5211286804798254
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 9,
+   "threshold": 51.350566566,
+   "youden_j": 0.4909909909909911
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 10,
+   "threshold": 29.158414771,
+   "youden_j": 0.49707722990165726
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 10,
+   "threshold": 51.780707386,
+   "youden_j": 0.5278866652912455
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 10,
+   "threshold": 35.816934838,
+   "youden_j": 0.5332508080599685
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 10,
+   "threshold": 38.777656295,
+   "youden_j": 0.5503680479825519
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 10,
+   "threshold": 47.997378698,
+   "youden_j": 0.48914823914823913
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 10,
+   "threshold": 41.446264806,
+   "youden_j": 0.5069802627054534
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 10,
+   "threshold": 51.857360007,
+   "youden_j": 0.5126194897187264
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 10,
+   "threshold": 59.106196078,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 10,
+   "threshold": 42.22577246,
+   "youden_j": 0.5172437295528898
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 10,
+   "threshold": 46.703559799,
+   "youden_j": 0.4768632268632267
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 10,
+   "threshold": 55.854193662,
+   "youden_j": 0.46269169933292087
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 10,
+   "threshold": 30.123014405,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 10,
+   "threshold": 31.082716035,
+   "youden_j": 0.5060862389106664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 10,
+   "threshold": 34.133682719,
+   "youden_j": 0.5326472191930207
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 10,
+   "threshold": 28.781001643,
+   "youden_j": 0.534807534807535
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 10,
+   "threshold": 28.925142815,
+   "youden_j": 0.48318547555188784
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 10,
+   "threshold": 48.483050122,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 10,
+   "threshold": 50.974745532,
+   "youden_j": 0.5333883501822432
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 10,
+   "threshold": 49.471942394,
+   "youden_j": 0.5437568157033805
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 10,
+   "threshold": 23.636825611,
+   "youden_j": 0.5235462735462737
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 10,
+   "threshold": 42.68175455,
+   "youden_j": 0.5277491231689706
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 10,
+   "threshold": 39.970558728,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 10,
+   "threshold": 39.526506578,
+   "youden_j": 0.5790523347775256
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 10,
+   "threshold": 45.53290998,
+   "youden_j": 0.5413031624863684
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 10,
+   "threshold": 51.847295146,
+   "youden_j": 0.5724815724815726
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 10,
+   "threshold": 68.25123589,
+   "youden_j": 0.42603672374664736
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 10,
+   "threshold": 36.009261323,
+   "youden_j": 0.5186025720376866
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 10,
+   "threshold": 39.960496135,
+   "youden_j": 0.484698438896912
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 10,
+   "threshold": 48.824996461,
+   "youden_j": 0.5450517993456925
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 10,
+   "threshold": 48.516476147,
+   "youden_j": 0.5436117936117937
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 10,
+   "threshold": 39.236030695,
+   "youden_j": 0.48744928134241117
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 10,
+   "threshold": 64.553933967,
+   "youden_j": 0.50924970772299
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 10,
+   "threshold": 36.495546921,
+   "youden_j": 0.5027164569149303
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 10,
+   "threshold": 40.819802529,
+   "youden_j": 0.4854143947655398
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 10,
+   "threshold": 47.078359638,
+   "youden_j": 0.5597870597870598
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 10,
+   "threshold": 61.738655774,
+   "youden_j": 0.4967333745959701
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 10,
+   "threshold": 32.162475265,
+   "youden_j": 0.47218210576989206
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 10,
+   "threshold": 45.86458037,
+   "youden_j": 0.5672924833230177
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 10,
+   "threshold": 63.178541543,
+   "youden_j": 0.4721919302071973
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 10,
+   "threshold": 50.037258533,
+   "youden_j": 0.5544635544635543
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 10,
+   "threshold": 47.020858525,
+   "youden_j": 0.5271301836187332
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 10,
+   "threshold": 54.802905166,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 10,
+   "threshold": 36.714870381,
+   "youden_j": 0.5221098961556976
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 10,
+   "threshold": 41.536938648,
+   "youden_j": 0.5565703380588878
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 10,
+   "threshold": 37.198873484,
+   "youden_j": 0.5214987714987716
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 10,
+   "threshold": 34.397930425,
+   "youden_j": 0.5172271508149371
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 10,
+   "threshold": 50.172331218,
+   "youden_j": 0.5312564472869816
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 10,
+   "threshold": 57.559616914,
+   "youden_j": 0.5355202530775052
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 10,
+   "threshold": 53.731032539,
+   "youden_j": 0.5130861504907307
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 10,
+   "threshold": 66.643746223,
+   "youden_j": 0.48423423423423406
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 11,
+   "threshold": 51.793752315,
+   "youden_j": 0.48834330513719815
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 11,
+   "threshold": 52.280034053,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 11,
+   "threshold": 34.965878179,
+   "youden_j": 0.5269926414964583
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 11,
+   "threshold": 39.229444044,
+   "youden_j": 0.5516630316248636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 11,
+   "threshold": 35.858859975,
+   "youden_j": 0.48177723177723175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 11,
+   "threshold": 36.706385309,
+   "youden_j": 0.5062237810329413
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 11,
+   "threshold": 44.588802147,
+   "youden_j": 0.5069802627054534
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 11,
+   "threshold": 62.783458583,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 11,
+   "threshold": 42.29979469,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 11,
+   "threshold": 36.931078823,
+   "youden_j": 0.4774774774774775
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 11,
+   "threshold": 53.809481691,
+   "youden_j": 0.44742452376040154
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 11,
+   "threshold": 30.205155064,
+   "youden_j": 0.5178460903651745
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 11,
+   "threshold": 50.470565261,
+   "youden_j": 0.49872773536895676
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 11,
+   "threshold": 38.20106945,
+   "youden_j": 0.5351008724100326
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 11,
+   "threshold": 29.569301414,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 11,
+   "threshold": 31.940415207,
+   "youden_j": 0.48669279966989887
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 11,
+   "threshold": 58.261957749,
+   "youden_j": 0.5278866652912455
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 11,
+   "threshold": 54.197266379,
+   "youden_j": 0.5382710955230039
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 11,
+   "threshold": 46.643633302,
+   "youden_j": 0.5539803707742639
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 11,
+   "threshold": 29.296897927,
+   "youden_j": 0.5300982800982801
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 11,
+   "threshold": 45.515171865,
+   "youden_j": 0.5312564472869816
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 11,
+   "threshold": 32.226267828,
+   "youden_j": 0.5172271508149371
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 11,
+   "threshold": 34.971197416,
+   "youden_j": 0.5741695894367651
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 11,
+   "threshold": 47.650275542,
+   "youden_j": 0.5413031624863684
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 11,
+   "threshold": 50.549912465,
+   "youden_j": 0.573914823914824
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 11,
+   "threshold": 68.521101966,
+   "youden_j": 0.42603672374664736
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 11,
+   "threshold": 32.266130359,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 11,
+   "threshold": 39.628881116,
+   "youden_j": 0.49370744790592114
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 11,
+   "threshold": 44.163162921,
+   "youden_j": 0.5247410032715376
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 11,
+   "threshold": 50.551174291,
+   "youden_j": 0.5360360360360361
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 11,
+   "threshold": 40.97259018,
+   "youden_j": 0.4909566054604222
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 11,
+   "threshold": 63.496090705,
+   "youden_j": 0.5106251289457395
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 11,
+   "threshold": 34.163423835,
+   "youden_j": 0.5068427205831787
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 11,
+   "threshold": 41.19234454,
+   "youden_j": 0.48411941112322787
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 11,
+   "threshold": 49.347511246,
+   "youden_j": 0.5735053235053236
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 11,
+   "threshold": 58.985143486,
+   "youden_j": 0.48909978680971067
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 11,
+   "threshold": 56.214327076,
+   "youden_j": 0.4558145932191735
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 11,
+   "threshold": 43.344421141,
+   "youden_j": 0.562409737982257
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 11,
+   "threshold": 48.200466794,
+   "youden_j": 0.4622410032715376
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 11,
+   "threshold": 50.526366012,
+   "youden_j": 0.5393120393120392
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 11,
+   "threshold": 43.329753225,
+   "youden_j": 0.5222474382779727
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 11,
+   "threshold": 53.221805338,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 11,
+   "threshold": 37.74510069,
+   "youden_j": 0.529743483941957
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 11,
+   "threshold": 39.515005017,
+   "youden_j": 0.5680888767720829
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 11,
+   "threshold": 24.933732334,
+   "youden_j": 0.5145372645372646
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 11,
+   "threshold": 31.098061475,
+   "youden_j": 0.5033353964651675
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 11,
+   "threshold": 49.919283597,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 11,
+   "threshold": 56.807339884,
+   "youden_j": 0.5126194897187264
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 11,
+   "threshold": 30.918783077,
+   "youden_j": 0.5237186477644493
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 11,
+   "threshold": 67.195668051,
+   "youden_j": 0.4766584766584767
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 12,
+   "threshold": 48.987888523,
+   "youden_j": 0.48971872635994784
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 12,
+   "threshold": 55.940046476,
+   "youden_j": 0.5008596382642185
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 12,
+   "threshold": 35.684379113,
+   "youden_j": 0.534626229282718
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 12,
+   "threshold": 38.505460024,
+   "youden_j": 0.5592966194111233
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 12,
+   "threshold": 34.910780081,
+   "youden_j": 0.49836199836199846
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 12,
+   "threshold": 35.840118804,
+   "youden_j": 0.5075992022556908
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 12,
+   "threshold": 47.398728589,
+   "youden_j": 0.5181211746097243
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 12,
+   "threshold": 57.020032248,
+   "youden_j": 0.5507874286500241
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 12,
+   "threshold": 42.909506953,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 12,
+   "threshold": 51.572502309,
+   "youden_j": 0.47113022113022107
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 12,
+   "threshold": 50.197790337,
+   "youden_j": 0.45780895399216015
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 12,
+   "threshold": 32.41561691,
+   "youden_j": 0.5074616601334156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 12,
+   "threshold": 29.79789121,
+   "youden_j": 0.5150952479196753
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 12,
+   "threshold": 33.733290174,
+   "youden_j": 0.5389858233369682
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 12,
+   "threshold": 28.179133616,
+   "youden_j": 0.534807534807535
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 12,
+   "threshold": 33.581105765,
+   "youden_j": 0.46729936042913156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 12,
+   "threshold": 51.3796679,
+   "youden_j": 0.5271301836187332
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 12,
+   "threshold": 53.327008314,
+   "youden_j": 0.5368956743002544
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 12,
+   "threshold": 48.302392464,
+   "youden_j": 0.5526853871319521
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 12,
+   "threshold": 30.723129166,
+   "youden_j": 0.5196560196560196
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 12,
+   "threshold": 42.834223005,
+   "youden_j": 0.511106526373702
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 12,
+   "threshold": 33.941164368,
+   "youden_j": 0.5207344749329481
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 12,
+   "threshold": 38.418186795,
+   "youden_j": 0.5880613437865345
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 12,
+   "threshold": 46.446098053,
+   "youden_j": 0.5323745910577973
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 12,
+   "threshold": 55.369109218,
+   "youden_j": 0.553030303030303
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 12,
+   "threshold": 68.562009439,
+   "youden_j": 0.4350457327556565
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 12,
+   "threshold": 31.322354428,
+   "youden_j": 0.5137198266969261
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 12,
+   "threshold": 34.213807658,
+   "youden_j": 0.49157554501065936
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 12,
+   "threshold": 48.832614052,
+   "youden_j": 0.537418211559433
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 12,
+   "threshold": 50.287042838,
+   "youden_j": 0.5436117936117937
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 12,
+   "threshold": 40.57734638,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 12,
+   "threshold": 65.372652062,
+   "youden_j": 0.5168832955092497
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 12,
+   "threshold": 38.13287992,
+   "youden_j": 0.48607386011966147
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 12,
+   "threshold": 44.710774747,
+   "youden_j": 0.4636723009814614
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 12,
+   "threshold": 50.586486941,
+   "youden_j": 0.5630630630630631
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 12,
+   "threshold": 34.164057225,
+   "youden_j": 0.481191114778901
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 12,
+   "threshold": 55.907513697,
+   "youden_j": 0.47245719001444186
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 12,
+   "threshold": 44.806600822,
+   "youden_j": 0.5596588955367581
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 12,
+   "threshold": 65.630604595,
+   "youden_j": 0.47982551799345696
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 12,
+   "threshold": 32.739083029,
+   "youden_j": 0.5239557739557741
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 12,
+   "threshold": 47.519808467,
+   "youden_j": 0.5423973591912523
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 12,
+   "threshold": 51.561387863,
+   "youden_j": 0.5417784196410151
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 12,
+   "threshold": 39.309028777,
+   "youden_j": 0.5193590537101986
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 12,
+   "threshold": 38.490927983,
+   "youden_j": 0.5783124318429662
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 12,
+   "threshold": 44.12784833,
+   "youden_j": 0.5128992628992628
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 12,
+   "threshold": 52.819626927,
+   "youden_j": 0.5077367443779659
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 12,
+   "threshold": 49.588224671,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 12,
+   "threshold": 59.195690491,
+   "youden_j": 0.5161268138367374
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 12,
+   "threshold": 51.532116888,
+   "youden_j": 0.5233097055616138
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 12,
+   "threshold": 67.540843634,
+   "youden_j": 0.47522522522522515
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 13,
+   "threshold": 50.624343938,
+   "youden_j": 0.48834330513719815
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 13,
+   "threshold": 50.858565213,
+   "youden_j": 0.5098686472732274
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 13,
+   "threshold": 36.250067955,
+   "youden_j": 0.5332508080599685
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 13,
+   "threshold": 39.646792349,
+   "youden_j": 0.5503680479825519
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 13,
+   "threshold": 34.530160716,
+   "youden_j": 0.48177723177723175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 13,
+   "threshold": 36.992256391,
+   "youden_j": 0.4972147720239324
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 13,
+   "threshold": 49.574841546,
+   "youden_j": 0.5077367443779659
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 13,
+   "threshold": 62.067502457,
+   "youden_j": 0.557045595213534
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 13,
+   "threshold": 43.105910014,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 13,
+   "threshold": 35.1719426,
+   "youden_j": 0.4803439803439802
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 13,
+   "threshold": 49.37572722,
+   "youden_j": 0.44254177841964104
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 13,
+   "threshold": 32.72508942,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 13,
+   "threshold": 31.11203068,
+   "youden_j": 0.5047108176879169
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 13,
+   "threshold": 42.012844083,
+   "youden_j": 0.5325109051254091
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 13,
+   "threshold": 29.238492654,
+   "youden_j": 0.534807534807535
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 13,
+   "threshold": 28.426356181,
+   "youden_j": 0.46028471219310907
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 13,
+   "threshold": 48.722175207,
+   "youden_j": 0.5340072897324806
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 13,
+   "threshold": 53.823727522,
+   "youden_j": 0.5292620865139948
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 13,
+   "threshold": 48.599304862,
+   "youden_j": 0.5450517993456925
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 13,
+   "threshold": 28.002536287,
+   "youden_j": 0.532964782964783
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 13,
+   "threshold": 42.869365353,
+   "youden_j": 0.5201155353827112
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 13,
+   "threshold": 39.493190987,
+   "youden_j": 0.5097311051509523
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 13,
+   "threshold": 35.485350768,
+   "youden_j": 0.5908121862320335
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 13,
+   "threshold": 51.364695315,
+   "youden_j": 0.5400081788440567
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 13,
+   "threshold": 52.063008702,
+   "youden_j": 0.5649058149058148
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 13,
+   "threshold": 68.529582539,
+   "youden_j": 0.42603672374664736
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 13,
+   "threshold": 30.004067991,
+   "youden_j": 0.522728835705935
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 13,
+   "threshold": 32.007832439,
+   "youden_j": 0.4853173784471494
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 13,
+   "threshold": 46.363225311,
+   "youden_j": 0.5310796074154853
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 13,
+   "threshold": 48.974747723,
+   "youden_j": 0.545045045045045
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 13,
+   "threshold": 40.518799398,
+   "youden_j": 0.49370744790592114
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 13,
+   "threshold": 59.690102441,
+   "youden_j": 0.505742383604979
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 13,
+   "threshold": 60.658186805,
+   "youden_j": 0.4877243655869612
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 13,
+   "threshold": 43.786540751,
+   "youden_j": 0.4828244274809159
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 13,
+   "threshold": 49.630397315,
+   "youden_j": 0.5569205569205571
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 13,
+   "threshold": 34.919132888,
+   "youden_j": 0.48256653600165045
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 13,
+   "threshold": 55.222418014,
+   "youden_j": 0.457190014441923
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 13,
+   "threshold": 44.497076631,
+   "youden_j": 0.5610343167595075
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 13,
+   "threshold": 63.821070958,
+   "youden_j": 0.4658533260632498
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 13,
+   "threshold": 51.379481127,
+   "youden_j": 0.5350122850122849
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 13,
+   "threshold": 47.497774102,
+   "youden_j": 0.5271301836187332
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 13,
+   "threshold": 53.796821461,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 13,
+   "threshold": 27.752868843,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 13,
+   "threshold": 38.149801925,
+   "youden_j": 0.5706788440567068
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 13,
+   "threshold": 35.342770177,
+   "youden_j": 0.5153562653562656
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 13,
+   "threshold": 31.426734,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 13,
+   "threshold": 49.72125915,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 13,
+   "threshold": 58.365358002,
+   "youden_j": 0.5175022350594869
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 13,
+   "threshold": 53.31344488,
+   "youden_j": 0.5233097055616138
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 13,
+   "threshold": 68.070298735,
+   "youden_j": 0.4828009828009827
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 14,
+   "threshold": 41.036901394,
+   "youden_j": 0.4972147720239324
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 14,
+   "threshold": 47.725107945,
+   "youden_j": 0.5139949109414759
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 14,
+   "threshold": 33.128891831,
+   "youden_j": 0.5283680627192078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 14,
+   "threshold": 33.987140418,
+   "youden_j": 0.5389858233369682
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 14,
+   "threshold": 47.520342086,
+   "youden_j": 0.48914823914823913
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 14,
+   "threshold": 39.849174695,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 14,
+   "threshold": 56.649914912,
+   "youden_j": 0.502235059486968
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 14,
+   "threshold": 62.278995154,
+   "youden_j": 0.5376521559727667
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 14,
+   "threshold": 42.463990089,
+   "youden_j": 0.5096101417666303
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 14,
+   "threshold": 43.338249465,
+   "youden_j": 0.46601146601146604
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 14,
+   "threshold": 51.274739169,
+   "youden_j": 0.4564335327694107
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 14,
+   "threshold": 32.334571518,
+   "youden_j": 0.5137198266969261
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 14,
+   "threshold": 56.719305486,
+   "youden_j": 0.502235059486968
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 14,
+   "threshold": 37.805949476,
+   "youden_j": 0.5338058887677208
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 14,
+   "threshold": 63.71031649,
+   "youden_j": 0.5368550368550369
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 14,
+   "threshold": 29.061343046,
+   "youden_j": 0.4755518877656284
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 14,
+   "threshold": 48.595612992,
+   "youden_j": 0.54164087751874
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 14,
+   "threshold": 53.139317073,
+   "youden_j": 0.547280104532013
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 14,
+   "threshold": 45.093183596,
+   "youden_j": 0.538713195201745
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 14,
+   "threshold": 30.399671771,
+   "youden_j": 0.512080262080262
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 14,
+   "threshold": 43.693969415,
+   "youden_j": 0.53538271095523
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 14,
+   "threshold": 34.018850421,
+   "youden_j": 0.5387524929509662
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 14,
+   "threshold": 36.955468041,
+   "youden_j": 0.5818031772230245
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 14,
+   "threshold": 50.918919948,
+   "youden_j": 0.5310796074154853
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 14,
+   "threshold": 53.463648465,
+   "youden_j": 0.571048321048321
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 14,
+   "threshold": 68.446318649,
+   "youden_j": 0.4107695481741285
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 14,
+   "threshold": 35.14169752,
+   "youden_j": 0.5186025720376866
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 14,
+   "threshold": 35.244046982,
+   "youden_j": 0.47355752699264153
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 14,
+   "threshold": 50.32201052,
+   "youden_j": 0.5450517993456925
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 14,
+   "threshold": 30.60321447,
+   "youden_j": 0.5466830466830466
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 14,
+   "threshold": 41.772092777,
+   "youden_j": 0.48958118423767294
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 14,
+   "threshold": 64.03347344,
+   "youden_j": 0.50924970772299
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 14,
+   "threshold": 39.885331436,
+   "youden_j": 0.5075992022556908
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 14,
+   "threshold": 46.041001156,
+   "youden_j": 0.49550163576881134
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 14,
+   "threshold": 47.975388734,
+   "youden_j": 0.565929565929566
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 14,
+   "threshold": 63.700476495,
+   "youden_j": 0.4877243655869612
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 14,
+   "threshold": 33.677681623,
+   "youden_j": 0.4833230176741625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 14,
+   "threshold": 36.898391618,
+   "youden_j": 0.5616532563097447
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 14,
+   "threshold": 53.411874998,
+   "youden_j": 0.4736232279171211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 14,
+   "threshold": 50.504207922,
+   "youden_j": 0.5350122850122849
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 14,
+   "threshold": 49.643296314,
+   "youden_j": 0.5396465167457534
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 14,
+   "threshold": 54.392286657,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 14,
+   "threshold": 36.860705913,
+   "youden_j": 0.529743483941957
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 14,
+   "threshold": 41.764736373,
+   "youden_j": 0.5502317339149401
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 14,
+   "threshold": 37.124356841,
+   "youden_j": 0.5214987714987716
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 14,
+   "threshold": 49.992041833,
+   "youden_j": 0.5104875868234648
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 14,
+   "threshold": 50.295349618,
+   "youden_j": 0.5069802627054534
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 14,
+   "threshold": 59.559645408,
+   "youden_j": 0.5327694106320062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 14,
+   "threshold": 33.4119672,
+   "youden_j": 0.5313522355507088
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 14,
+   "threshold": 69.055722649,
+   "youden_j": 0.47522522522522515
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 15,
+   "threshold": 52.008938573,
+   "youden_j": 0.5126194897187264
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 15,
+   "threshold": 54.936080152,
+   "youden_j": 0.5175022350594869
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 15,
+   "threshold": 33.28480737,
+   "youden_j": 0.5373770717282167
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 15,
+   "threshold": 39.387587247,
+   "youden_j": 0.54907306434024
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 15,
+   "threshold": 39.484538096,
+   "youden_j": 0.5034807534807535
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 15,
+   "threshold": 40.318139439,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 15,
+   "threshold": 53.754054001,
+   "youden_j": 0.5202530775049858
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 15,
+   "threshold": 65.403051536,
+   "youden_j": 0.5376521559727667
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 15,
+   "threshold": 43.932901268,
+   "youden_j": 0.5261723009814614
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 15,
+   "threshold": 43.756175579,
+   "youden_j": 0.4735872235872236
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 15,
+   "threshold": 58.283770288,
+   "youden_j": 0.46269169933292087
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 15,
+   "threshold": 31.771441195,
+   "youden_j": 0.5060862389106664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 15,
+   "threshold": 53.546049953,
+   "youden_j": 0.5036104807097175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 15,
+   "threshold": 39.959990855,
+   "youden_j": 0.5414394765539803
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 15,
+   "threshold": 31.802170716,
+   "youden_j": 0.540950040950041
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 15,
+   "threshold": 29.536845022,
+   "youden_j": 0.4651674575338698
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 15,
+   "threshold": 49.471123625,
+   "youden_j": 0.5478990440822502
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 15,
+   "threshold": 58.269584908,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 15,
+   "threshold": 52.015876964,
+   "youden_j": 0.55139040348964
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 15,
+   "threshold": 29.469178446,
+   "youden_j": 0.5059377559377558
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 15,
+   "threshold": 50.244095068,
+   "youden_j": 0.5104875868234648
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 15,
+   "threshold": 37.097802082,
+   "youden_j": 0.531875386837219
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 15,
+   "threshold": 43.358376615,
+   "youden_j": 0.5853105013410356
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 15,
+   "threshold": 50.19931149,
+   "youden_j": 0.5400081788440567
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 15,
+   "threshold": 52.82568088,
+   "youden_j": 0.5620393120393121
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 15,
+   "threshold": 49.78874011,
+   "youden_j": 0.43704009352864315
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 15,
+   "threshold": 38.720051351,
+   "youden_j": 0.5193590537101986
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 15,
+   "threshold": 39.901462803,
+   "youden_j": 0.4756894298879031
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 15,
+   "threshold": 45.82047489,
+   "youden_j": 0.5476417666303162
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 15,
+   "threshold": 54.983897602,
+   "youden_j": 0.5407452907452908
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 15,
+   "threshold": 40.234094041,
+   "youden_j": 0.4833230176741625
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 15,
+   "threshold": 62.627671732,
+   "youden_j": 0.5106251289457395
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 15,
+   "threshold": 51.390260967,
+   "youden_j": 0.48971872635994784
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 15,
+   "threshold": 42.420731782,
+   "youden_j": 0.46755725190839703
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 15,
+   "threshold": 29.849891861,
+   "youden_j": 0.5513923013923014
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 15,
+   "threshold": 52.945002645,
+   "youden_j": 0.48834330513719815
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 15,
+   "threshold": 32.814793153,
+   "youden_j": 0.47844027233340203
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 15,
+   "threshold": 45.141964902,
+   "youden_j": 0.5672924833230177
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 15,
+   "threshold": 54.694968004,
+   "youden_j": 0.4812568157033805
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 15,
+   "threshold": 50.917051008,
+   "youden_j": 0.5364455364455365
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 15,
+   "threshold": 51.4654695,
+   "youden_j": 0.5382710955230039
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 15,
+   "threshold": 53.647265495,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 15,
+   "threshold": 46.235885861,
+   "youden_j": 0.5187401141599615
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 15,
+   "threshold": 43.920345029,
+   "youden_j": 0.5539803707742639
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 15,
+   "threshold": 42.241161105,
+   "youden_j": 0.5337837837837838
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 15,
+   "threshold": 35.595769632,
+   "youden_j": 0.5158517295921876
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 15,
+   "threshold": 73.831232978,
+   "youden_j": 0.5064988652774911
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 15,
+   "threshold": 47.460639469,
+   "youden_j": 0.5361391926277421
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 15,
+   "threshold": 42.883992738,
+   "youden_j": 0.5273309705561613
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 15,
+   "threshold": 63.57260013,
+   "youden_j": 0.4795249795249794
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 16,
+   "threshold": 29.457833604,
+   "youden_j": 0.49707722990165726
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 16,
+   "threshold": 51.922891897,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 16,
+   "threshold": 34.242240036,
+   "youden_j": 0.5360016505054674
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 16,
+   "threshold": 38.152348037,
+   "youden_j": 0.5516630316248636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 16,
+   "threshold": 48.026754121,
+   "youden_j": 0.4995904995904996
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 16,
+   "threshold": 36.69287056,
+   "youden_j": 0.4972147720239324
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 16,
+   "threshold": 42.526411143,
+   "youden_j": 0.5007220961419434
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 16,
+   "threshold": 61.294269348,
+   "youden_j": 0.5390275771955162
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 16,
+   "threshold": 42.419544222,
+   "youden_j": 0.5172437295528898
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 16,
+   "threshold": 31.633632907,
+   "youden_j": 0.48464373464373467
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 16,
+   "threshold": 50.805871488,
+   "youden_j": 0.44116635719689157
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 16,
+   "threshold": 31.845768406,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 16,
+   "threshold": 33.144863821,
+   "youden_j": 0.5033353964651675
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 16,
+   "threshold": 35.437287221,
+   "youden_j": 0.5363958560523447
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 16,
+   "threshold": 31.255220904,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 16,
+   "threshold": 33.149514263,
+   "youden_j": 0.4957018086789078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 16,
+   "threshold": 58.562300392,
+   "youden_j": 0.5278866652912455
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 16,
+   "threshold": 55.375908717,
+   "youden_j": 0.5382710955230039
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 16,
+   "threshold": 50.156059105,
+   "youden_j": 0.5424618320610688
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 16,
+   "threshold": 30.2701663,
+   "youden_j": 0.5286650286650287
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 16,
+   "threshold": 46.718343209,
+   "youden_j": 0.5312564472869816
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 16,
+   "threshold": 35.309082897,
+   "youden_j": 0.5436352382917269
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 16,
+   "threshold": 41.267183855,
+   "youden_j": 0.5763014923320267
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 16,
+   "threshold": 48.32432602,
+   "youden_j": 0.5489367502726281
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 16,
+   "threshold": 53.975195123,
+   "youden_j": 0.5696150696150695
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 16,
+   "threshold": 68.498334948,
+   "youden_j": 0.4184031359603879
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 16,
+   "threshold": 36.187497137,
+   "youden_j": 0.5352451688329551
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 16,
+   "threshold": 33.632160739,
+   "youden_j": 0.4853173784471494
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 16,
+   "threshold": 52.612423459,
+   "youden_j": 0.5258996728462377
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 16,
+   "threshold": 49.697468163,
+   "youden_j": 0.5360360360360361
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 16,
+   "threshold": 41.949150592,
+   "youden_j": 0.47293858744240413
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 16,
+   "threshold": 38.99942251,
+   "youden_j": 0.5034729385874424
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 16,
+   "threshold": 34.937890582,
+   "youden_j": 0.5221098961556976
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 16,
+   "threshold": 43.05998246,
+   "youden_j": 0.49175299890948754
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 16,
+   "threshold": 50.119546506,
+   "youden_j": 0.5720720720720722
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 16,
+   "threshold": 60.462139496,
+   "youden_j": 0.4967333745959701
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 16,
+   "threshold": 33.83147372,
+   "youden_j": 0.47844027233340203
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 16,
+   "threshold": 39.295608451,
+   "youden_j": 0.5679114228732549
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 16,
+   "threshold": 53.133436037,
+   "youden_j": 0.4812568157033805
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 16,
+   "threshold": 50.108619018,
+   "youden_j": 0.5378787878787878
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 16,
+   "threshold": 46.855717522,
+   "youden_j": 0.5257547623959837
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 16,
+   "threshold": 54.04271551,
+   "youden_j": 0.5327694106320062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 16,
+   "threshold": 38.262802518,
+   "youden_j": 0.529743483941957
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 16,
+   "threshold": 39.522783508,
+   "youden_j": 0.5693838604143948
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 16,
+   "threshold": 31.942765043,
+   "youden_j": 0.5135135135135136
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 16,
+   "threshold": 33.619783204,
+   "youden_j": 0.5095935630286776
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 16,
+   "threshold": 50.135729004,
+   "youden_j": 0.5236228595007222
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 16,
+   "threshold": 58.546021818,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 16,
+   "threshold": 51.493211332,
+   "youden_j": 0.5080425299890949
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 16,
+   "threshold": 66.66246048,
+   "youden_j": 0.4766584766584767
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 17,
+   "threshold": 30.267081346,
+   "youden_j": 0.4853173784471494
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 17,
+   "threshold": 49.512331579,
+   "youden_j": 0.5126194897187264
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 17,
+   "threshold": 35.860740731,
+   "youden_j": 0.5256172202737088
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 17,
+   "threshold": 36.219356734,
+   "youden_j": 0.5605916030534353
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 17,
+   "threshold": 45.123613246,
+   "youden_j": 0.4873054873054872
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 17,
+   "threshold": 37.998622654,
+   "youden_j": 0.5062237810329413
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 17,
+   "threshold": 45.095159656,
+   "youden_j": 0.49797125369644446
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 17,
+   "threshold": 60.252162106,
+   "youden_j": 0.5417784196410151
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 17,
+   "threshold": 45.060354954,
+   "youden_j": 0.499386586695747
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 17,
+   "threshold": 29.535077985,
+   "youden_j": 0.4936527436527438
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 17,
+   "threshold": 45.037641485,
+   "youden_j": 0.4237672787291107
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 17,
+   "threshold": 33.749651885,
+   "youden_j": 0.5137198266969261
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 17,
+   "threshold": 56.322329997,
+   "youden_j": 0.5126194897187264
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 17,
+   "threshold": 40.809479483,
+   "youden_j": 0.5248773173391494
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 17,
+   "threshold": 37.335936889,
+   "youden_j": 0.5305077805077807
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 17,
+   "threshold": 31.882645776,
+   "youden_j": 0.4700502028746303
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 17,
+   "threshold": 51.183339879,
+   "youden_j": 0.5271301836187332
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 17,
+   "threshold": 53.86603625,
+   "youden_j": 0.547280104532013
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 17,
+   "threshold": 47.977136747,
+   "youden_j": 0.5526853871319521
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 17,
+   "threshold": 31.985833761,
+   "youden_j": 0.5528255528255528
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 17,
+   "threshold": 44.550843761,
+   "youden_j": 0.5506498865277492
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 17,
+   "threshold": 34.816253544,
+   "youden_j": 0.5269926414964583
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 17,
+   "threshold": 42.259679002,
+   "youden_j": 0.5721752286637782
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 17,
+   "threshold": 51.197336745,
+   "youden_j": 0.5565703380588878
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 17,
+   "threshold": 54.355798534,
+   "youden_j": 0.5620393120393121
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 17,
+   "threshold": 71.833566648,
+   "youden_j": 0.4246613025238979
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 17,
+   "threshold": 33.980264327,
+   "youden_j": 0.526236159823946
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 17,
+   "threshold": 38.47910585,
+   "youden_j": 0.5117254659239392
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 17,
+   "threshold": 35.293299548,
+   "youden_j": 0.5235823336968375
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 17,
+   "threshold": 52.24103397,
+   "youden_j": 0.5421785421785423
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 17,
+   "threshold": 39.697084698,
+   "youden_j": 0.47844027233340203
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 17,
+   "threshold": 62.795107107,
+   "youden_j": 0.5106251289457395
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 17,
+   "threshold": 56.152048629,
+   "youden_j": 0.4855924626916992
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 17,
+   "threshold": 42.650408029,
+   "youden_j": 0.48411941112322787
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 17,
+   "threshold": 49.937322608,
+   "youden_j": 0.5720720720720722
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 17,
+   "threshold": 54.075046827,
+   "youden_j": 0.5036104807097175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 17,
+   "threshold": 33.206459526,
+   "youden_j": 0.4492813424111133
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 17,
+   "threshold": 35.348112771,
+   "youden_j": 0.5540196685234853
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 17,
+   "threshold": 64.715163033,
+   "youden_j": 0.4721919302071973
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 17,
+   "threshold": 34.9693822,
+   "youden_j": 0.5286650286650287
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 17,
+   "threshold": 43.973628022,
+   "youden_j": 0.5298810260642322
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 17,
+   "threshold": 55.631220071,
+   "youden_j": 0.5390275771955162
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 17,
+   "threshold": 32.41298369,
+   "youden_j": 0.5276115810466955
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 17,
+   "threshold": 42.336049683,
+   "youden_j": 0.5731324972737188
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 17,
+   "threshold": 26.339906914,
+   "youden_j": 0.5221130221130221
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 17,
+   "threshold": 32.693066764,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 17,
+   "threshold": 61.11731276,
+   "youden_j": 0.526511244068496
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 17,
+   "threshold": 52.271980099,
+   "youden_j": 0.5139949109414759
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 17,
+   "threshold": 50.487508159,
+   "youden_j": 0.5169711014176661
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 17,
+   "threshold": 68.037770921,
+   "youden_j": 0.47522522522522515
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 18,
+   "threshold": 29.148881545,
+   "youden_j": 0.48806822089264834
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 18,
+   "threshold": 52.061304678,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 18,
+   "threshold": 35.012802266,
+   "youden_j": 0.5269926414964583
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 18,
+   "threshold": 38.81844627,
+   "youden_j": 0.5516630316248636
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 18,
+   "threshold": 46.487226445,
+   "youden_j": 0.4920147420147418
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 18,
+   "threshold": 37.613751425,
+   "youden_j": 0.4958393508011829
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 18,
+   "threshold": 48.929364217,
+   "youden_j": 0.5001031565917062
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 18,
+   "threshold": 60.757845452,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 18,
+   "threshold": 43.23754405,
+   "youden_j": 0.5083151581243186
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 18,
+   "threshold": 44.987880918,
+   "youden_j": 0.4797297297297298
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 18,
+   "threshold": 56.047374598,
+   "youden_j": 0.44604910253765206
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 18,
+   "threshold": 33.059260456,
+   "youden_j": 0.5164706691424248
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 18,
+   "threshold": 30.789825907,
+   "youden_j": 0.49845265112440673
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 18,
+   "threshold": 33.167346947,
+   "youden_j": 0.5326472191930207
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 18,
+   "threshold": 30.755197239,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 18,
+   "threshold": 32.4870803,
+   "youden_j": 0.48669279966989887
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 18,
+   "threshold": 54.630994358,
+   "youden_j": 0.5292620865139948
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 18,
+   "threshold": 52.995249084,
+   "youden_j": 0.5382710955230039
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 18,
+   "threshold": 50.336790324,
+   "youden_j": 0.5424618320610688
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 18,
+   "threshold": 23.981218609,
+   "youden_j": 0.5235462735462737
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 18,
+   "threshold": 42.447178067,
+   "youden_j": 0.5291245443917201
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 18,
+   "threshold": 36.918699919,
+   "youden_j": 0.5124819475964515
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 18,
+   "threshold": 35.17247245,
+   "youden_j": 0.5818031772230245
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 18,
+   "threshold": 49.9949832,
+   "youden_j": 0.5400081788440567
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 18,
+   "threshold": 52.012938641,
+   "youden_j": 0.5724815724815726
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 18,
+   "threshold": 74.224112261,
+   "youden_j": 0.4246613025238979
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 18,
+   "threshold": 32.095432497,
+   "youden_j": 0.5303624234921944
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 18,
+   "threshold": 38.88410238,
+   "youden_j": 0.48607386011966147
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 18,
+   "threshold": 43.707133759,
+   "youden_j": 0.5323745910577973
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 18,
+   "threshold": 49.809656552,
+   "youden_j": 0.5360360360360361
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 18,
+   "threshold": 40.243798996,
+   "youden_j": 0.47706485111065255
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 18,
+   "threshold": 63.405074255,
+   "youden_j": 0.5016161199367306
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 18,
+   "threshold": 34.3169813,
+   "youden_j": 0.5144763083694381
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 18,
+   "threshold": 43.271031377,
+   "youden_j": 0.4751908396946565
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 18,
+   "threshold": 48.55456533,
+   "youden_j": 0.565929565929566
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 18,
+   "threshold": 35.118389619,
+   "youden_j": 0.48256653600165045
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 18,
+   "threshold": 34.035377631,
+   "youden_j": 0.47844027233340203
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 18,
+   "threshold": 39.465893232,
+   "youden_j": 0.5575269926414965
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 18,
+   "threshold": 51.205474103,
+   "youden_j": 0.47491821155943303
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 18,
+   "threshold": 50.908871899,
+   "youden_j": 0.5440212940212941
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 18,
+   "threshold": 43.82779454,
+   "youden_j": 0.5312564472869816
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 18,
+   "threshold": 53.946213423,
+   "youden_j": 0.5404029984182657
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 18,
+   "threshold": 37.777487158,
+   "youden_j": 0.5373770717282167
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 18,
+   "threshold": 39.759896801,
+   "youden_j": 0.5693838604143948
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 18,
+   "threshold": 49.250058684,
+   "youden_j": 0.507166257166257
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 18,
+   "threshold": 51.742407555,
+   "youden_j": 0.5167457533869748
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 18,
+   "threshold": 50.375259878,
+   "youden_j": 0.5159892717144625
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 18,
+   "threshold": 57.182226047,
+   "youden_j": 0.5202530775049858
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 18,
+   "threshold": 52.831995743,
+   "youden_j": 0.5156761177753544
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 18,
+   "threshold": 71.342671631,
+   "youden_j": 0.48136773136773137
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 19,
+   "threshold": 29.586976661,
+   "youden_j": 0.4943263874561583
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 19,
+   "threshold": 50.065214673,
+   "youden_j": 0.5216284987277353
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 19,
+   "threshold": 38.037939544,
+   "youden_j": 0.5242417990509594
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 19,
+   "threshold": 42.748148684,
+   "youden_j": 0.5451881134133041
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 19,
+   "threshold": 36.608967693,
+   "youden_j": 0.48177723177723175
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 19,
+   "threshold": 36.638191794,
+   "youden_j": 0.5048483598101918
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 19,
+   "threshold": 50.815463579,
+   "youden_j": 0.504985901932467
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 19,
+   "threshold": 61.459128387,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 19,
+   "threshold": 41.601524003,
+   "youden_j": 0.5019765539803709
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 19,
+   "threshold": 37.159035744,
+   "youden_j": 0.46846846846846857
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 19,
+   "threshold": 55.102266248,
+   "youden_j": 0.45368269032391173
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 19,
+   "threshold": 32.81293147,
+   "youden_j": 0.5241042569286845
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 19,
+   "threshold": 50.399956637,
+   "youden_j": 0.49872773536895676
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 19,
+   "threshold": 38.07171547,
+   "youden_j": 0.5351008724100326
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 19,
+   "threshold": 29.441191097,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 19,
+   "threshold": 33.556428057,
+   "youden_j": 0.49295096623340884
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 19,
+   "threshold": 46.96955766,
+   "youden_j": 0.5263737019462211
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 19,
+   "threshold": 50.537287065,
+   "youden_j": 0.5333883501822432
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 19,
+   "threshold": 49.386737666,
+   "youden_j": 0.55139040348964
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 19,
+   "threshold": 30.144672977,
+   "youden_j": 0.5286650286650287
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 19,
+   "threshold": 41.74679522,
+   "youden_j": 0.538133553400729
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 19,
+   "threshold": 32.920023851,
+   "youden_j": 0.5248607386011965
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 19,
+   "threshold": 38.800613994,
+   "youden_j": 0.586685922563785
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 19,
+   "threshold": 47.495527744,
+   "youden_j": 0.533669574700109
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 19,
+   "threshold": 51.217386912,
+   "youden_j": 0.5663390663390664
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 19,
+   "threshold": 68.66129506,
+   "youden_j": 0.42603672374664736
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 19,
+   "threshold": 32.840431227,
+   "youden_j": 0.528987002269445
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 19,
+   "threshold": 39.451976945,
+   "youden_j": 0.49370744790592114
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 19,
+   "threshold": 47.354589448,
+   "youden_j": 0.5297846237731734
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 19,
+   "threshold": 50.21791897,
+   "youden_j": 0.5436117936117937
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 19,
+   "threshold": 39.672556565,
+   "youden_j": 0.49370744790592114
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 19,
+   "threshold": 63.550842221,
+   "youden_j": 0.5106251289457395
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 19,
+   "threshold": 34.558810512,
+   "youden_j": 0.5144763083694381
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 19,
+   "threshold": 40.978672748,
+   "youden_j": 0.4854143947655398
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 19,
+   "threshold": 49.994643131,
+   "youden_j": 0.5810810810810811
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 19,
+   "threshold": 59.759700669,
+   "youden_j": 0.47245719001444186
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 19,
+   "threshold": 57.412367177,
+   "youden_j": 0.4558145932191735
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 19,
+   "threshold": 43.647057756,
+   "youden_j": 0.562409737982257
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 19,
+   "threshold": 64.97109246,
+   "youden_j": 0.4632633587786259
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 19,
+   "threshold": 53.699193626,
+   "youden_j": 0.5245700245700244
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 19,
+   "threshold": 43.580791599,
+   "youden_j": 0.5312564472869816
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 19,
+   "threshold": 51.379961562,
+   "youden_j": 0.5417784196410151
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 19,
+   "threshold": 40.55473677,
+   "youden_j": 0.5360016505054674
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 19,
+   "threshold": 40.082290062,
+   "youden_j": 0.5744274809160306
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 19,
+   "threshold": 36.941185761,
+   "youden_j": 0.5063472563472564
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 19,
+   "threshold": 35.553552649,
+   "youden_j": 0.5068427205831787
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 19,
+   "threshold": 49.062670417,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 19,
+   "threshold": 57.476771058,
+   "youden_j": 0.526511244068496
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 19,
+   "threshold": 30.375677284,
+   "youden_j": 0.5173800436205016
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 19,
+   "threshold": 68.303493318,
+   "youden_j": 0.4828009828009827
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 1,
+   "start": 20,
+   "threshold": 50.366104385,
+   "youden_j": 0.4973523141462073
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 1,
+   "start": 20,
+   "threshold": 50.524193182,
+   "youden_j": 0.5188776562822364
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 1,
+   "start": 20,
+   "threshold": 36.483797268,
+   "youden_j": 0.5242417990509594
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 1,
+   "start": 20,
+   "threshold": 38.553926095,
+   "youden_j": 0.5592966194111233
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 1,
+   "start": 20,
+   "threshold": 35.501876634,
+   "youden_j": 0.49836199836199846
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 2,
+   "start": 20,
+   "threshold": 36.935703054,
+   "youden_j": 0.5062237810329413
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 2,
+   "start": 20,
+   "threshold": 47.659435058,
+   "youden_j": 0.5091121656007154
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 2,
+   "start": 20,
+   "threshold": 56.214403717,
+   "youden_j": 0.5431538408637646
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 2,
+   "start": 20,
+   "threshold": 47.345361527,
+   "youden_j": 0.5107688113413302
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 2,
+   "start": 20,
+   "threshold": 37.225913605,
+   "youden_j": 0.4774774774774775
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 3,
+   "start": 20,
+   "threshold": 48.695630518,
+   "youden_j": 0.45780895399216015
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 3,
+   "start": 20,
+   "threshold": 31.75653709,
+   "youden_j": 0.5150952479196753
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 3,
+   "start": 20,
+   "threshold": 54.296025948,
+   "youden_j": 0.502235059486968
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 3,
+   "start": 20,
+   "threshold": 36.730256414,
+   "youden_j": 0.5351008724100326
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 3,
+   "start": 20,
+   "threshold": 29.73165449,
+   "youden_j": 0.540950040950041
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 4,
+   "start": 20,
+   "threshold": 32.942338817,
+   "youden_j": 0.46729936042913156
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 4,
+   "start": 20,
+   "threshold": 48.043307519,
+   "youden_j": 0.5340072897324806
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 4,
+   "start": 20,
+   "threshold": 54.223310811,
+   "youden_j": 0.5278866652912455
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 4,
+   "start": 20,
+   "threshold": 49.436050525,
+   "youden_j": 0.5437568157033805
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 4,
+   "start": 20,
+   "threshold": 27.058960684,
+   "youden_j": 0.5239557739557741
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 5,
+   "start": 20,
+   "threshold": 39.705375325,
+   "youden_j": 0.5152327900419502
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 5,
+   "start": 20,
+   "threshold": 37.528627646,
+   "youden_j": 0.5214909566054604
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 5,
+   "start": 20,
+   "threshold": 38.543616281,
+   "youden_j": 0.586685922563785
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 5,
+   "start": 20,
+   "threshold": 50.113448915,
+   "youden_j": 0.5234460196292257
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 5,
+   "start": 20,
+   "threshold": 55.825816392,
+   "youden_j": 0.553030303030303
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 6,
+   "start": 20,
+   "threshold": 67.864229917,
+   "youden_j": 0.4350457327556565
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 6,
+   "start": 20,
+   "threshold": 31.828498788,
+   "youden_j": 0.5213534144831855
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 6,
+   "start": 20,
+   "threshold": 36.418066523,
+   "youden_j": 0.4978337115741698
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 6,
+   "start": 20,
+   "threshold": 49.474425058,
+   "youden_j": 0.5284896401308616
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 6,
+   "start": 20,
+   "threshold": 31.600754585,
+   "youden_j": 0.5513923013923014
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 7,
+   "start": 20,
+   "threshold": 40.150959991,
+   "youden_j": 0.5103500447011897
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 7,
+   "start": 20,
+   "threshold": 66.286533624,
+   "youden_j": 0.5245168832955094
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 7,
+   "start": 20,
+   "threshold": 32.845098648,
+   "youden_j": 0.49920913279691903
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 7,
+   "start": 20,
+   "threshold": 40.368924729,
+   "youden_j": 0.4777808069792804
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 7,
+   "start": 20,
+   "threshold": 52.042171267,
+   "youden_j": 0.5601965601965602
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 8,
+   "start": 20,
+   "threshold": 55.60530835,
+   "youden_j": 0.46757444467368137
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 8,
+   "start": 20,
+   "threshold": 55.351055961,
+   "youden_j": 0.47245719001444186
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 8,
+   "start": 20,
+   "threshold": 44.788535457,
+   "youden_j": 0.5686679045457672
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 8,
+   "start": 20,
+   "threshold": 63.099511283,
+   "youden_j": 0.47348691384950925
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 8,
+   "start": 20,
+   "threshold": 37.61326419,
+   "youden_j": 0.5333742833742834
+  },
+  {
+   "epochs": 50,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 9,
+   "start": 20,
+   "threshold": 48.55503487,
+   "youden_j": 0.5410219379685028
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 9,
+   "start": 20,
+   "threshold": 53.752665705,
+   "youden_j": 0.5480365862045251
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 9,
+   "start": 20,
+   "threshold": 38.508313073,
+   "youden_j": 0.5283680627192078
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 9,
+   "start": 20,
+   "threshold": 41.527011248,
+   "youden_j": 0.5731324972737188
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 9,
+   "start": 20,
+   "threshold": 37.265300864,
+   "youden_j": 0.5124897624897624
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 1,
+   "repeat": 10,
+   "start": 20,
+   "threshold": 52.449290439,
+   "youden_j": 0.5077367443779659
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 20,
+   "threshold": 49.609435459,
+   "youden_j": 0.5083556839282029
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 3,
+   "repeat": 10,
+   "start": 20,
+   "threshold": 66.874690962,
+   "youden_j": 0.5258923045182589
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 4,
+   "repeat": 10,
+   "start": 20,
+   "threshold": 42.931333254,
+   "youden_j": 0.5184023991275899
+  },
+  {
+   "epochs": 10,
+   "n_thresholds_tied": 1,
+   "outer_fold": 5,
+   "repeat": 10,
+   "start": 20,
+   "threshold": 63.603751998,
+   "youden_j": 0.4795249795249794
+  }
+ ]
+}
