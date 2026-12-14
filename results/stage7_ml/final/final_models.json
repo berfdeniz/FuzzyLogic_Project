@@ -1,0 +1,32 @@
+{
+ "gb": {
+  "candidate": 0,
+  "grid_scores_sha256": "df7f6fd0229f7feb72cb18628ee3952fae35d97812662218d7565717cdd5a727",
+  "seed": 3371961826,
+  "settings": {
+   "max_depth": 1,
+   "n_estimators": 50
+  },
+  "threshold": 45.401757842
+ },
+ "rf": {
+  "candidate": 0,
+  "grid_scores_sha256": "15c9ebed64eb473e917852f9133cbb8a9b440f0c87b0823724346d4eb5f8f29f",
+  "seed": 3413839079,
+  "settings": {
+   "max_features": 1,
+   "min_samples_leaf": 20
+  },
+  "threshold": 51.470544062
+ },
+ "svm": {
+  "candidate": 0,
+  "grid_scores_sha256": "c94b40637ef152e9b2d2b225ed92159fb145cc1eb27199b6b43877af785abcb7",
+  "seed": null,
+  "settings": {
+   "C": 0.1,
+   "gamma": 0.05
+  },
+  "threshold": 0.219412972
+ }
+}
