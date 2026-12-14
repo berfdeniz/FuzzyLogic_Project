@@ -65,7 +65,7 @@ pause(8);
 m = struct(a.DocumentManager);
 f = m.ControlSurfaceDocument.getDocument().Figure;
 choose(f, "age", "hr_pct");
-choose(f, "typical_angina", "oldpeak");
+choose(f, "exang", "oldpeak");
 e = findall(f, 'Type', 'uieditfield');
 old = e.Value;
 e.Value = "[60 1 NaN NaN 0]";
