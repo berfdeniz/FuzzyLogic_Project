@@ -1,0 +1,97 @@
+{
+ "auc": {
+  "largest_absolute_fold_difference": {
+   "difference": 0.027056277056277,
+   "of": 1000,
+   "outer_fold": 2,
+   "repeat": 10,
+   "start": 14
+  },
+  "mean_auc_of_each_start": {
+   "max": 0.8273046687109187,
+   "median": 0.8253656229958314,
+   "min": 0.8242715097402598,
+   "starts": 20
+  }
+ },
+ "classes": {
+  "main_threshold": {
+   "D-2": {
+    "max": 0.022442244224422443,
+    "median": 0.011056105610561057,
+    "min": 0.006270627062706271,
+    "shares": 20
+   },
+   "D-3": {
+    "changed": 732,
+    "of": 60600,
+    "share": 0.01207920792079208
+   },
+   "D-4b": {
+    "comparisons_per_record": 200,
+    "of": 303,
+    "records": 97,
+    "share": 0.3201320132013201
+   }
+  },
+  "own_threshold": {
+   "D-2": {
+    "max": 0.059735973597359736,
+    "median": 0.038778877887788776,
+    "min": 0.023762376237623763,
+    "shares": 20
+   },
+   "D-3": {
+    "changed": 2289,
+    "of": 60600,
+    "share": 0.03777227722772277
+   },
+   "D-4b": {
+    "comparisons_per_record": 200,
+    "of": 303,
+    "records": 126,
+    "share": 0.4158415841584158
+   }
+  }
+ },
+ "reference": "start 0 (main analysis), not part of any count or distribution",
+ "score_absolute_difference": {
+  "max": 471.67446382,
+  "median": 0.7159177540000012,
+  "of": 60600,
+  "p95": 4.742508040499983
+ },
+ "score_range_over_starts": {
+  "above_10_points": 467,
+  "median": 4.232985074000002,
+  "of": 3030,
+  "share_above_10_points": 0.15412541254125411
+ },
+ "starts": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "threshold_absolute_difference": {
+  "max": 37.51414508599999,
+  "median": 2.112773970500001,
+  "of": 1000
+ }
+}

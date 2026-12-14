@@ -1,0 +1,112 @@
+Stage 5.7 package 2 tests: synthetic records and tables only, MATLAB not started (Python stand-ins)
+1. synthetic main analysis (5.5, 5.6, package 1) and analysis C, seed 51
+    frozen settings and 67 frozen files unchanged before the run
+    16 files of the outer test and 61 files of package 1 unchanged; same rule tables, folds and lock file
+    1. monotonicity on the artificial grid (no record)
+    STAND-IN, not MATLAB
+    B: 51 tables; MATLAB against Python, largest score difference 4.3e-14 (limit 1e-06)
+    C_monotonicity_tables.csv: written
+    C_monotonicity_summary.csv: written
+    C_grid_axes.csv: written
+    C_grid_scores: raw scores of 51 tables written and read back, 55,432,512 bytes
+    2. inner folds
+    STAND-IN, not MATLAB
+    inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 5.7e-14 (limit 1e-06); no gap that would stop the rounding
+    C_inner_scores.csv: written
+    selection_locked.json: written
+    selection of 50 blocks locked before any outer score: SHA-256 6df088ef36d2bb97a2ed94540682957f745d479805f0e2fd8fb3a20c2a8927e2
+    3. outer test folds, once
+    STAND-IN, not MATLAB
+    outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 5.7e-14 (limit 1e-06); no gap that would stop the rounding
+    C_outer_scores.csv: written
+    4. measures
+    C_folds.csv: written
+    C_auc_difference.csv: written
+    C_predictions.csv: written
+    C_category_changes.json: written
+    frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+    manifest.json: written
+  [PASS] all files written and hashed  (62 files, 51 of them raw grid scores)
+  [PASS] only synthetic files and the fold plan were opened  (11 files read)
+  [PASS] no p value, no t statistic, evaluate() not called
+  [PASS] only the measures of the protocol: no accuracy, sensitivity, specificity, precision or F1
+2. order and number of the score runs
+  [PASS] one grid run, one inner run, one outer run, all with the product
+  [PASS] inner: 500 jobs = 50 blocks x 5 folds x 2 m; outer: 50 jobs, each test fold once; no final-model block
+  [PASS] the lock file exists before the outer run and not before the inner run
+  [PASS] MATLAB receives no outcome: line and five inputs only
+  [PASS] outer jobs use the m of the new lock file
+  [PASS] no outer test record in any inner score of its block  (24,240 inner and 3,030 outer scores)
+3. selection against the frozen code and against plain Python
+  [PASS] equal to select() of pipeline/evaluate.py for the product scores (50 blocks)
+  [PASS] and for the main scores: the 5.5 lock file comes out again (50 blocks)
+  [PASS] m and threshold of 50 blocks: own AUC, 0.005 rule, Youden index, lowest of equal thresholds  (m = 2 in 25 blocks (synthetic))
+4. AUC difference
+  [PASS] 50 fold AUCs equal a plain count over all pairs; main AUC taken from step 5.6
+  [PASS] mean, standard deviation, 2.5 and 97.5 percentiles and largest fold difference, product minus min  (mean +0.0020, largest +0.0799 (synthetic))
+  [PASS] m and thresholds of both analyses listed next to each other
+5. category changes
+  [PASS] changed predictions of 3,030, changed records of 303 and all transitions equal a plain count  (84 predictions, 30 records (synthetic))
+  [PASS] limits: 35 and 65 are Medium, the next 9-decimal values are Low and High
+  [PASS] known answer: 3 of 4 predictions, 2 of 2 records
+  [PASS] known answer: one change in one repeat counts the record once
+6. monotonicity on the tables of package 1
+  [PASS] the same 51 tables; min columns are the stored values of package 1
+  [PASS] raw scores and measures of 51 tables equal a separate product inference and the Stage 3 function  (final-model table: min 7.28%, product 0.03% of pairs (synthetic))
+  [PASS] summary: final-model table and 50 outer tables, min, product and paired difference
+7. null test: the same code with min must give back the main analysis
+  [PASS] m and thresholds of step 5.5 in all 50 blocks
+  [PASS] every AUC difference is exactly 0
+  [PASS] no category change
+  [PASS] monotonicity measures of package 1 in all 51 tables
+8. repeated run
+  [PASS] byte-identical files  (62 files)
+9. problems stop the run
+  [PASS] inner run, error: no lock file, no outer score, no measure
+  [PASS] inner run, nan: no lock file, no outer score, no measure
+  [PASS] inner run, row missing: no lock file, no outer score, no measure
+  [PASS] inner run, row twice: no lock file, no outer score, no measure
+  [PASS] inner run, one score: no lock file, no outer score, no measure
+  [PASS] inner run, split tie: no lock file, no outer score, no measure
+  [PASS] inner run, other operator: no lock file, no outer score, no measure
+  [PASS] inner run, other version: no lock file, no outer score, no measure
+  [PASS] inner run, warning printed: no lock file, no outer score, no measure
+  [PASS] inner run, warning recorded: no lock file, no outer score, no measure
+  [PASS] outer run, error: outer scores not kept, no measure
+  [PASS] outer run, nan: outer scores not kept, no measure
+  [PASS] outer run, row missing: outer scores not kept, no measure
+  [PASS] outer run, row twice: outer scores not kept, no measure
+  [PASS] outer run, one score: outer scores not kept, no measure
+  [PASS] outer run, split tie: outer scores not kept, no measure
+  [PASS] outer run, other operator: outer scores not kept, no measure
+  [PASS] outer run, other version: outer scores not kept, no measure
+  [PASS] outer run, warning printed: outer scores not kept, no measure
+  [PASS] outer run, warning recorded: outer scores not kept, no measure
+  [PASS] lock file changed during the outer run: no manifest
+  [PASS] no rule fires: the Python reference stops
+10. changed input files are refused before anything is scored
+  [PASS] predictions of step 5.6
+  [PASS] result table of package 1
+  [PASS] raw grid scores of package 1
+  [PASS] rule tables
+  [PASS] fold plan
+  [PASS] lock file of step 5.5
+  [PASS] other records
+  [PASS] other outcomes
+  [PASS] an existing output folder
+  [PASS] nothing was scored in these cases
+11. guards of the real run (no real record is opened)
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date ['--approved', 'yes']: refused
+run on the real data approved by the user on 2000-01-01
+  [PASS] another protocol text: stopped before any record is read
+results/stage5_7/package2 exists: the outer test folds are scored only once
+  [PASS] an existing result folder, also one of a failed run, blocks a second run
+  [PASS] the real run is bound to the stored manifests of steps 5.6 and package 1
+  [PASS] records other than synthetic ones need the source name 'cleveland'
+  [PASS] frozen files unchanged; no real result of package 2 exists
+
+67 of 67 checks passed
+matlab/score_mamdani.m: NOT EXECUTED, not verified by these tests

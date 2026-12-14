@@ -1,0 +1,17 @@
+variable,range_lo,range_hi,mf,name,type,p1,p2,p3,p4
+age,25,80,1,Young,trapmf,-1000,-1000,45,55
+age,25,80,2,Middle,trapmf,45,55,65,75
+age,25,80,3,Old,trapmf,65,75,1000,1000
+cp_asym,0,1,1,NonAsymptomatic,trapmf,-1,-0.5,0.40000000000000002,0.59999999999999998
+cp_asym,0,1,2,Asymptomatic,trapmf,0.40000000000000002,0.59999999999999998,1.5,2
+hr_pct,40,130,1,Low,trapmf,-1000,-1000,65,75
+hr_pct,40,130,2,Reduced,trapmf,65,75,80,90
+hr_pct,40,130,3,Adequate,trapmf,80,90,1000,1000
+oldpeak,0,6.5,1,Normal,trapmf,-1000,-1000,0.5,1.5
+oldpeak,0,6.5,2,Borderline,trimf,0.5,1.5,2.5,NaN
+oldpeak,0,6.5,3,Marked,trapmf,1.5,2.5,1000,1000
+exang,0,1,1,No,trapmf,-1,-0.5,0.40000000000000002,0.59999999999999998
+exang,0,1,2,Yes,trapmf,0.40000000000000002,0.59999999999999998,1.5,2
+risk,0,100,1,Low,trapmf,0,0,20,50
+risk,0,100,2,Medium,trimf,20,50,80,NaN
+risk,0,100,3,High,trapmf,50,80,100,100

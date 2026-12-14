@@ -1,0 +1,15 @@
+{
+ "files_sha256": {
+  "anfis_outer.csv": "976b203f314fcb68a9423c319d3ff7926009cfbdcd1138d16e1e432000817d0b",
+  "anfis_outer_diagnostics.csv": "d105de0102ca288b37aa98496dd50b6628ce86fff0a6892482f24aa1a6588279",
+  "anfis_outer_models.csv": "fc4b1577b1820d6d53cc45385cdcc94f88725c18e5f13905625e3a8838039232",
+  "inputs.csv": "7d81a0fc5aac692365144f679b8c2a1bf214b9f4400918015afa52ebb8d83d7c",
+  "logreg_outer.csv": "99722cb304a4ac972c332f10efde8e0a55097c1369bf47e1c47fe172a7557326",
+  "logreg_outer_models.csv": "3e13ee3036e3b1eef8d1c3fcfef74485825981efce4ffe5a66db1d3c9f33b619",
+  "mamdani_outer.csv": "74f08e693910c55aca953ee925ccc86c4b36f945b7620245cb40f0fd20b678fa",
+  "matlab_info.csv": "1951c8515349ab2c84b0ed79deee8f1dd43b2b5aa4e8df97085d2b307b215398",
+  "selection_used.csv": "19007f497c41709d2dd81053cec2ea562cf6a6a7179eaeac9b19ccb770ad7718"
+ },
+ "lock_sha256": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+ "state": "scores of all three models complete; no metric computed yet"
+}

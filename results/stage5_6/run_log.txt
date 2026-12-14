@@ -1,0 +1,32 @@
+start: 2026-12-13 18:59:16 +0300
+code (SHA-256):
+39c21957c4766f99d36082a68e0c87c97cf18af94a46d584a04360cca84e11a5  matlab/score_outer.m
+130bc347b6c29abff91cc6ae9e718c444441ca2e68a332740b93419e6941fea5  pipeline/run_outer.py
+10 files of step 5.5 unchanged
+frozen settings and 67 frozen files unchanged before the run
+lock file of step 5.5: SHA-256 74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66
+inputs.csv: written
+selection_used.csv: written
+complete: 3030 Mamdani scores, 3030 ANFIS scores, 50 trainings
+MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 5.3e-13 (limit 1e-06)
+logistic regression: 50 fits converged, none separated
+rounding audit mamdani: 50 score sets, 0 gaps that would stop the run, largest merged gap 2.8e-14
+mamdani_outer.csv: written
+rounding audit anfis: 50 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+anfis_outer.csv: written
+rounding audit logreg: 50 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+logreg_outer.csv: written
+anfis_outer_models.csv: written
+anfis_outer_diagnostics.csv: written
+matlab_info.csv: written
+logreg_outer_models.csv: written
+scores_manifest.json: written
+metrics_folds.csv: written
+metrics_summary.csv: written
+confusion.json: written
+auc_differences.csv: written
+predictions.csv: written
+frozen settings and 67 frozen files unchanged after the run; lock file unchanged
+manifest.json: written
+no error; no fold skipped; every outer test fold scored once
+end: 2026-12-13 18:59:41 +0300, exit code 0

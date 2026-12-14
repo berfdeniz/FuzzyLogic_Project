@@ -1,0 +1,49 @@
+{
+ "anfis_outside_0_1": {
+  "max": 1.3519578136435997,
+  "min": -3.759526200759847,
+  "records": 36,
+  "share": 0.12286689419795221
+ },
+ "disease": {
+  "cleveland": [
+   139,
+   303
+  ],
+  "hungarian": [
+   106,
+   293
+  ]
+ },
+ "outcome_of_equal_records": {
+  "103": 0
+ },
+ "records": {
+  "clipped": 0,
+  "file_records": 294,
+  "lines_equal_to_an_earlier_line": [
+   103
+  ],
+  "lines_with_missing_input": [
+   91
+  ],
+  "outside_model_range": {
+   "age": 0,
+   "hr_pct": 0,
+   "oldpeak": 0
+  },
+  "records": 293
+ },
+ "rule_support": {
+  "low_support": 89,
+  "low_support_not_empty": 87,
+  "more_than_one_strongest_rule": 81,
+  "records": 293,
+  "share_low_support": 0.3037542662116041,
+  "with_an_empty_rule": 2
+ },
+ "rules_supported_empty": [
+  31,
+  9
+ ]
+}

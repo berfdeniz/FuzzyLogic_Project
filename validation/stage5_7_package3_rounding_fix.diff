@@ -1,0 +1,33 @@
+--- run_package3.py (stopped real run, SHA-256 8670fd93b449a8c7495909ad6b78b5ab1672cae869bcb13d90eddcbfdeecde33)
++++ run_package3.py (fixed, SHA-256 c516a089f8e85461d6574cc6c89c34fc37d39fd99b2ad6c777b3963d0924b92a)
+@@ -140,6 +140,12 @@
+         t, j, n_tied = youden_threshold(*(np.concatenate(v) for v in zip(*parts)))
+         out.append({"start": int(k), "repeat": int(r), "outer_fold": int(f), "epochs": int(g["epochs"].iloc[0]), "threshold": t, "youden_j": j, "n_thresholds_tied": n_tied})
+     return out
++
++
++def rounded(df, sets):
++    """Scores on the common scale, rounded like in the main analysis. The stop rule for scores closer than 1e-8 applies
++    within one score set (the predictions of one start on one outer fold), not between sets that are never compared."""
++    return df.groupby(sets)["score"].transform(lambda s: to_score(MODEL, s))
+ 
+ 
+ def reference(rec, src, selection):
+@@ -156,7 +162,7 @@
+     p = p[p["model"] == MODEL].sort_values(key, ignore_index=True)
+     raw = pd.read_csv(src.outer / "anfis_outer.csv").sort_values(key, ignore_index=True)
+     t = np.array([locked[b][1] for b in zip(p["repeat"], p["outer_fold"])])
+-    require(p[key].equals(raw[key]) and np.array_equal(to_score(MODEL, raw["score"]), p["score"]) and np.array_equal((p["score"] >= t).astype(int), p["positive"]) and np.array_equal(p["y"], rec.take(p["line"].to_numpy())[1]),
++    require(p[key].equals(raw[key]) and np.array_equal(rounded(raw, ["repeat", "outer_fold"]), p["score"]) and np.array_equal((p["score"] >= t).astype(int), p["positive"]) and np.array_equal(p["y"], rec.take(p["line"].to_numpy())[1]),
+             "stored scores, thresholds and classes of start 0 do not belong together")
+     return {b: v[0] for b, v in locked.items()}, {b: v[1] for b, v in locked.items()}, auc, p.assign(threshold_main=t)
+ 
+@@ -174,7 +180,7 @@
+ def compare(rec, outer, locked, auc_main, main, starts):
+     """Measures of protocol section 5.1. Start 0 is the reference only and enters no count and no distribution."""
+     key = ["repeat", "outer_fold", "line"]
+-    p = outer.assign(score=to_score(MODEL, outer["score"])).merge(main[[*key, "y", "score", "positive", "threshold_main"]], on=key, suffixes=("", "_main"), validate="many_to_one").sort_values(["start", *key], ignore_index=True)
++    p = outer.assign(score=rounded(outer, JOB[:3])).merge(main[[*key, "y", "score", "positive", "threshold_main"]], on=key, suffixes=("", "_main"), validate="many_to_one").sort_values(["start", *key], ignore_index=True)
+     require(len(p) == len(starts) * len(main), "the starts do not hold the predictions of the main analysis")
+     own = {(t["start"], t["repeat"], t["outer_fold"]): t["threshold"] for t in locked}
+     p["threshold"] = [own[b] for b in zip(p["start"], p["repeat"], p["outer_fold"])]

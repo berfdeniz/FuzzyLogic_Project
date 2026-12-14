@@ -1,0 +1,6 @@
+id,item,status,value,criterion
+A1,vectorised firing strengths equal evalfis,PASS,"0.00e+00","<= 1e-12"
+A2,firing strengths times MATLAB constants equal evalfis,PASS,"7.11e-15","<= 1e-12"
+A3,expected scores reproduce the known K19 values 0 and 100,PASS,"3.77e-11","< 5e-10, so the deviation belongs to the MATLAB solution"
+A4,K19 deviations of the MATLAB model (unchanged result: FAIL),INFO,"0.00e+00, 0.00e+00, 0.00e+00, 0.00e+00, 5.96e-02, 2.61e-02, 1.56e-04, 1.11e-04, 6.78e+00, 5.66e+00","as in checks.csv"
+A5,K12 result reproduced,PASS,"AUC 0.7239 (base) vs 0.7215 to 0.7253; max prediction difference 0.737","same text as in checks.csv"

@@ -1,0 +1,26 @@
+{
+ "from_main_to_variant": {
+  "High": {
+   "High": 704,
+   "Low": 0,
+   "Medium": 24
+  },
+  "Low": {
+   "High": 0,
+   "Low": 1291,
+   "Medium": 9
+  },
+  "Medium": {
+   "High": 101,
+   "Low": 38,
+   "Medium": 863
+  }
+ },
+ "limits": "Low below 35, Medium 35 to 65, High above 65; operational, not clinical",
+ "predictions": 3030,
+ "predictions_changed": 172,
+ "records": 303,
+ "records_changed_at_least_once": 59,
+ "share_of_predictions": 0.05676567656765676,
+ "share_of_records": 0.19471947194719472
+}

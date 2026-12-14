@@ -1,0 +1,640 @@
+{
+ "stage": "5.4 settings freeze",
+ "frozen_on": "2026-12-13",
+ "real_data_use_in_this_step": "hashes and structural counts only; no training, prediction or performance metric",
+ "environment": {
+  "python": "3.11.2",
+  "packages": {
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "scikit-learn": "1.9.1",
+   "pandas": "3.1.2"
+  },
+  "matlab": "26.2.0.3476561 (R2026b) Update 3",
+  "fuzzy_logic_toolbox": "26.2 (R2026b)",
+  "platform": "macOS 15.5, Apple silicon",
+  "rule": "no version is changed until all real-data scores are complete"
+ },
+ "inputs": {
+  "order": [
+   "age",
+   "cp_asym",
+   "hr_pct",
+   "oldpeak",
+   "exang"
+  ],
+  "ranges": {
+   "age": [
+    25.0,
+    80.0
+   ],
+   "hr_pct": [
+    40.0,
+    130.0
+   ],
+   "oldpeak": [
+    0.0,
+    6.5
+   ]
+  },
+  "hr_pct": "100 * thalach / (208 - 0.7 * age)",
+  "cp_asym": "1 if cp = 4, 0 if cp is 1, 2 or 3",
+  "validation": "continuous inputs finite and |x| <= 1000; binary inputs 0 or 1; no clipping or imputation",
+  "target": "num > 0"
+ },
+ "models": {
+  "mamdani": {
+   "structure": {
+    "rules": 108,
+    "levels": [
+     3,
+     2,
+     3,
+     3,
+     2
+    ],
+    "input_sets": [
+     {
+      "variable": "age",
+      "sets": [
+       {
+        "type": "trapmf",
+        "parameters": [
+         -1000.0,
+         -1000.0,
+         45.0,
+         55.0
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         45.0,
+         55.0,
+         65.0,
+         75.0
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         65.0,
+         75.0,
+         1000.0,
+         1000.0
+        ]
+       }
+      ]
+     },
+     {
+      "variable": "cp_asym",
+      "sets": [
+       {
+        "type": "trapmf",
+        "parameters": [
+         -1.0,
+         -0.5,
+         0.4,
+         0.6
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         0.4,
+         0.6,
+         1.5,
+         2.0
+        ]
+       }
+      ]
+     },
+     {
+      "variable": "hr_pct",
+      "sets": [
+       {
+        "type": "trapmf",
+        "parameters": [
+         -1000.0,
+         -1000.0,
+         65.0,
+         75.0
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         65.0,
+         75.0,
+         80.0,
+         90.0
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         80.0,
+         90.0,
+         1000.0,
+         1000.0
+        ]
+       }
+      ]
+     },
+     {
+      "variable": "oldpeak",
+      "sets": [
+       {
+        "type": "trapmf",
+        "parameters": [
+         -1000.0,
+         -1000.0,
+         0.5,
+         1.5
+        ]
+       },
+       {
+        "type": "trimf",
+        "parameters": [
+         0.5,
+         1.5,
+         2.5
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         1.5,
+         2.5,
+         1000.0,
+         1000.0
+        ]
+       }
+      ]
+     },
+     {
+      "variable": "exang",
+      "sets": [
+       {
+        "type": "trapmf",
+        "parameters": [
+         -1.0,
+         -0.5,
+         0.4,
+         0.6
+        ]
+       },
+       {
+        "type": "trapmf",
+        "parameters": [
+         0.4,
+         0.6,
+         1.5,
+         2.0
+        ]
+       }
+      ]
+     }
+    ],
+    "output_sets": [
+     {
+      "name": "Low",
+      "type": "trapmf",
+      "parameters": [
+       0.0,
+       0.0,
+       20.0,
+       50.0
+      ]
+     },
+     {
+      "name": "Medium",
+      "type": "trimf",
+      "parameters": [
+       20.0,
+       50.0,
+       80.0
+      ]
+     },
+     {
+      "name": "High",
+      "type": "trapmf",
+      "parameters": [
+       50.0,
+       80.0,
+       100.0,
+       100.0
+      ]
+     }
+    ],
+    "output_samples": 101
+   },
+   "main_method": {
+    "and": "min",
+    "implication": "min",
+    "aggregation": "max",
+    "defuzzification": "centroid"
+   },
+   "rule_tables": "stored tables only (data/rules); none is regenerated",
+   "categories": {
+    "cuts": [
+     35.0,
+     65.0
+    ],
+    "meaning": "operational, not clinical limits"
+   },
+   "supported_rule_min_S": 3.0,
+   "rule_labels": "unrounded p*: below 0.35 Low, 0.35 to 0.65 Medium, above 0.65 High",
+   "environment": "scores from MATLAB (build_mamdani.m, evalfis); Python reference (pipeline/mamdani.py) must agree within 1e-6, otherwise stop",
+   "candidates_m": [
+    0.5,
+    2.0
+   ],
+   "preferred_m": 2.0
+  },
+  "anfis": {
+   "structure": "zero-order Sugeno, 2 sets per input, 32 rules, one constant per rule; gbellmf for age, hr_pct and oldpeak; trapmf for cp_asym and exang",
+   "initial_functions": [
+    {
+     "variable": "age",
+     "mf": 1,
+     "type": "gbellmf",
+     "parameters": [
+      27.5,
+      2.0,
+      25.0
+     ]
+    },
+    {
+     "variable": "age",
+     "mf": 2,
+     "type": "gbellmf",
+     "parameters": [
+      27.5,
+      2.0,
+      80.0
+     ]
+    },
+    {
+     "variable": "cp_asym",
+     "mf": 1,
+     "type": "trapmf",
+     "parameters": [
+      -1.0,
+      -0.5,
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "variable": "cp_asym",
+     "mf": 2,
+     "type": "trapmf",
+     "parameters": [
+      0.4,
+      0.6,
+      1.5,
+      2.0
+     ]
+    },
+    {
+     "variable": "hr_pct",
+     "mf": 1,
+     "type": "gbellmf",
+     "parameters": [
+      45.0,
+      2.0,
+      40.0
+     ]
+    },
+    {
+     "variable": "hr_pct",
+     "mf": 2,
+     "type": "gbellmf",
+     "parameters": [
+      45.0,
+      2.0,
+      130.0
+     ]
+    },
+    {
+     "variable": "oldpeak",
+     "mf": 1,
+     "type": "gbellmf",
+     "parameters": [
+      3.25,
+      2.0,
+      0.0
+     ]
+    },
+    {
+     "variable": "oldpeak",
+     "mf": 2,
+     "type": "gbellmf",
+     "parameters": [
+      3.25,
+      2.0,
+      6.5
+     ]
+    },
+    {
+     "variable": "exang",
+     "mf": 1,
+     "type": "trapmf",
+     "parameters": [
+      -1.0,
+      -0.5,
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "variable": "exang",
+     "mf": 2,
+     "type": "trapmf",
+     "parameters": [
+      0.4,
+      0.6,
+      1.5,
+      2.0
+     ]
+    }
+   ],
+   "training": {
+    "function": "tunefis(fis, [], X, y, tunefisOptions(Method=\"anfis\"))",
+    "options": {
+     "EpochNumber": "epochs",
+     "ErrorGoal": "0",
+     "InitialStepSize": "stepSize",
+     "StepSizeDecreaseRate": "0.9",
+     "StepSizeIncreaseRate": "1.1",
+     "OptimizationMethod": "1",
+     "ValidationData": "[]",
+     "default stepSize": "0.01",
+     "default method": "tunefis"
+    },
+    "record_order": "ascending line number",
+    "validation_data": "none",
+    "result": "MATLAB output is used as returned; constants are never recomputed"
+   },
+   "binary_inputs": "trapmf (check K6 passed); fallbacks F0 and F3 are not used",
+   "environment": "MATLAB only",
+   "candidates_epochs": [
+    10,
+    50
+   ],
+   "preferred_epochs": 10,
+   "diagnostics_per_training": [
+    "warnings",
+    "NaN or Inf",
+    "share of scores outside 0-100",
+    "largest absolute constant",
+    "rank and condition number of the normalised firing matrix",
+    "binary functions unchanged"
+   ],
+   "interpretation": [
+    "raw output is used for AUC, threshold and classification metrics only",
+    "not a personal risk score, not a probability, not a clinical risk level",
+    "outputs below 0 or above 100 are reported as such and never shown as values of a 0-100 risk scale"
+   ]
+  },
+  "logistic_regression": {
+   "structure": "intercept and 5 coefficients, no penalty",
+   "solver": "scikit-learn LogisticRegression(C=inf, solver=newton-cholesky, tol=1e-10, max_iter=200)",
+   "score_equation_tolerance": 1e-06,
+   "separation": "checked in every training set; stop if separated",
+   "environment": "Python (pipeline/logreg.py)",
+   "candidates": "none"
+  }
+ },
+ "evaluation": {
+  "plan": {
+   "repeats": 10,
+   "outer_folds": 5,
+   "inner_folds": 5,
+   "splits": 306,
+   "base_seed": 20261205
+  },
+  "candidate_choice": {
+   "criterion": "mean AUC of the 5 inner folds",
+   "margin": 0.005,
+   "rule": "the preferred candidate is replaced only if the other is better by at least the margin"
+  },
+  "threshold": {
+   "method": "Youden index on pooled inner validation scores of the chosen candidate",
+   "ties": "lowest threshold",
+   "tie_tolerance": 1e-12,
+   "positive": "score >= threshold"
+  },
+  "rounding": {
+   "scale": {
+    "mamdani": 1.0,
+    "anfis": 100.0,
+    "logreg": 100.0
+   },
+   "decimals": 9,
+   "models": [
+    "mamdani",
+    "anfis",
+    "logreg"
+   ],
+   "when": "before AUC and before threshold selection",
+   "stop_rule": "stop if scores closer than 1e-08 stay different after rounding",
+   "ambiguous_gap": 1e-08,
+   "change": "not changed on the basis of results"
+  },
+  "primary_metric": "mean AUC over the 50 outer test folds, tied pairs count one half",
+  "secondary_metrics": [
+   "accuracy",
+   "sensitivity",
+   "specificity",
+   "precision",
+   "f1"
+  ],
+  "undefined_precision": "reported as undefined, never as 0; number of such folds is given",
+  "summary": [
+   "standard deviation and 2.5th-97.5th percentiles over the 50 folds, not called confidence intervals",
+   "two confusion matrices: average of the 10 repeats (303) and total (3030 predictions, 303 patients)",
+   "paired AUC differences on the same folds; corrected resampled t-test, approximate"
+  ],
+  "final_model_block": "same selection procedure on all 303 records (repeat 0); used for the rule base, figures and later external test, not for performance claims",
+  "external_test": "Hungarian data once, with frozen final models and thresholds, after a separate approval; never used for tuning",
+  "order": [
+   "inner scores of all models",
+   "selection written and locked by hash",
+   "outer scores of the selected candidate only",
+   "metrics after all three outer score files are complete"
+  ]
+ },
+ "sensitivity_product_operator": {
+  "change": "AND and implication use the product; aggregation max and centroid unchanged",
+  "folds_and_rule_tables": "same stored files",
+  "selection": "m and threshold chosen again on the inner folds with product scores",
+  "report": [
+   "paired AUC difference",
+   "share of monotonicity violations",
+   "largest drop",
+   "share of patients whose category changes"
+  ],
+  "main_model": "stays min/max whatever the result"
+ },
+ "sensitivity_anfis_start": {
+  "when": "after the main scores of all three models are complete",
+  "starts": {
+   "number": 20,
+   "file": "data/freeze/anfis_starts.csv",
+   "rule": "a * (1 + u1), c + a * u2, u1 and u2 uniform in [-0.1, 0.1]; b, binary functions and starting constants unchanged",
+   "same_start_in_every_split": true
+  },
+  "protocol": [
+   "each start is run on the same 50 outer blocks with the same 5 inner folds (20 x 50 x 6 = 6000 trainings); the final-model block is not included",
+   "the epoch number of a block is the one locked in the main analysis, so that only the start differs",
+   "threshold: Youden on the pooled inner scores of that start; then training on the outer training set and scoring of the outer test fold",
+   "rounding, metrics and stop rules as in the main analysis"
+  ],
+  "report": {
+   "auc": "mean AUC over 50 blocks for each start and its difference from the main analysis; minimum, median and maximum over the 20 starts; largest difference in one block",
+   "threshold": "difference from the main threshold per block: median and maximum of the absolute value",
+   "classes": "number and share of the 3030 outer predictions whose class changes, with the threshold of the start (primary) and with the main threshold; number of the 303 patients affected at least once",
+   "scores": "absolute difference from the main score: median, 95th percentile, maximum; range over the 20 starts per prediction: median and share above 10 points"
+  },
+  "rules": [
+   "all 20 starts are reported",
+   "no start is selected or preferred; the main result always comes from start 0",
+   "a start that fails is not dropped: stop and report",
+   "no acceptance limit; descriptive analysis"
+  ]
+ },
+ "k19": {
+  "status": "FAIL",
+  "failed_rows": 6,
+  "rows": [
+   {
+    "item": "one194, 10 epochs: scores whose exact value is 100",
+    "value": "25 records, max deviation 5.96e-02, distinct values 25, after rounding to 9 decimals 25"
+   },
+   {
+    "item": "one194, 50 epochs: scores whose exact value is 100",
+    "value": "25 records, max deviation 2.61e-02, distinct values 25, after rounding to 9 decimals 25"
+   },
+   {
+    "item": "one303, 10 epochs: scores whose exact value is 100",
+    "value": "25 records, max deviation 1.56e-04, distinct values 25, after rounding to 9 decimals 25"
+   },
+   {
+    "item": "one303, 50 epochs: scores whose exact value is 100",
+    "value": "25 records, max deviation 1.11e-04, distinct values 25, after rounding to 9 decimals 25"
+   },
+   {
+    "item": "mix303, 10 epochs: scores whose exact value is 0",
+    "value": "11 records, max deviation 6.78e+00, distinct values 11, after rounding to 9 decimals 11"
+   },
+   {
+    "item": "mix303, 50 epochs: scores whose exact value is 0",
+    "value": "11 records, max deviation 5.66e+00, distinct values 11, after rounding to 9 decimals 11"
+   }
+  ],
+  "limit": "maximum deviation below 5e-10 on the 0-100 scale; not changed afterwards",
+  "exception": "Stage 5.3 required no FAIL. The user kept ANFIS in the comparison on 2026-12-13 with K19 recorded as failed.",
+  "reports": [
+   "reports/stage5_3_report_tr.md",
+   "reports/stage5_3_k19_impact_tr.md"
+  ]
+ },
+ "anfis_limitations": [
+  "MATLAB constants deviate from the exact least-squares solution (K19, 6 FAIL); numerically consistent with shrinkage towards zero with lambda = 1e-6",
+  "single predictions are unstable where few records determine the rules; synthetic scores reached -1193 and 2117 on the 0-100 scale",
+  "sensitivity to the starting functions: synthetic AUC almost constant while thresholds and classes changed",
+  "staying in the comparison does not mean clinical reliability"
+ ],
+ "other_frozen_sensitivity_analyses": [
+  "four chest pain categories (216 cells)",
+  "HR% with 220 - age",
+  "no order constraints",
+  "Hungarian data without the duplicated record (n = 292)"
+ ],
+ "stop_rules": [
+  "hash, fold or rule-table mismatch",
+  "NaN or Inf",
+  "no rule fires",
+  "MATLAB error or singularity warning",
+  "logistic regression not converged or separated",
+  "rounding stop rule",
+  "a fold is never skipped; no setting changes after a result is seen"
+ ],
+ "open_before_step_5_5": [
+  "separate approval of the user",
+  "MATLAB driver that writes the real-data scores: to be written and tested on synthetic data",
+  "pipeline/evaluate.py blocks non-synthetic records; lifting this block is the only planned change to a frozen file",
+  "check M6 (108 rules visible in Fuzzy Logic Designer) is still to be done by eye"
+ ],
+ "files_sha256": {
+  "data/freeze/anfis_starts.csv": "570f531a88714b2a9d1ae66c812d33217b77989d533132fe33feff1a76919f4f",
+  "data/raw/processed.cleveland.data": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+  "data/raw/processed.hungarian.data": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796",
+  "data/rules/cleveland_rule_tables.csv": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2",
+  "data/rules/cleveland_rule_tables_fold_log.csv": "6ef1f09f895cfdac34efc8f6e1d346a50824737e52071577c280d71401068921",
+  "data/rules/cleveland_rule_tables_manifest.json": "64230ef5282b914874d1d150f7993392b3b29463b50d7b697ae668ef592fcf6b",
+  "data/rules/cleveland_rule_tables_summary.csv": "674f823cea32679f9b846df468bbfbfdca7dea53a5ac6faad9fd1fef2c69809e",
+  "data/splits/cleveland_nested_cv_fingerprints.csv": "6c5cbbbfa397c956fdfa8651825378ab2c17b017742c5094b0cc05462a13bf28",
+  "data/splits/cleveland_nested_cv_folds.csv": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "data/splits/cleveland_nested_cv_manifest.json": "8341943a41487fad99e58964371912ad0a8833e0b558a85873018e5480093f32",
+  "matlab/anfis_constants.m": "662d469bca8315a7b8b68f1e057d3aa2f097012cb4fa2fb3516cba405ab74fd4",
+  "matlab/build_anfis.m": "c4d42dd91d3d4c68e2ed62fbd4203e241a1738cce4ce3e4c812b3a24799341e2",
+  "matlab/build_anfis_start.m": "cc6fdcb107b115c88112606a6608be45c9773e0a6f40490c7aec3c99d66c34c8",
+  "matlab/build_mamdani.m": "33066f54e5e53a46c98f7b6de94a593651641a408ed384b07115242b034958c8",
+  "matlab/check_anfis_equivalence.m": "ca94ff8ab711bb66c1b00bad2228190e910518828262068267765b3a284c0b29",
+  "matlab/check_anfis_setup.m": "aaeb9d24dfe1ed771a620d2ea89bfab32af391685918758b233b2cd0dc2ad1af",
+  "matlab/check_anfis_training.m": "388ead18fc44a8f137c77ae0b3267da6f943cb485a93838a39815bb76e4b5362",
+  "matlab/check_environment.m": "849f6c3cb4f15549e95345b202b7be41eb6e7a88dcec981804de3350845c8e8e",
+  "matlab/check_inputs.m": "718eb8fcd43ea890a5c1ab03f46cd07a1bb10168eb604339f4449ce335bf1694",
+  "matlab/check_mamdani.m": "bd72dbc81ae0a39a74615fc9e8eb8e4c5eeb0a67494f80c589720cdfb49688de",
+  "matlab/check_splits.m": "6da03ec3e4b4313529a1bb20bab52905a0b0f2f7b7c73e8b214a1f6a3d26b05e",
+  "matlab/crispify_binary.m": "984078d80e403a65203694e326c5178ba9d73c81f41f7160dd26d05c7ba5d321",
+  "matlab/firing_matrix.m": "7c08312148d0978d9a2239464f702da75e7660b87c90dfcf9031fdbdf5db3471",
+  "matlab/fixtures/anfis_data.csv": "107e40dbf87694944f80596e3834ed9c29f710a05cf0ca73e9bd6c3f75fc736a",
+  "matlab/fixtures/anfis_expected.csv": "a464a94bf4b37600e9db6c69134ac8e991846fae856f78d2dfe4c73a42b647e9",
+  "matlab/fixtures/anfis_parameters.csv": "e6aae6f4a2bd7777f014a02445ad115fadbd9db4a9d86d141ee87883eb1d4ec9",
+  "matlab/fixtures/input_validation.csv": "20dafb050e052a250a556b94a0901e607f7405b03a78373fc3b9cc12f09ef446",
+  "matlab/fixtures/k19_impact_data.csv": "bf69c61281ec8f38bb33fefa5f80e3f42d1faddd4ea810908b6883925a8b8779",
+  "matlab/fixtures/mamdani_expected.csv": "bb1dd6c1813c5ee058baae06160600cd73bca27d662dac13adbf1ce957326906",
+  "matlab/fixtures/mamdani_rules.csv": "64c52d98690b9ed80e506752070fb22263cf342d704578f43732c241804c040c",
+  "matlab/fixtures/mf_parameters.csv": "e433ec6ba2058f229723e8a406c7632461b72e77db0dd7fd5a960a56032d27e4",
+  "matlab/fixtures/points.csv": "022f2bb5b8ae43db2582792f408a1c2aec943088f9c8f2abbfb0798658d295d9",
+  "matlab/fixtures/split_lines.csv": "63f84e3009f92fab9defb2bacd521aa4ef186e9e242c17e72ef9d1edc7551e40",
+  "matlab/k19_impact.m": "e246c23b8521284336611194fef8e27e9281ecde6587839b61b59d0d88ee93be",
+  "matlab/load_fixture.m": "7124ce4a50a9a0f94c8ec7b70ce9423626284cb37612625dfd967022d5e27ec8",
+  "matlab/make_anfis_starts.m": "bf4307fe92f7e7e48713ddfde071da22c6fbc6aff282bc0679ba016ec273ec93",
+  "matlab/pass_if.m": "ef3daa25f43a59ee99131710f09b5254c9e695170165ef32955ac4992bcc3ef5",
+  "matlab/quiet_options.m": "f4d2816fd6887f596daeabf8357b7546924329d3e61837378fd892c4785ed40b",
+  "matlab/result_row.m": "27543f58fcad71be2bb2de3ad5491b8e0075eb978729118990bd086933b0682b",
+  "matlab/results/checks.csv": "ac5905939b9118d8e0385f33951204102641da822a39d6d22df237732f75993e",
+  "matlab/results/k19_impact_checks.csv": "9eacba46a73d53ee9fb2eb5c7626e57525a0072ebcbd90575fddc054d77d65f4",
+  "matlab/results/k19_impact_label_swap.csv": "da7644a3c7c65add5529ee0ce88aef65d33b340a355f63371e97a746aa19507c",
+  "matlab/results/k19_impact_nested.csv": "c73d06203b7c4bdc0fd05cab8abb5d11a360ffb6c9470b701ff058b836609385",
+  "matlab/results/k19_impact_nested_splits.csv": "54695a9fb550d3cf7cab9259eaef9d2472f7ca12e66e09a13ea660c65d3f843d",
+  "matlab/results/k19_impact_sets.csv": "7ec7c83728f55c2a02639678e7d34e9156140fa77dc9fcca126039c8dac55126",
+  "matlab/results/k19_impact_shrinkage.csv": "358c7f74e7a4f2ffac30ae51715656a9eea778657c9df5d98b1efb865c5d0b91",
+  "matlab/results/k19_impact_start_records.csv": "777d8644cb397c3e75d9c82edab21bd75265ffcbc20fc0fabd50f609b8d5f214",
+  "matlab/results/k19_impact_starts.csv": "5fed231a0500db0f3b9828bbb6fd609830d487270147a2e9147df83e5903a2da",
+  "matlab/rule_antecedents.m": "360592a39702821602282b9a621ecb12ed7eca7f90f42f3e5352fea534e0b16f",
+  "matlab/run_all_checks.m": "99c4fb6d002df0ecaf049f3141ce29cd0eb3615cb4c177243857f30807e1bc4f",
+  "matlab/split_records.m": "874161d200835be5a35869699014983eb107fabe33c030faa1e5e960b8048690",
+  "matlab/train_anfis.m": "3710da240cb2dda15700ebdb9c5ef45f94bfe1b1e5da086a7c7351450f6ea5d0",
+  "matlab/validate_inputs.m": "5c6c062c30b4a88b985af1880dc847653df0de116caebaaee9409a6ed8bb26f4",
+  "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pipeline/data.py": "1ca808eb544e5cf27434200c84cbdcd2cbc9e1b131f11a372c1bd1c30ca3a3e4",
+  "pipeline/evaluate.py": "494cb68235a8adc43437b1279fb806e5a426591eeb25d97306c823043cfdf7d0",
+  "pipeline/folds.py": "641d850f8459719e86b96568b5b91f9628cf16742942e255230cf9a4e2164e32",
+  "pipeline/logreg.py": "be0f6e2664390355cdf4040bb6f4de259e9187a60e3daca6d4d854bcf3ae9698",
+  "pipeline/make_folds.py": "18b8bf021b336b7925156e69f167538882d003d4a672ce7b4eef2faaec1121cf",
+  "pipeline/make_freeze.py": "c703ff9da59cc8978cff9dc37afe23337d4a36ed407ea64f4c102c18000062d8",
+  "pipeline/make_rules.py": "367532235c2ce09784a35f792ccfc0f7444b32e3aab06a5d5945a3a3ac651ad7",
+  "pipeline/mamdani.py": "e68583ce66d7ecfe049156d7a6f67894989b99a376c41583afce7c15ac5e64ae",
+  "pipeline/metrics.py": "017c9b4ca1904c66fbf6c9679b4cce3636895a46dcbb9679eaef1e96d5bc4667",
+  "pipeline/mf.py": "a13b53dbfecc973d4c07108685e2d9982bf00c3446fbe3f60ebb8ea332b5c1a8",
+  "pipeline/nested.py": "3d6c440098c1ade60d1e48fbae0daae87a00fb6eb638efb7da3c7625266fdc2d",
+  "pipeline/rules.py": "40029d1f36d3039ab0118c136d69fc79e8cdbc926d2cfff5252b7bceb84acb52",
+  "pipeline/selection.py": "63a19529c8a1b3e011a3a86314373be4e13476caf847fa641d80c060a8fdd36d"
+ }
+}

@@ -1,0 +1,72 @@
+Stage 5.7 package 3: matlab/score_anfis_starts.m and analysis D with MATLAB, synthetic records only
+  [PASS] 67 frozen files unchanged before the run
+1. faulty inputs: MATLAB must stop, name the reason and leave no score file
+  [PASS] correct input for comparison: complete  (complete: 2 trainings, 98 scores, 2 starts)
+  [PASS] start 0 in the analysis  (stopped at: reading the files; only the starts 1 to 20 are trained here)
+  [PASS] start 21  (stopped at: reading the files; only the starts 1 to 20 are trained here)
+  [PASS] final-model block  (stopped at: reading the files; the final-model block is not trained)
+  [PASS] inner and outer jobs in one call  (stopped at: reading the files; inner and outer jobs must not be mixed)
+  [PASS] one outer test fold twice for one start  (stopped at: reading the files; a job is listed twice)
+  [PASS] two numbers of epochs in one block  (stopped at: reading the files; one block has two numbers of epochs)
+  [PASS] 20 epochs  (stopped at: reading the files; unknown number of epochs)
+  [PASS] age 2000  (stopped at: reading the files; records rejected by input validation)
+  [PASS] outcome 2  (stopped at: reading the files; y must be 0 or 1)
+  [PASS] one record missing  (stopped at: repeat 1, outer fold 1, inner fold 1; split is missing or refers to records that are not in the data)
+2. real MATLAB warnings and failed trainings
+  [PASS] a column name that readtable has to change  (stopped at: reading the files; score_anfis_starts:warning MATLAB warning: MATLAB:table:ModifiedAndSavedVarnames Column headers from the file )
+  [PASS]    the warning was also printed
+  [PASS] a warning during a training that the training function does not report  (stopped at: start 3, repeat 1, outer fold 1, inner fold 1, 10 epochs; score_anfis_starts:warning MATLAB warning: fake:train Matrix is close to singular)
+  [PASS] a warning reported by the training function  (stopped at: start 3, repeat 1, outer fold 1, inner fold 1, 10 epochs; score_anfis_starts:warning MATLAB warning during training: Matrix is singular)
+  [PASS] an error during a training  (stopped at: start 3, repeat 1, outer fold 1, inner fold 1, 10 epochs; fake:train training failed)
+  [PASS] Inf training error  (stopped at: start 3, repeat 1, outer fold 1, inner fold 1, 10 epochs; training returned NaN or Inf)
+  [PASS] NaN constant (MATLAB itself refuses it)  (stopped at: start 3, repeat 1, outer fold 1, inner fold 1, 10 epochs; fuzzy:general:errFismf_InvalidParameters Specify membership function parameters as a numeric vector.)
+  [PASS] a changed binary function  (stopped at: start 3, repeat 1, outer fold 1, inner fold 1, 10 epochs; a binary-input function changed during training)
+3. main analysis of the synthetic records with the MATLAB code of steps 5.5 and 5.6
+  [PASS] complete  (170 s; 10 epochs in 42 blocks, 50 in 8)
+4. null test: start 0 through score_anfis_starts.m
+    complete: 250 trainings, 12120 scores, 1 starts
+    inner: 250 trainings, 12120 scores; recomputed from the exported parameters, largest difference 1.8e-12 (limit 1e-06); smallest rank 30, largest condition number 5.5e+17; no gap that would stop the rounding
+  [PASS] inner: scores, 50 parameters and diagnostics bit-identical to step 5.5  (250 trainings, 12,120 scores)
+    complete: 50 trainings, 3030 scores, 1 starts
+    outer: 50 trainings, 3030 scores; recomputed from the exported parameters, largest difference 5.3e-13 (limit 1e-06); smallest rank 32, largest condition number 4.3e+03; no gap that would stop the rounding
+  [PASS] outer: scores, 50 parameters and diagnostics bit-identical to step 5.6  (50 trainings, 3,030 scores)
+5. complete analysis D with MATLAB, starts 1 to 20
+    frozen settings and 67 frozen files unchanged before the run
+    10 files of step 5.5 and 16 files of step 5.6 unchanged; same records, folds and lock file
+    1. start 0 read from the stored results: 50 folds, 3030 predictions; its inner scores give back the locked thresholds
+    2. inner folds, starts 1 to 20
+    complete: 5000 trainings, 242400 scores, 20 starts
+    inner: 5000 trainings, 242400 scores; recomputed from the exported parameters, largest difference 3.2e-12 (limit 1e-06); smallest rank 30, largest condition number 3.4e+20; no gap that would stop the rounding
+    D_inner_scores.csv: written
+    D_inner_models.csv: written
+    D_inner_diagnostics.csv: written
+    3. thresholds
+    thresholds_locked.json: written
+    1000 thresholds locked before any outer training: SHA-256 996f6d6c3772809c73d286a312df6887ee3e0743c016427ff67d00c8f833f82a
+    4. outer training sets and outer test folds, once per start
+    complete: 1000 trainings, 60600 scores, 20 starts
+    outer: 1000 trainings, 60600 scores; recomputed from the exported parameters, largest difference 1.2e-12 (limit 1e-06); smallest rank 32, largest condition number 6.6e+03; no gap that would stop the rounding
+    D_outer_scores.csv: written
+    D_outer_models.csv: written
+    D_outer_diagnostics.csv: written
+    5. comparison with start 0
+    D_starts.csv: written
+    D_reference_start0.csv: written
+    D_folds.csv: written
+    D_predictions.csv: written
+    D_summary.json: written
+    frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+    manifest.json: written
+  [PASS] 6,000 trainings complete  (871 s)
+  [PASS] scores against the exported parameters at most 1e-6  (3.20e-12, 1.24e-12)
+  [PASS] no warning, no NaN or Inf  (242,400 inner and 60,600 outer scores; smallest rank 30)
+  [PASS] every start gives other parameters than start 0 and than every other start
+    synthetic results, not a finding: {"D-2 own": {"shares": 20, "min": 0.01617161716171617, "median": 0.028547854785478548, "max": 0.038943894389438946}, "mean AUC": {"starts": 20, "min": 0.7937677610780385, "median": 0.7964547634394763, "max": 0.7994253722776706}}
+6. second MATLAB run of two starts
+  [PASS] inner: starts 7 and 20 identical  (500 trainings)
+  [PASS] outer: starts 7 and 20 identical  (100 trainings)
+7. after the run
+  [PASS] 67 frozen files unchanged; files of the stopped real run unchanged, no measure among them  (8 files)
+  [PASS] real results of package 3 unchanged  (14 files)
+
+all 31 checks passed

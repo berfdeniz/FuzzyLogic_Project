@@ -1,0 +1,35 @@
+1. files
+  [PASS] every file equals its hash in the manifest  (15 files)
+  [PASS] score files are the ones hashed before any metric was computed
+  [PASS] lock file, step 5.5 files, frozen settings, fold plan and rule tables unchanged
+  [PASS] no error file; only expected files
+2. scores and metrics
+  [PASS] records, locked candidates and thresholds, classes, fold metrics, summary, confusion matrices and differences are reproduced  (9090 classes)
+  [PASS] ANFIS and logistic regression scores follow from the saved parameters  (largest difference 5.3e-13)
+3. performance on the 50 outer test folds: mean, SD, 2.5th and 97.5th percentile over the folds (not confidence intervals)
+  auc         mamdani 0.8285 (0.0528) [0.7195, 0.9056]   anfis 0.8256 (0.0531) [0.7242, 0.9148]   logreg 0.8533 (0.0415) [0.7683, 0.9097]
+  accuracy    mamdani 0.7563 (0.0394) [0.6747, 0.8197]   anfis 0.7323 (0.0455) [0.6557, 0.8167]   logreg 0.7576 (0.0506) [0.6582, 0.8361]
+  sensitivity mamdani 0.7744 (0.1104) [0.5518, 0.9286]   anfis 0.7047 (0.1233) [0.4765, 0.9286]   logreg 0.7157 (0.1217) [0.4489, 0.8848]
+  specificity mamdani 0.7406 (0.0924) [0.6103, 0.9561]   anfis 0.7554 (0.1072) [0.5170, 0.9326]   logreg 0.7931 (0.0969) [0.5868, 0.9394]
+  precision   mamdani 0.7271 (0.0728) [0.6364, 0.9248]   anfis 0.7210 (0.0737) [0.6083, 0.8611]   logreg 0.7563 (0.0778) [0.6276, 0.9150]
+  f1          mamdani 0.7418 (0.0508) [0.6431, 0.8136]   anfis 0.7034 (0.0612) [0.5888, 0.7984]   logreg 0.7265 (0.0711) [0.5611, 0.8197]
+  undefined values (precision): 0
+  confusion matrices: total of 3030 predictions (303 records x 10 repeats) and average per repeat
+    anfis    TP 980 / 98.0  FN 410 / 41.0  TN 1239 / 123.9  FP 401 / 40.1
+    logreg   TP 995 / 99.5  FN 395 / 39.5  TN 1301 / 130.1  FP 339 / 33.9
+    mamdani  TP 1077 / 107.7  FN 313 / 31.3  TN 1215 / 121.5  FP 425 / 42.5
+  paired AUC differences, corrected resampled t-test (approximate)
+    mamdani - anfis: +0.0029, t = 0.170, df = 49, p = 0.8657
+    mamdani - logreg: -0.0248, t = -1.575, df = 49, p = 0.1217
+    anfis - logreg: -0.0277, t = -1.479, df = 49, p = 0.1456
+4. ANFIS diagnostics, 50 trainings
+  [PASS] no warning, NaN or Inf; all epochs run
+  raw scores -1163 to 557; outside 0-100: 414 of 3030, in 50 of 50 folds
+  distance outside 0-100: more than 0: 414 scores of 89 records; more than 10: 185 scores of 45 records; more than 100: 28 scores of 9 records; more than 1000: 1 scores of 1 records
+  rank 32 to 32; condition number median 5.1e+02, largest 1.1e+03; largest |constant| median 42.9, maximum 100.8
+  mamdani scores: 18.31 to 81.69
+  logreg scores: 1.98 to 99.81
+  lowest and highest fold AUC: mamdani 0.6473, 0.9140; anfis 0.6350, 0.9177; logreg 0.7475, 0.9210
+  logistic regression: largest score-equation residual 7.5e-10
+
+7 of 7 checks passed

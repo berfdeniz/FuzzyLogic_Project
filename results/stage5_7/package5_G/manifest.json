@@ -1,0 +1,51 @@
+{
+ "agreement": {
+  "inner": 1.0658141036401503e-13,
+  "limit": 1e-06,
+  "outer": 9.947598300641403e-14
+ },
+ "files_sha256": {
+  "G_auc_differences.csv": "bfbc57a9ab27d9a21abda2e526e6a7739720ba5c3f3213cf33f4e6be104956f3",
+  "G_folds.csv": "3da52b2fd6479f6a554ee807021efb8657e7b5bbffaba24db15c64dfc29af4aa",
+  "G_inner_scores.csv": "ba2be502cee4eb05970e5e59c70bb56e40929b8e2f68397481cf4f8358eda090",
+  "G_metrics_summary.csv": "9e9934f8faeaf716c5769aa0699a96dba4393c2f1406f52551023d304f975251",
+  "G_outer_scores.csv": "95e3d8acf527fff3a36f9952f2ca83a001bfc00267bbf00855c04e3ac1dd3bec",
+  "G_predictions.csv": "d970a5761184b17a80a37dc9769de09c2b41078d56fd534d68dac3022e27b0a6",
+  "G_rule_tables.csv": "4c85d8bbb8336178dec3d96026cdcbb75ac276eb7f7460cb0de89b4e72b05e2f",
+  "G_summary.json": "47205d39d5b67418769c58f4c50afa323266e9558ab203ce650c199a8d3bd595",
+  "G_support.csv": "b199882432a3e56e05a87c8a7d9fb6b3d5718497912804e47b1133f8ce96a144",
+  "selection_locked.json": "6a76720107a16e5869053d923067d555dd2b2e49fbeafd9343640154bc51a80d"
+ },
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "matlab": {
+  "inner": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "jobs": "500",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "rules": "216",
+   "scores": "24240",
+   "warnings": "0"
+  },
+  "outer": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "jobs": "50",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "rules": "216",
+   "scores": "3030",
+   "warnings": "0"
+  }
+ },
+ "outer_folds_scored": "50 per model, each once",
+ "p_values": "not computed",
+ "protocol_sha256": "39bc113c3fddc8dbf4e6cfde9f9b82399cadf3b7aa5d441630a7ec971550e3d1",
+ "source": "cleveland",
+ "step": "5.7 package 5 (G): chest pain with four categories, 216 rules"
+}

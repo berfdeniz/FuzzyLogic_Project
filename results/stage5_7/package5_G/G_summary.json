@@ -1,0 +1,31 @@
+{
+ "mamdani": {
+  "classes": {
+   "predictions": 3030,
+   "predictions_changed": 347,
+   "records": 303,
+   "records_changed_at_least_once": 109,
+   "share_of_predictions": 0.11452145214521452,
+   "share_of_records": 0.35973597359735976,
+   "thresholds": "each side with its own locked threshold",
+   "to_negative": 280,
+   "to_positive": 67
+  },
+  "selection": {
+   "blocks": 50,
+   "blocks_with_another_candidate": 21,
+   "main": {
+    "0.5": 23,
+    "2": 27
+   },
+   "threshold_absolute_difference": {
+    "max": 20.18018018,
+    "median": 3.7106002270000005
+   },
+   "variant": {
+    "0.5": 42,
+    "2": 8
+   }
+  }
+ }
+}

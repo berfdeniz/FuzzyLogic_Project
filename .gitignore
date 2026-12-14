@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 claude.md
 CLAUDE.md
+
+# kept on this computer only: these two files hold a local folder path (see README.md)
+matlab/results/checks.csv
+results/stage5_7/package3_stopped_run/FAILED.txt

@@ -1,0 +1,30 @@
+run on the real data approved by the user on 2026-12-14
+frozen settings and 67 frozen files unchanged before the run
+final models unchanged: manifest SHA-256 4d2a68c304803b6ad52741bc9bbd5744a0843323c9af9865e11b4ac8af5daf90
+1. records, read without the outcome
+{'file_records': 294, 'lines_with_missing_input': [91], 'records': 293, 'lines_equal_to_an_earlier_line': [103], 'outside_model_range': {'age': 0, 'hr_pct': 0, 'oldpeak': 0}, 'clipped': 0}
+2. case mix, before any performance
+case_mix.csv: SHA-256 4ed77d0607f54fc5c757b98b7dd4f6e62c495488ab55bcae175548c5d0f937cc
+3. scores of the final models, once; the outcome has not been read yet
+complete: 293 records, 2 models, no training
+MATLAB against Python, largest score difference (0-100): Mamdani 7.8e-14, ANFIS 1.3e-13 (limit 1e-06)
+scores.csv: SHA-256 7746c0fd459064f1e8b61205560135d51a27a183a599367316f624887b146718
+4. outcome and performance
+outcome.csv: SHA-256 a6e01b6b5c8fbc4924806488f079a83434ed41ef40349b2c7b47794f07e4d973
+metrics.csv: SHA-256 bce7c5298e233b5e7bc21358fe1b5b904d54b322dd6ac13214ad06875891f774
+delong.csv: SHA-256 7bd93401d90e5f986402c41020b1e0bdeca425f795c466679f9cf92620c17711
+summary.json: SHA-256 2cc1ae6ac0a8bc7c3ee6f371d150d416a4542202338879f725d76aaa0d67419e
+main, mamdani: AUC 0.8579 (0.8129 to 0.9029), sensitivity 0.8396, specificity 0.7112, accuracy 0.7577, n 293
+main, anfis: AUC 0.8483 (0.7961 to 0.9005), sensitivity 0.6981, specificity 0.9091, accuracy 0.8328, n 293
+main, logreg: AUC 0.8831 (0.8407 to 0.9255), sensitivity 0.8208, specificity 0.7807, accuracy 0.7952, n 293
+without_duplicate, mamdani: AUC 0.8575 (0.8125 to 0.9025), sensitivity 0.8396, specificity 0.7097, accuracy 0.7568, n 292
+without_duplicate, anfis: AUC 0.8479 (0.7957 to 0.9001), sensitivity 0.6981, specificity 0.9086, accuracy 0.8322, n 292
+without_duplicate, logreg: AUC 0.8827 (0.8403 to 0.9252), sensitivity 0.8208, specificity 0.7796, accuracy 0.7945, n 292
+main, mamdani - anfis: difference +0.0096 (-0.0253 to +0.0445), p 0.5891
+main, mamdani - logreg: difference -0.0252 (-0.0439 to -0.0065), p 0.0084
+main, anfis - logreg: difference -0.0348 (-0.0700 to +0.0004), p 0.0526
+without_duplicate, mamdani - anfis: difference +0.0096 (-0.0252 to +0.0445), p 0.5878
+without_duplicate, mamdani - logreg: difference -0.0252 (-0.0440 to -0.0064), p 0.0084
+without_duplicate, anfis - logreg: difference -0.0348 (-0.0701 to +0.0004), p 0.0525
+frozen settings and 67 frozen files and the final models unchanged after the run; every record scored once per model, none skipped
+manifest.json: SHA-256 c30b0015151e83d8a462a32fc496373799f36d7040210bb9847e7beb05fcb329

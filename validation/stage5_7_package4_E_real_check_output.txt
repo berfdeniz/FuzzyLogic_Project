@@ -1,0 +1,14 @@
+Stage 5.7, analysis E: independent check of the real results (stored files only, MATLAB not started)
+  [PASS] file list and hashes  (12 files)
+  [PASS] inputs are the frozen rule tables and folds and the stored results of steps 5.5 and 5.6
+  [PASS] no p value; no local path in the files
+  [PASS] 303 raw records; every record fires at least one rule
+  [PASS] 600 tables of 108 rules made again from the raw records (without order constraints)  (largest difference 7.1e-15; labels that differ: 0)
+  [PASS] MATLAB Mamdani scores against a separate inference  (largest difference 1.1e-13)
+  [PASS] each record tested once per repeat, only in its outer test fold
+  [PASS] Mamdani: m and threshold of 50 blocks chosen again
+  [PASS] 6 metrics per fold, summaries, AUC differences, selections and changed classes calculated again  (mamdani: mean AUC 0.8330, difference +0.0045, 283 of 3,030 classes, 105 of 303 records)
+  [PASS] changed labels and neighbours against the risk direction, 100 tables  (m = 2: median 20 of 108 labels changed, 28 of 270 neighbours against the direction (main analysis: 0))
+  [PASS] 67 frozen files unchanged
+
+11 of 11 checks passed

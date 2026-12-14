@@ -1,0 +1,39 @@
+
+1. Approved decisions (written out here) against the code
+ [PASS] Mamdani 5 inputs, 108 rules, min / min / max / centroid, 101 samples
+ [PASS] MATLAB builder: same operators, default min
+ [PASS] m candidates {0.5, 2}, tie -> 2
+ [PASS] ANFIS epoch candidates {10, 50}, tie -> 10
+ [PASS] ANFIS training options  (tunefis with method anfis, hybrid, step 0.01, 0.9, 1.1)
+ [PASS] ANFIS input functions: trapmf for the binary inputs, gbellmf for the others
+ [PASS] rounding: 9 decimals, all three models, stop rule 1e-8
+ [PASS] the rounding stop rule really stops (two test numbers)
+ [PASS] AUC margin 0.005; lowest threshold among ties
+
+2. Stage 4 outputs
+ [PASS] raw data, fold plan, rule tables, FINAL_MF and their code are identical to the commit  (5d72ea1)
+ [PASS] data, fold plan and fingerprints match the fold manifest
+ [PASS] rule tables, log and summary match the rule manifest, and the manifest names the same fold plan
+ [PASS] 306 splits; fingerprints recomputed
+ [PASS] records are stored in ascending line order in every block
+ [PASS] 612 tables of 108 rules, one per split and m  (66096 rows)
+ [PASS] membership functions read by MATLAB equal FINAL_MF
+
+3. Stage 5.3 record and start-sensitivity file
+ [PASS] checks.csv: 85 PASS, 6 FAIL, 30 INFO, 1 MANUAL, as reported  ({'PASS': 85, 'INFO': 30, 'FAIL': 6, 'MANUAL': 1})
+ [PASS] all 6 FAIL rows belong to K19 and stay on record
+ [PASS] K6 passed in all trainings (trapmf kept, no fallback)
+ [PASS] start 0 equals the starting functions of the main analysis
+ [PASS] 20 different starts of 6 functions; a within 10%, c within 10% of a, b unchanged
+
+4. No real-data evaluation so far
+ [PASS] pipeline/evaluate.py still refuses non-synthetic records (one invented record)
+ [PASS] no score or selection file of a real-data run exists
+
+5. Frozen file
+ [PASS] settings in the code equal the frozen settings
+ [PASS] 67 frozen files unchanged
+ files added after the freeze: none
+ SHA-256 of data/freeze/stage5_settings.json: a917b66542538b64c8af913de2d993699d71fd026601510e06f089769d3adae2
+
+ALL CHECKS PASSED

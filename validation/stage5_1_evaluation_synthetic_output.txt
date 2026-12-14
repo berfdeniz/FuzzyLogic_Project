@@ -1,0 +1,99 @@
+Stage 5.1 evaluation infrastructure. Synthetic data only. No real record, no MATLAB.
+
+A) Mamdani inference (pipeline/mamdani.py)
+  [PASS] one fully firing rule: Low / Medium / High scores equal the exact centroids  (18.3052 / 50.0000 / 81.6948)
+  [PASS] 120 records: scores equal an independent exact rational implementation (min and product)  (max difference min 3.6e-14, product 3.6e-14)
+  [PASS] grid scores and monotonicity measures equal the Stage 3 review script
+  [PASS] a record for which no rule fires stops the run (no silent mid-range value)
+  [PASS] non-finite firing strengths and malformed labels are rejected
+  [PASS] category limits: 34.999 Low, 35 and 65 Medium, 65.001 High
+
+   Ties for the highest firing strength (approved rule: examine all tied rules)
+   age 50, cp_asym 1, HR% 70, oldpeak 1.0, exang 1: 8 rules tied at firing strength 0.50
+  [PASS] flagged if at least one tied rule is low-support, not flagged if all are supported
+  [PASS] support flag equals a record-by-record loop
+
+B) Logistic regression (pipeline/logreg.py)
+  [PASS] 5 data sets: predictions equal direct likelihood maximisation; score equations solved  (max difference 6.3e-11, max residual 1.2e-10)
+  [PASS] complete and quasi-complete separation detected, overlapping data accepted
+  [PASS] separated data, one-class data and a rank-deficient design stop the fit
+
+C) Metrics (pipeline/metrics.py)
+  [PASS] AUC equals the pair count with ties as one half (200 tied data sets)  (max difference 1.1e-16)
+  [PASS] hand example: TP 2, FP 1, TN 3, FN 2 and all five metrics
+  [PASS] no positive prediction: precision undefined (not 0); the mean uses defined folds and counts the rest
+  [PASS] corrected t statistic equals the hand calculation; zero variance gives an undefined t  (t = 0.9428)
+  [PASS] rounding audit stops when near-equal scores stay different after rounding; float variants of 50 become one
+
+D) Two-pass dry run on the saved fold plan (synthetic records; ANFIS column is a stand-in)
+  [PASS] score files complete: candidates x (10 x 5 x 4 x 303 / 5 + 303) inner rows and 3030 outer rows per model  ({'mamdani': (24846, 3030), 'anfis': (24846, 3030), 'logreg': (12423, 3030)})
+  [PASS] 51 locked blocks (50 outer + final model); outer rows contain the selected candidate only
+  [PASS] total confusion matrix sums to 3030 and the average to 303; total = 10 x average
+  [PASS] every record is predicted once per repeat by every model
+  [PASS] fold AUC and accuracy recomputed independently from the stored predictions
+  [PASS] second run: score files, selection file and metrics are byte-identical
+
+E) Score-file checks and locking
+  [PASS] rejected: missing row, duplicated row, NaN score, Inf score, unknown candidate, record from another fold, wrong columns
+  [PASS] file import: intact file accepted; a NaN, empty or text score in the file is rejected
+  [PASS] outer scores of a candidate that was not selected are rejected
+  [PASS] no outer metric is computed while one model's outer scores are missing
+  [PASS] no selection is made while one model's inner scores are missing
+  [PASS] locked selection file: overwriting refused, later change detected
+
+F) Leakage (repeat 1 of the saved plan, 5 outer folds)
+  [PASS] changing the outer test records (inputs and labels) leaves that fold's inner scores, selection and refit unchanged  (5/5 folds)
+  [PASS] positive control: the same change alters every fold that trains on those records  (20/20)
+  [PASS] negative control: a deliberately leaky threshold (chosen on the outer test fold) is caught  (5/5)
+
+G) Real-data block and input validation
+  [PASS] records with any source other than 'synthetic' are refused
+  [PASS] NaN, Inf, |x| > 1000 and non-binary codes are refused for all models at the same point
+  [PASS] neither this script nor the new modules call the real-data loader
+
+H) Rounding to 9 decimals (conditions of the approval)
+   'real' ties and differences are decided in rational arithmetic, including the fit of the ANFIS stand-in
+   3 synthetic data sets x 306 splits. Score sets = inner folds, pooled inner scores, outer test folds
+
+   (a) AUC
+   model    | score sets | changed by rounding | largest change | after rounding differs from the AUC of the real ranks
+   mamdani  |       1986 |                1765 |         0.1259 | 0
+   anfis    |       1986 |                   4 |         0.0009 | 0
+   logreg   |       1068 |                   0 |         0.0000 | 0
+
+   (b) Ties
+   model    | sets with a tie broken by float error | largest float gap inside a real tie | smallest gap between really different scores | different merged | equal left split
+   mamdani  |                                  1926 |                             8.5e-14 |                                       4.3e-04 |                0 | 0
+   anfis    |                                     4 |                             1.8e-11 |                                       1.1e-07 |                0 | 0
+   logreg   |                                     0 |                             0.0e+00 |                                       1.5e-05 |                0 | 0
+
+   (c) Selection, threshold and classification: unrounded vs rounded scores
+   model    | blocks | candidate changed | threshold changed (same candidate) | outer predictions changed | affected folds | rounded selection differs from the real ranks
+   mamdani  |    153 |                 8 |                                 36 |               223 / 9090 |             33 | 0
+   anfis    |    153 |                 0 |                                  0 |                 0 / 9090 |              0 | 0
+   logreg   |    153 |                 0 |                                  0 |                 0 / 9090 |              0 | 0
+
+  [PASS] (a) after rounding every AUC equals the AUC of the real ranks, for all models
+  [PASS] (b) no genuinely different scores merged, for all models
+  [PASS] (b) no equal scores left split in these data sets
+  [PASS] (b) smallest gap between different scores is at least 100 rounding steps  (1.1e-07 vs step 1e-9)
+  [PASS] (c) candidate and threshold from rounded scores equal those from the real ranks, for all models
+  [PASS] (d) the same rounding rule was applied to scores and thresholds of every model
+
+I) Least-squares noise in a 32-constant Sugeno system (stand-in, 20 data sets, not a MATLAB result)
+   When all training records of a binary block (or of its oldpeak = 0 part) share one class, the exact least-squares
+   prediction is exactly 0 or 100 for every such record. The solver returns it with an error, which breaks the tie.
+   12200 score sets: 26 real ties broken by solver error, largest gap 1.6e-09; smallest gap between different scores 9.8e-06
+   FINDING: data set 19, split (5, 5, 5), candidate 50: 9 decimals do not restore the tie. AUC unrounded 0.7517, 9 decimals 0.7517, 8 decimals 0.7526, real ranks 0.7526
+  [PASS] every neighbouring pair closer than 1e-6 was a real tie (nothing different would be merged at 8 or 9 decimals)
+  [PASS] where 9 decimals are not enough, the rounding audit stops the evaluation  (1/1)
+
+Dry-run output (synthetic records; these numbers say nothing about the real data or about ANFIS)
+   mamdani  auc 0.811  accuracy 0.740  sensitivity 0.651  specificity 0.849  precision 0.840  f1 0.727  undefined precision folds: 0
+   anfis    auc 0.786  accuracy 0.723  sensitivity 0.665  specificity 0.791  precision 0.794  f1 0.717  undefined precision folds: 0
+   logreg   auc 0.830  accuracy 0.748  sensitivity 0.713  specificity 0.790  precision 0.804  f1 0.750  undefined precision folds: 0
+   AUC mamdani - anfis: mean +0.025, corrected t +1.13 (df 49)
+   AUC mamdani - logreg: mean -0.020, corrected t -1.00 (df 49)
+   AUC anfis - logreg: mean -0.044, corrected t -2.52 (df 49)
+
+checks passed: 42/42

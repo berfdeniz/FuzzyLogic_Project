@@ -1,0 +1,97 @@
+Stage 5.7 package 4 tests: synthetic records and tables only, MATLAB not started (Python stand-ins)
+1. analysis E: direction constraints off
+  [PASS] all files written and hashed; no p value  (11 files)
+  [PASS] no column with a p or t value
+  [PASS] labels of 64,800 rules: p_tilde with the limits 0.35 and 0.65, same order as the stored tables
+  [PASS] every empty rule is Medium  (14,084 empty rules)
+  [PASS] changed labels and neighbours against the direction in 100 tables; none in the main tables
+  [PASS] one inner run (500 jobs, both m) and one outer run (50 jobs, each test fold once), operator min, no outcome handed over
+  [PASS] the selection is locked after the inner run and before the outer run
+  [PASS] 27,270 scores against a separate inference  (largest difference 4.3e-14)
+  [PASS] m and threshold of 50 blocks chosen again in plain Python
+  [PASS] all measures recomputed: 6 metrics, AUC difference, selections, changed classes  (synthetic, not a finding: {'mamdani': {'mean AUC': 0.723489544045379, 'difference': -0.024923370976936744, 'classes changed': 283, 'records': 122}})
+  [PASS] null test: with the constrained labels the main analysis comes out again
+  [PASS] second run: byte-identical files
+2. analysis F: HR% with 220 - age
+  [PASS] all files written and hashed, the files of the inner step too; no p value  (25 files)
+  [PASS] no column with a p or t value
+  [PASS] only HR% changes: 100 * thalach / (220 - age); the other inputs, lines and outcomes are the stored ones
+  [PASS] both MATLAB runs received these inputs
+  [PASS] 600 tables; 50 of them made again with another isotonic solver  (largest difference 1.7e-14)
+  [PASS] fold plan without the final-model block, otherwise the saved plan
+  [PASS] the selection is locked after the inner run and before the outer run
+  [PASS] the outer run uses the new selection, not the one of step 5.5
+  [PASS] m, epochs and thresholds of 50 blocks and three models chosen again in plain Python
+  [PASS] all measures of three models recomputed  (synthetic, not a finding: {'mamdani': {'mean AUC': 0.7538442775530876, 'difference': 0.005431362530771771, 'classes changed': 160, 'records': 92}, 'anfis': {'mean AUC': 0.7638616918564592, 'difference': -0.0039029407761769306, 'classes changed': 97, 'records': 65}, 'logreg': {'mean AUC': 0.7997692431673212, 'difference': -0.0005232901786219068, 'classes changed': 18, 'records': 17}})
+  [PASS] logistic regression: 50 outer fits solve the score equations on the new inputs  (largest residual 1.2e-10)
+  [PASS] null test: with the HR% of the main analysis all three models come out again
+  [PASS] second run: byte-identical files
+  [PASS] only synthetic files and the saved fold plan were read  (76 files read)
+3. problems stop the run; nothing after the problem is written
+  [PASS] E, inner run, error
+  [PASS] E, inner run, nan
+  [PASS] E, inner run, row missing
+  [PASS] E, inner run, one score
+  [PASS] E, inner run, split tie
+  [PASS] E, inner run, other version
+  [PASS] E, inner run, warning printed
+  [PASS] E, outer run, error
+  [PASS] E, outer run, nan
+  [PASS] E, outer run, row missing
+  [PASS] E, outer run, one score
+  [PASS] E, outer run, split tie
+  [PASS] E, outer run, other version
+  [PASS] E, outer run, warning printed
+  [PASS] F, inner run, error
+  [PASS] F, inner run, anfis nan
+  [PASS] F, inner run, mamdani row missing
+  [PASS] F, inner run, anfis one score
+  [PASS] F, inner run, mamdani one score
+  [PASS] F, inner run, other version
+  [PASS] F, inner run, warning printed
+  [PASS] F, outer run, error
+  [PASS] F, outer run, anfis nan
+  [PASS] F, outer run, mamdani row missing
+  [PASS] F, outer run, anfis one score
+  [PASS] F, outer run, mamdani one score
+  [PASS] F, outer run, other version
+  [PASS] F, outer run, warning printed
+  [PASS] F, HR% above 130: stopped before any table
+  [PASS] F, HR% below 40: stopped before any table
+  [PASS] F, missing heart rate: stopped before any table
+  [PASS] F, infinite heart rate: stopped before any table
+  [PASS] nothing was scored in these cases
+4. changed inputs are refused before anything is scored
+  [PASS] rule tables
+  [PASS] fold plan
+  [PASS] lock file of step 5.5
+  [PASS] predictions of step 5.6
+  [PASS] other records
+  [PASS] an existing output folder
+  [PASS] another formula in a run marked as real
+  [PASS] nothing was scored in these cases
+5. guards of the real run (no real record is opened)
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] E, no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] E, no valid approval date ['--approved', 'yes']: refused
+run on the real data approved by the user on 2000-01-01
+  [PASS] E, another protocol text: stopped before any record is read
+real_E exists: the outer test folds are scored only once
+  [PASS] E, an existing result folder, also one of a failed run, blocks a second run
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] F, no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] F, no valid approval date ['--approved', 'yes']: refused
+run on the real data approved by the user on 2000-01-01
+  [PASS] F, another protocol text: stopped before any record is read
+real_F exists: the outer test folds are scored only once
+  [PASS] F, an existing result folder, also one of a failed run, blocks a second run
+name the analysis: E or F
+  [PASS] no analysis named: refused
+  [PASS] no real record was opened
+  [PASS] the real run is bound to the stored manifests of steps 5.5 and 5.6
+  [PASS] 67 frozen files unchanged
+
+79 of 79 checks passed
+MATLAB files: NOT EXECUTED, not verified by these tests

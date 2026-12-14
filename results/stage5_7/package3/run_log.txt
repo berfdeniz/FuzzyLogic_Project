@@ -1,0 +1,28 @@
+run on the real data approved by the user on 2026-12-14
+frozen settings and 67 frozen files unchanged before the run
+10 files of step 5.5 and 16 files of step 5.6 unchanged; same records, folds and lock file
+1. start 0 read from the stored results: 50 folds, 3030 predictions; its inner scores give back the locked thresholds
+2. inner folds, starts 1 to 20
+complete: 5000 trainings, 242400 scores, 20 starts
+inner: 5000 trainings, 242400 scores; recomputed from the exported parameters, largest difference 5.0e-12 (limit 1e-06); smallest rank 31, largest condition number 3.8e+19; no gap that would stop the rounding
+D_inner_scores.csv: written
+D_inner_models.csv: written
+D_inner_diagnostics.csv: written
+3. thresholds
+thresholds_locked.json: written
+1000 thresholds locked before any outer training: SHA-256 10574a19c6226c3b185017e798f4bc03cb403f1a9e4f159e8faf8ee431da9c0c
+4. outer training sets and outer test folds, once per start
+complete: 1000 trainings, 60600 scores, 20 starts
+outer: 1000 trainings, 60600 scores; recomputed from the exported parameters, largest difference 9.8e-13 (limit 1e-06); smallest rank 32, largest condition number 2.0e+03; no gap that would stop the rounding
+D_outer_scores.csv: written
+D_outer_models.csv: written
+D_outer_diagnostics.csv: written
+5. comparison with start 0
+D_starts.csv: written
+D_reference_start0.csv: written
+D_folds.csv: written
+D_predictions.csv: written
+D_summary.json: written
+frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+manifest.json: written
+no error; no start or fold skipped; every outer test fold scored once per start

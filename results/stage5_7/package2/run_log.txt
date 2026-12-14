@@ -1,0 +1,29 @@
+run on the real data approved by the user on 2026-12-13
+10 files of step 5.5 unchanged
+frozen settings and 67 frozen files unchanged before the run
+16 files of the outer test and 61 files of package 1 unchanged; same rule tables, folds and lock file
+1. monotonicity on the artificial grid (no record)
+complete: 51 tables, 135864 grid points, operator prod
+B: 51 tables; MATLAB against Python, largest score difference 7.1e-14 (limit 1e-06)
+C_monotonicity_tables.csv: written
+C_monotonicity_summary.csv: written
+C_grid_axes.csv: written
+C_grid_scores: raw scores of 51 tables written and read back, 55,432,512 bytes
+2. inner folds
+complete: 500 jobs, 24240 scores, operator prod
+inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 1.1e-13 (limit 1e-06); no gap that would stop the rounding
+C_inner_scores.csv: written
+selection_locked.json: written
+selection of 50 blocks locked before any outer score: SHA-256 c9e32ca7ad70b64af9e1ac424c847e10e0762d26e1c0c5ac566434774b63305d
+3. outer test folds, once
+complete: 50 jobs, 3030 scores, operator prod
+outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 1.1e-13 (limit 1e-06); no gap that would stop the rounding
+C_outer_scores.csv: written
+4. measures
+C_folds.csv: written
+C_auc_difference.csv: written
+C_predictions.csv: written
+C_category_changes.json: written
+frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+manifest.json: written
+no error; every outer test fold scored once

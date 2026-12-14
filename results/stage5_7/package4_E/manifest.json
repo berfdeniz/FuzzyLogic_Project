@@ -1,0 +1,51 @@
+{
+ "agreement": {
+  "inner": 1.0658141036401503e-13,
+  "limit": 1e-06,
+  "outer": 1.0658141036401503e-13
+ },
+ "files_sha256": {
+  "E_auc_differences.csv": "4a8f31b4aaad24097a0af362e092e86cb7432cb86391e5762e52f5b75b9411ad",
+  "E_folds.csv": "1e2a5adfce36a0fe2cc003db3db0f10bfec75299d8e06d8ac750f64d65fae89d",
+  "E_inner_scores.csv": "5938953b726ece185f42fff3cd52d827193905a71f577a14af08752942a109b7",
+  "E_label_changes.csv": "03d83650d6c09361f34be9a38b18388584ecfe4aa239e68bf2cc5e6ca815dc16",
+  "E_metrics_summary.csv": "c0e65d1917c501607f320058b5a65bbc1dd8baaf83f03a6fdafdd78b436aee30",
+  "E_outer_scores.csv": "e951c95292ee2c71e75c757a82428882fff2c0d87fd1e8216cac196615729ed3",
+  "E_predictions.csv": "d4835bc0296d4cf8b9a69f46263a91a2c40134c7cf0b24b9dbce8e62587abfb7",
+  "E_rule_tables.csv": "350b0dcca57b60211998e76f1c40ca3f84f135ae2997b6d826783570052bb99b",
+  "E_summary.json": "cfe7ce8af703bf013b6c26aeb8a3ac3758baf4295cfbdd3f682a2ba1c313c2a8",
+  "selection_locked.json": "fa72ba8448d69c305f5db5b5409ed6622c0c3f0def5dc976d4cf4d5ea8234179"
+ },
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "matlab": {
+  "inner": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "jobs": "500",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "operator": "min",
+   "scores": "24240",
+   "warnings": "0"
+  },
+  "outer": {
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "jobs": "50",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3",
+   "operator": "min",
+   "scores": "3030",
+   "warnings": "0"
+  }
+ },
+ "outer_folds_scored": "50 per model, each once",
+ "p_values": "not computed",
+ "protocol_sha256": "39bc113c3fddc8dbf4e6cfde9f9b82399cadf3b7aa5d441630a7ec971550e3d1",
+ "source": "cleveland",
+ "step": "5.7 package 4 (E): direction constraints off"
+}

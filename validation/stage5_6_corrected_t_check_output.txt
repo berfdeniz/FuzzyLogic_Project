@@ -1,0 +1,10 @@
+J = 50 folds; n_test 60-61, n_train 242-243; n_test/n_train = 0.250000; variance factor 1/J + n_test/n_train = 0.270000
+  [PASS] 50 paired folds, same folds for all models
+  [PASS] mamdani - anfis: saved values are those of the corrected test  (mean +0.002912, t = 0.170044, p = 0.865676)
+  [PASS]    and not those of the ordinary paired t-test  (uncorrected t = 0.625, p = 0.54; its t is 3.674 times larger, the factor sqrt(1 + J * n_test/n_train))
+  [PASS] mamdani - logreg: saved values are those of the corrected test  (mean -0.024761, t = -1.574929, p = 0.121708)
+  [PASS]    and not those of the ordinary paired t-test  (uncorrected t = -5.787, p = 5e-07; its t is 3.674 times larger, the factor sqrt(1 + J * n_test/n_train))
+  [PASS] anfis - logreg: saved values are those of the corrected test  (mean -0.027673, t = -1.478887, p = 0.145571)
+  [PASS]    and not those of the ordinary paired t-test  (uncorrected t = -5.434, p = 1.7e-06; its t is 3.674 times larger, the factor sqrt(1 + J * n_test/n_train))
+
+7 of 7 checks passed

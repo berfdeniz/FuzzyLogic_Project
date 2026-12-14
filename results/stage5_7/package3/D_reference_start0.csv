@@ -1,0 +1,2 @@
+start,folds,mean_auc,sd_auc,threshold_min,threshold_median,threshold_max,source
+0,50,0.82563294151835831,0.053106935170851674,28.799382764000001,43.505306929,68.732391286999999,steps 5.5 and 5.6

@@ -1,0 +1,99 @@
+1. files
+  [PASS] every file equals its hash in the manifest  (9 files)
+  [PASS] rule tables, fold plan and settings are the frozen ones
+  [PASS] no error file; only expected files
+2. scores and selection against the raw files, with separate code
+  [PASS] inputs given to MATLAB equal the raw data  (303 records, 139 with num > 0)
+  [PASS] mamdani, candidate 0.5: records are exactly the inner validation records of the plan  (12423 scores)
+  [PASS] mamdani, candidate 2: records are exactly the inner validation records of the plan  (12423 scores)
+  [PASS] anfis, candidate 10: records are exactly the inner validation records of the plan  (12423 scores)
+  [PASS] anfis, candidate 50: records are exactly the inner validation records of the plan  (12423 scores)
+  [PASS] logreg, candidate none: records are exactly the inner validation records of the plan  (12423 scores)
+  [PASS] candidate, threshold and inner AUC of 51 blocks x 3 models are reproduced
+3. the whole run repeated in a temporary folder
+  [PASS] byte-identical files  (10 files)
+4. ANFIS diagnostics, 510 trainings
+  [PASS] no warning, no NaN or Inf, all epochs run
+  10 epochs: rank below 32 in 1 of 255 (smallest 31); condition number median 7.1e+02, largest 8.2e+16; largest |constant| median 53.8, maximum 259.9
+     scores outside 0-100: 1852 of 12423 (14.9%), in 255 of 255 trainings; range -4643 to 3423
+  50 epochs: rank below 32 in 1 of 255 (smallest 31); condition number median 4.1e+02, largest 2.2e+17; largest |constant| median 31.8, maximum 314.3
+     scores outside 0-100: 1916 of 12423 (15.4%), in 254 of 255 trainings; range -5109 to 3259
+  five most extreme trainings:
+ repeat  outer_fold  inner_fold  epochs  min_score_100  max_score_100  rank  condition  max_abs_constant
+      6           3           2      50          -5109          292.2    32       2455             223.1
+      2           2           2      10          -4643          197.1    32      891.2             109.3
+      6           3           2      10          -4174          199.8    32       5066             259.9
+      6           2           2      10          -3474          397.2    32       2346             173.1
+      5           1           4      10         -365.4           3423    32       1736             190.4
+  rank-deficient trainings:
+ repeat  outer_fold  inner_fold  epochs  n_train  rank  condition  max_abs_constant  min_score_100  max_score_100
+      8           5           3      10      194    31  8.197e+16             24.69         -202.5          114.2
+      8           5           3      50      194    31  2.218e+17             16.58         -160.8          113.1
+  chosen candidates, distance outside 0-100: more than 0: 1860 scores of 146 records; more than 10: 930 scores of 91 records; more than 100: 200 scores of 24 records; more than 1000: 17 scores of 2 records
+  chosen candidates only: 1860 of 12423 scores outside 0-100
+  Mamdani scores: range 18.31 to 81.69
+  logistic regression: 255 fits, largest score-equation residual 6.0e-10
+5. selections (the final-model block 0/0 is listed separately)
+ repeat  outer   m  dAUC_m thr_mamdani epochs dAUC_epochs thr_anfis thr_logreg
+      0      0   2 +0.0046     47.2769     10     -0.0040   49.7972    34.7981
+      1      1   2 -0.0042     40.1171     10     +0.0017   28.7994    48.3995
+      1      2   2 +0.0048     48.8476     10     +0.0011   52.9680    45.9069
+      1      3 0.5 +0.0153     29.8198     10     +0.0008   35.0975    31.1538
+      1      4 0.5 +0.0121     41.8391     10     -0.0030   38.7295    44.3239
+      1      5 0.5 +0.0143     48.8476     10     -0.0022   35.2563    43.3199
+      2      1   2 -0.0080     48.8476     10     -0.0058   39.7425    48.1444
+      2      2 0.5 +0.0185     47.2769     10     -0.0026   51.2917    41.5524
+      2      3   2 -0.0090     48.8476     10     +0.0003   61.7597    74.4199
+      2      4   2 -0.0007     49.1873     10     +0.0034   43.1078    37.3439
+      2      5 0.5 +0.0092     50.0000     50     +0.0050   37.6410    38.5979
+      3      1   2 +0.0032     39.3791     10     -0.0040   56.1363    35.4984
+      3      2   2 +0.0016     48.8476     10     -0.0013   31.6468    42.3653
+      3      3 0.5 +0.0263     60.9370     10     -0.0006   31.2660    55.8648
+      3      4 0.5 +0.0102     49.1873     10     +0.0036   34.2825    54.4682
+      3      5   2 -0.0065     48.8476     10     +0.0020   31.3180    74.5197
+      4      1   2 -0.0250     48.8476     50     +0.0111   32.4800    54.7061
+      4      2 0.5 +0.0111     54.2958     10     -0.0008   56.2000    65.3090
+      4      3 0.5 +0.0197     54.2958     10     -0.0001   53.5829    57.2281
+      4      4 0.5 +0.0113     47.2769     10     -0.0000   49.9399    38.4951
+      4      5   2 +0.0042     48.8476     10     -0.0078   30.7279    43.6720
+      5      1 0.5 +0.0141     48.8476     10     -0.0037   42.5585    40.7128
+      5      2 0.5 +0.0081     27.3775     10     +0.0007   33.0630    39.9841
+      5      3   2 -0.0001     48.8476     50     +0.0051   37.2921    59.1523
+      5      4 0.5 +0.0086     49.9142     10     +0.0021   47.8948    60.9280
+      5      5   2 +0.0029     49.6443     10     +0.0017   50.7087    43.9409
+      6      1   2 +0.0025     48.8476     10     -0.0003   65.7229    62.3498
+      6      2   2 +0.0047     50.0000     10     +0.0010   32.0435    73.2923
+      6      3   2 -0.0181     48.8476     10     +0.0006   40.5129    48.5909
+      6      4   2 -0.0134     47.2769     10     +0.0035   45.5395    27.8427
+      6      5   2 +0.0017     50.0000     10     +0.0033   49.3863    54.2750
+      7      1 0.5 +0.0063     44.8373     10     -0.0013   40.1256    55.9466
+      7      2   2 +0.0016     50.0000     50     +0.0057   61.8736    58.8767
+      7      3 0.5 +0.0075     48.8476     50     +0.0053   34.5927    34.9081
+      7      4   2 +0.0014     47.2769     50     +0.0085   42.6658    46.9969
+      7      5 0.5 +0.0112     47.2769     10     +0.0048   49.3232    40.0016
+      8      1   2 -0.0001     48.8476     10     -0.0027   55.8820    49.2536
+      8      2   2 +0.0042     48.8476     10     -0.0030   43.9028    37.4332
+      8      3 0.5 +0.0150     61.5871     10     -0.0056   45.6888    52.2395
+      8      4 0.5 +0.0116     47.2769     10     +0.0014   48.7704    38.6435
+      8      5   2 -0.0166     48.8476     10     +0.0024   50.1742    42.3416
+      9      1   2 +0.0019     47.2769     50     +0.0059   49.0659    54.3556
+      9      2 0.5 +0.0085     60.9370     10     -0.0031   53.6445    68.1327
+      9      3 0.5 +0.0141     48.8476     10     -0.0007   39.9420    32.7431
+      9      4   2 -0.0067     47.2769     10     +0.0026   42.7591    57.6870
+      9      5   2 -0.0057     48.8476     10     -0.0069   46.0635    33.8945
+     10      1 0.5 +0.0141     50.0000     10     -0.0018   33.3107    39.1945
+     10      2 0.5 +0.0075     48.8476     10     +0.0028   49.6746    40.8021
+     10      3   2 +0.0043     48.8476     10     +0.0001   56.7493    72.4119
+     10      4 0.5 +0.0052     50.0000     10     -0.0014   40.2519    42.2812
+     10      5   2 +0.0016     47.2769     10     -0.0004   68.7324    45.2416
+  blocks in which several thresholds share the largest Youden index: 0 of 153
+  50 outer blocks: m {'2': 27, '0.5': 23}, epochs {'10': 43, '50': 7}
+  thr_mamdani: median 48.85, range 27.38 to 61.59; thresholds shared by several blocks: 35
+  thr_anfis: median 43.51, range 28.80 to 68.73; thresholds shared by several blocks: 0
+  thr_logreg: median 45.57, range 27.84 to 74.52; thresholds shared by several blocks: 0
+  dAUC_m: median +0.0045, range -0.0250 to +0.0263; at least 0.005 in 23; within 0.001 of the limit in 6
+  dAUC_epochs: median +0.0005, range -0.0078 to +0.0111; at least 0.005 in 7; within 0.001 of the limit in 6
+  [PASS] no candidate decision depends on the last digits (distance to the 0.005 limit)  (smallest distance 3.2e-06)
+  [PASS] frozen files unchanged at the end
+
+14 of 14 checks passed

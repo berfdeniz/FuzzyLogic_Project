@@ -1,0 +1,17 @@
+Stage 5.7 package 3: independent check of the real results (stored files only, MATLAB not started)
+  [PASS] file list and hashes  (14 files)
+  [PASS] inputs are the frozen starting points and folds and the stored results of start 0
+  [PASS] no p value, sensitivity, specificity or other threshold metric
+  [PASS] 5,000 inner and 1,000 outer trainings: starts 1 to 20, 50 blocks, no start 0, no final-model block
+  [PASS] every training ran the epochs locked in step 5.5, without warning, NaN or Inf
+  [PASS] inner scores: each training record of a block in its own inner fold; outer scores: each test record once per start
+  [PASS] all 303,000 scores recomputed from the exported parameters  (largest difference 4.26e-12 on the 0-100 scale; in the run 4.97e-12 and 9.77e-13)
+  [PASS] 1,000 thresholds chosen again from the inner scores
+  [PASS] 20 rows, starts 1 to 20; start 0 only as a separate reference
+  [PASS] AUC: 1,000 fold values, 20 means, their spread, largest fold difference
+  [PASS] class changes, own threshold: D-1 and D-4a of 20 starts, D-2, D-3, D-4b  (D-3 2289 of 60,600; D-4b 126 of 303)
+  [PASS] class changes, main threshold: D-1 and D-4a of 20 starts, D-2, D-3, D-4b  (D-3 732 of 60,600; D-4b 97 of 303)
+  [PASS] threshold difference (1,000), score difference (60,600) and range over the starts (3,030)
+  recorded, no stop reason: rank of the trainings, inner {31: 20, 32: 4980}, outer {32: 1000}; blocks with rank below 32: 8/5/3
+
+13 of 13 checks passed

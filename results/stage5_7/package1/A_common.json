@@ -1,0 +1,35 @@
+{
+ "anfis": {
+  "binary_functions": "unchanged in all trainings: matlab/score_outer.m stops otherwise",
+  "nonfinite_scores": 0,
+  "trainings": 50,
+  "warnings": 0
+ },
+ "folds_with_undefined_precision": {
+  "anfis": 0,
+  "logreg": 0,
+  "mamdani": 0
+ },
+ "logreg": {
+  "fits": 50,
+  "largest_score_equation_residual": 7.46064543477587e-10,
+  "separated": "none: pipeline/logreg.py stops otherwise"
+ },
+ "records": 303,
+ "records_rejected": 0,
+ "selected": {
+  "anfis_epochs": {
+   "10": 43,
+   "50": 7
+  },
+  "mamdani_m": {
+   "0.5": 23,
+   "2": 27
+  }
+ },
+ "values_outside_model_ranges": {
+  "age": 0,
+  "hr_pct": 0,
+  "oldpeak": 0
+ }
+}

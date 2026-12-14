@@ -1,0 +1,75 @@
+Stage 5.6 tests, synthetic records only
+1. complete run, seed 51
+    frozen settings and 67 frozen files unchanged before the run
+    lock file of step 5.5: SHA-256 8934809ce7044a85ab63d1eaaeaf9dedb435e69cc74003e9ff04d97bc3a0a0be
+    inputs.csv: written
+    selection_used.csv: written
+    complete: 3030 Mamdani scores, 3030 ANFIS scores, 50 trainings
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 4.9e-13 (limit 1e-06)
+    logistic regression: 50 fits converged, none separated
+    rounding audit mamdani: 50 score sets, 0 gaps that would stop the run, largest merged gap 2.1e-14
+    mamdani_outer.csv: written
+    rounding audit anfis: 50 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+    anfis_outer.csv: written
+    rounding audit logreg: 50 score sets, 0 gaps that would stop the run, largest merged gap 0.0e+00
+    logreg_outer.csv: written
+    anfis_outer_models.csv: written
+    anfis_outer_diagnostics.csv: written
+    matlab_info.csv: written
+    logreg_outer_models.csv: written
+    scores_manifest.json: written
+    metrics_folds.csv: written
+    metrics_summary.csv: written
+    confusion.json: written
+    auc_differences.csv: written
+    predictions.csv: written
+    frozen settings and 67 frozen files unchanged after the run; lock file unchanged
+    manifest.json: written
+  [PASS] 50 outer test folds, 3030 scores per model, every record once per repeat  (23 s)
+  [PASS] record identifiers equal the outer test folds of the plan; block 0/0 is not scored
+  [PASS] only the locked candidate is scored  ({'mamdani': {'2': 26, '0.5': 24}, 'anfis': {'10': 46, '50': 4}})
+  [PASS] 50 trainings with the locked epoch number, no warning
+  [PASS] the thresholds are the locked ones, to the last digit
+  [PASS] ANFIS scores are neither clipped nor rescaled  (range -491 to 309)
+  [PASS] manifest hashes equal the files; score hashes were recorded before the metrics  (15 files)
+2. all metrics recalculated from the score files with separate code
+  [PASS] fold metrics, summary, confusion matrices, differences and 9090 classes agree
+  [PASS] the recalculation notices one changed value
+3. repeated run (synthetic only)
+  [PASS] byte-identical files  (16 files)
+4. leakage: the label of one record is flipped, rule tables are made again, the lock file stays
+  [PASS] mamdani: scores unchanged in every block that tests the record  (10 blocks; changed in 10 of 40 blocks that train on it)
+  [PASS] anfis: scores unchanged in every block that tests the record  (10 blocks; changed in 40 of 40 blocks that train on it)
+  [PASS] logreg: scores unchanged in every block that tests the record  (10 blocks; changed in 40 of 40 blocks that train on it)
+5. wrong files are detected
+  [PASS] altered records: stopped for Mamdani and ANFIS
+  [PASS] altered one score: stopped for Mamdani and ANFIS
+  [PASS] scores made with the other m: stopped
+  [PASS] another epoch number in the model file: stopped
+  [PASS] model parameters of another block: stopped
+  [PASS] scores of a candidate that is not the locked one: refused
+  [PASS] missing row: refused
+  [PASS] duplicated row: refused
+  [PASS] NaN score: refused
+  [PASS] metrics refused while one model is missing
+6. MATLAB problems stop the run: no score, no metric, the fold is named
+  [PASS] error in training  (stopped at: repeat 2, outer fold 2 | fake:train | training failed)
+  [PASS] warning in training  (stopped at: repeat 2, outer fold 2 | score_outer:warning | repeat 2, outer fold 2, ANFIS 10 epochs: MATLAB warning during training: Matrix is singular)
+  [PASS] Inf training error  (stopped at: repeat 2, outer fold 2 | score_outer:failed | repeat 2, outer fold 2, ANFIS 10 epochs: training returned NaN or Inf)
+  [PASS] NaN constant  (stopped at: repeat 2, outer fold 2 | fuzzy:general:errFismf_InvalidParameters | Specify membership function parameters as a numeric vector.)
+  [PASS] changed binary function  (stopped at: repeat 2, outer fold 2 | score_outer:binary | repeat 2, outer fold 2, ANFIS 10 epochs: a binary-input function changed during training)
+  [PASS] missing rule table  (stopped at: repeat 1, outer fold 1 |  | rule table is missing or has another rule order)
+  [PASS] table of another training set  (stopped at: repeat 1, outer fold 1 |  | rule table belongs to another training set)
+  [PASS] selection with a missing block
+7. guards
+  [PASS] a second run into the same folder is refused
+  [PASS] a changed lock file is refused before anything is scored
+  [PASS] NaN input refused before MATLAB starts
+  [PASS] pipeline/evaluate.py still refuses records that are not synthetic; the new class accepts only cleveland
+  [PASS] frozen files and step 5.5 files unchanged; no real outer result exists
+8. second data set, with rank-deficient inner trainings (seed 54)
+  [PASS] complete; all metrics confirmed by the separate code  (smallest rank 32, scores -547 to 560)
+9. regression against the outer scores of the K19 analysis (synthetic file from step 5.3, optional)
+  [PASS] same ANFIS scores as in step 5.3  (3030 scores, largest difference 0.0e+00)
+
+38 of 38 checks passed

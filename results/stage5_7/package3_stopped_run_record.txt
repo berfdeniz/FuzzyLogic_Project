@@ -1,0 +1,47 @@
+Package 3, first real run (14 December 2026): stopped before any measure was computed. The text below is FAILED.txt with the
+local folder path removed; the original and its SHA-256 are kept locally. Cause: the stop rule for scores closer than 1e-8 was
+applied to all 60,600 scores at once instead of to each score set. The complete analysis was repeated with approval, so the outer
+test folds were scored a second time. The seven raw files of both runs are byte-identical.
+
+7557d42fba58194c625c19164bc526c184cf56061acb531c226b85f2725246ae  D_inner_diagnostics.csv
+801128b7d8133ac45e1017f9e2c45e9361a81b72400df8773fd506f0f438bab0  D_inner_models.csv
+4c6a9ee79aeb94b1336a12c5d94c9b2254cc8b04e4fdfad72b1acf3d0e7b61ce  D_inner_scores.csv
+3072d81ed46305ec61a8fe82f1bfeba732dae2f0b1867c1a190c0826048ee3eb  D_outer_diagnostics.csv
+7b5098eef5d255adf3c59e8fc4757451cac9a028aa293e40bd4d1a6d3411b119  D_outer_models.csv
+834894b41c106bc6140ff2cf4dc9c06b8d5337eb89ec9f38136fbf4c9ad70531  D_outer_scores.csv
+bb636793e51bf6a35c8304246606a4c46ca9c5cc3d84da5feb5627087f61181e  FAILED.txt
+10574a19c6226c3b185017e798f4bc03cb403f1a9e4f159e8faf8ee431da9c0c  thresholds_locked.json
+
+run on the real data approved by the user on 2026-12-14
+frozen settings and 67 frozen files unchanged before the run
+10 files of step 5.5 and 16 files of step 5.6 unchanged; same records, folds and lock file
+1. start 0 read from the stored results: 50 folds, 3030 predictions; its inner scores give back the locked thresholds
+2. inner folds, starts 1 to 20
+complete: 5000 trainings, 242400 scores, 20 starts
+inner: 5000 trainings, 242400 scores; recomputed from the exported parameters, largest difference 5.0e-12 (limit 1e-06); smallest rank 31, largest condition number 3.8e+19; no gap that would stop the rounding
+D_inner_scores.csv: written
+D_inner_models.csv: written
+D_inner_diagnostics.csv: written
+3. thresholds
+thresholds_locked.json: written
+1000 thresholds locked before any outer training: SHA-256 10574a19c6226c3b185017e798f4bc03cb403f1a9e4f159e8faf8ee431da9c0c
+4. outer training sets and outer test folds, once per start
+complete: 1000 trainings, 60600 scores, 20 starts
+outer: 1000 trainings, 60600 scores; recomputed from the exported parameters, largest difference 9.8e-13 (limit 1e-06); smallest rank 32, largest condition number 2.0e+03; no gap that would stop the rounding
+D_outer_scores.csv: written
+D_outer_models.csv: written
+D_outer_diagnostics.csv: written
+5. comparison with start 0
+
+Traceback (most recent call last):
+  File "pipeline/run_package3.py", line 291, in main
+    execute(d["X"], d["y"], d["lines"], "cleveland", Sources(FOLDS, INNER, INNER_MANIFEST_SHA256, P1.OUTER, P1.OUTER_MANIFEST_SHA256), OUT, log)
+  File "pipeline/run_package3.py", line 256, in execute
+    folds, rows, predictions, summary = compare(rec, outer, locked, auc_main, main, starts)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pipeline/run_package3.py", line 177, in compare
+    p = outer.assign(score=to_score(MODEL, outer["score"])).merge(main[[*key, "y", "score", "positive", "threshold_main"]], on=key, suffixes=("", "_main"), validate="many_to_one").sort_values(["start", *key], ignore_index=True)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pipeline/metrics.py", line 35, in to_score
+    raise RoundingAlert(f"{model}: scores closer than {ROUNDING_AMBIGUOUS:g} remain different after rounding to "
+pipeline.metrics.RoundingAlert: anfis: scores closer than 1e-08 remain different after rounding to 9 decimals: {'merged': 0, 'max_merged_gap': 0.0, 'ambiguous': 1, 'min_kept_gap': 3.220170796680577e-09}

@@ -1,0 +1,2 @@
+model,folds,mean_auc_main,mean_auc_variant,difference_mean,difference_sd,difference_p2_5,difference_p97_5,largest_absolute_fold_difference,largest_at_repeat,largest_at_outer_fold
+mamdani,50,0.82854514890973219,0.8330235013828764,0.0044783524731441295,0.018748263709199242,-0.026688058035714141,0.040411540378988281,0.066558441558441594,9,3
