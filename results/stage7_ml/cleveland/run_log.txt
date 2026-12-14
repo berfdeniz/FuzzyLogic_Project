@@ -1,0 +1,36 @@
+run on the real data approved by the user on 2026-12-14
+protocol unchanged: SHA-256 7bcf92794476c734b055a17c1ce08e82ffc6ce7c9fd5f9ee69672a9633331a3a
+frozen settings and 67 frozen files unchanged before the run
+1. inner folds: scores of all candidates
+ml_inner.csv: SHA-256 2ea5668fa95e7bc8dbe34a365923e5ccf09b27f8da7ff665a125b9037c5bfee3
+765 inner folds x 6 candidates trained and scored without a warning
+2. selection, locked before any outer score
+selection_locked.json: SHA-256 20714a7fde48a260bd1e40a62a90c3c54b7f2c56ba7cae6c5ea3e1add2342e55
+rf: number of outer blocks per candidate (from the simplest) [46, 2, 2, 0, 0, 0]; final-model block 1
+svm: number of outer blocks per candidate (from the simplest) [47, 0, 3, 0, 0, 0]; final-model block 1
+gb: number of outer blocks per candidate (from the simplest) [47, 2, 1, 0, 0, 0]; final-model block 1
+3. outer folds, each scored once per new model
+predictions.csv: SHA-256 a57b222df7ce005591ef37e5ce902189162999fbd64353d8e4ed14bca7aa57ff
+4. measures and comparison with the stored results of the Mamdani system
+metrics_folds.csv: SHA-256 549d9e44dcc9bbcd5d557dd3ddcf5487473b556e243b13e3258e9683d142c78a
+metrics_summary.csv: SHA-256 bd2c4b79f81cd788b444edd52e60e300488d23f99fd0e930c0998b25a36a9aae
+confusion.json: SHA-256 1feaa3fa379d9820bcc79c80662b6624ab85174f5c6fad2bdf10c5e13d8b3d15
+auc_differences.csv: SHA-256 612941ad35cb9d332f44fb94721a7591ef608f5bf19a9526b948f8c463018a64
+5. ranking of the patients, six models
+ranking_folds.csv: SHA-256 15e5e822c4f9f6d9a50e7753ea5e32f7f23a3aa970443f90ed6e77d2937fea88
+ranking_summary.csv: SHA-256 8078d3c79cac6de0d58801366dec455c9c8b1b1510e72ef5f1e9df83f46b2d2e
+6. input importance, six models, locked outer models
+stored outer scores of the earlier models reproduced from their stored parameters, largest difference (0-100): mamdani 5.0e-10, anfis 5.0e-10, logreg 5.0e-10
+importance_folds.csv: SHA-256 6b0e6185a6be7bd2c0005b4b471d8a8caadff28514bcb3483ba49cc9ecd280af
+importance_summary.csv: SHA-256 7bfbeb4cbbab92ae0db22228abb4b6c3f614727cba517bf0d8e0c5b2b3b05f51
+mamdani: mean AUC 0.8285 (SD 0.0528); captured in the first 10/20/30%: 0.188, 0.395, 0.558; importance age 0.001, cp_asym 0.129, hr_pct 0.020, oldpeak 0.030, exang 0.018
+anfis: mean AUC 0.8256 (SD 0.0531); captured in the first 10/20/30%: 0.186, 0.379, 0.548; importance age 0.037, cp_asym 0.179, hr_pct 0.043, oldpeak 0.044, exang 0.033
+logreg: mean AUC 0.8533 (SD 0.0415); captured in the first 10/20/30%: 0.212, 0.406, 0.573; importance age 0.009, cp_asym 0.097, hr_pct 0.009, oldpeak 0.058, exang 0.019
+rf: mean AUC 0.8513 (SD 0.0422); captured in the first 10/20/30%: 0.208, 0.399, 0.571; importance age 0.021, cp_asym 0.070, hr_pct 0.018, oldpeak 0.035, exang 0.022
+svm: mean AUC 0.8483 (SD 0.0412); captured in the first 10/20/30%: 0.211, 0.411, 0.577; importance age 0.005, cp_asym 0.096, hr_pct 0.018, oldpeak 0.031, exang 0.032
+gb: mean AUC 0.8443 (SD 0.0424); captured in the first 10/20/30%: 0.208, 0.399, 0.563; importance age 0.011, cp_asym 0.109, hr_pct 0.006, oldpeak 0.054, exang 0.018
+mamdani - rf: difference -0.0227, p 0.1557, Holm 0.4617
+mamdani - svm: difference -0.0197, p 0.1539, Holm 0.4617
+mamdani - gb: difference -0.0157, p 0.3433, Holm 0.4617
+protocol, frozen settings, 67 frozen files and the stored results of the earlier models unchanged after the run
+manifest.json: SHA-256 611f57c79d7f021cdc6573f0e21bb9b4b97f129be11eb23751508aa271e1c125

@@ -1,0 +1,13 @@
+Stage 7, cleveland: stored results against separate calculations
+  [PASS] cleveland: every file equals its hash; protocol unchanged and committed once
+  [PASS] inner scores: each record exactly once per block and model, in its own fold, never an outer test record
+  [PASS] candidate and threshold of 153 blocks  (smallest distance of a mean AUC to the margin 1.4e-05)
+  [PASS] 150 outer models trained again with scikit-learn directly: stored scores  (largest difference 5.0e-10)
+  [PASS] input importance of six models in the first fold of each repeat (10 of 50 blocks), one permutation at a time  (largest difference 3.3e-16)
+  [PASS] classes and measures of 150 folds
+  [PASS] means over the folds
+  [PASS] Nadeau-Bengio tests by numerical integration of the t density; Holm by hand  (rf p 0.1557, svm p 0.1539, gb p 0.3433)
+  [PASS] patients captured, 900 values from the probability of every record; means
+  [PASS] importance: means over 50 folds and shares
+  [PASS] 67 frozen files unchanged
+11 passed, 0 failed
