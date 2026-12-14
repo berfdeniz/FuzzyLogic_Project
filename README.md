@@ -1,26 +1,46 @@
 # Heart Disease Risk Assessment Using Fuzzy Logic
 
 An academic project on interpretable, pre-test heart disease risk assessment
-with a Mamdani fuzzy inference system (5 inputs, 1 output), compared with ANFIS
-and logistic regression.
+with a Mamdani fuzzy inference system (5 inputs, 1 output), compared with ANFIS,
+logistic regression, random forest, SVM and gradient boosting.
 
 This is an academic prototype, not a clinically validated diagnostic system.
 
 ## Status
 
 All analyses are complete: the nested cross-validation on the Cleveland data (the
-main result), the prespecified sensitivity analyses, and one external test on the
-Hungarian data. The paper is not written yet.
+main result), the prespecified sensitivity analyses, one external test on the
+Hungarian data, and a comparison with three machine learning models. The paper is
+not written yet.
 
-| Mean AUC | Mamdani | ANFIS | Logistic regression |
-|---|---|---|---|
-| Cleveland, 50 outer test folds (SD) | 0.829 (0.053) | 0.826 (0.053) | 0.853 (0.041) |
-| Hungary, 293 records (95% CI) | 0.858 (0.813-0.903) | 0.848 (0.796-0.900) | 0.883 (0.841-0.926) |
+| AUC | Cleveland, mean of 50 outer test folds (SD) | Hungary, 293 records (95% CI) |
+|---|---|---|
+| **Mamdani** | 0.829 (0.053) | 0.858 (0.813-0.903) |
+| ANFIS | 0.826 (0.053) | 0.848 (0.796-0.900) |
+| Logistic regression | 0.853 (0.041) | 0.883 (0.841-0.926) |
+| Random forest | 0.851 (0.042) | 0.875 (0.832-0.918) |
+| SVM (RBF) | 0.848 (0.041) | 0.873 (0.828-0.917) |
+| Gradient boosting | 0.844 (0.042) | 0.883 (0.842-0.924) |
 
 No AUC difference was shown statistically on the Cleveland data, which does not
 prove that the models are equivalent. On the Hungarian data, logistic regression
 discriminated better than the Mamdani system (difference 0.025, DeLong p = 0.008;
 three comparisons, no correction planned beforehand).
+
+The last three models were added after the results of the first three were known, at
+the request of the course instructor. Their settings, seeds and tests were fixed
+before they were trained (`data/freeze/stage7_ml_protocol.json`). Against the Mamdani
+system, only gradient boosting on the Hungarian data discriminated better (difference
+0.025, p = 0.041 after the Holm correction over three comparisons). None of the more
+complex models had a higher AUC than logistic regression. The Mamdani system offers rules that
+can be read in clinical terms, at a measured cost in discrimination.
+
+**Chest pain input:** the input called `cp_asym` in the code and in the frozen files is
+code 4 of the UCI attribute `cp`. The UCI documentation names this code asymptomatic,
+but the raw files show that it marks typical angina
+(`validation/chest_pain_code_check.py`). The model for use and presentation,
+`matlab/models/heart_risk_mamdani.fis`, therefore names the input `typical_angina`.
+All numbers are the same.
 
 - The fold plan for the Cleveland data is saved in `data/splits/`: 306 splits.
   These are 10 repeats x 5 outer folds, each with 5 inner folds, plus a
@@ -69,8 +89,12 @@ three comparisons, no correction planned beforehand).
   thresholds (`results/external_hungarian/`). It is a test of transportability, not
   a clinical validation. The case mix differs, and for 30.4% of the records the
   strongest rule of the Mamdani system has little support in the Cleveland data.
+- Machine learning comparison: 765 inner folds, then 150 outer models with locked
+  settings, then one external test of the three locked final models
+  (`results/stage7_ml/`). It also holds a ranking measure and an input importance that
+  is the same for all six models.
 - Figures: screenshots of the real final model in the MATLAB Fuzzy Logic Designer
-  and four result figures (`results/figures/`).
+  and seven result figures (`results/figures/`).
 
 All test results in this repository come from synthetic data, with these
 exceptions:
@@ -84,14 +108,16 @@ exceptions:
   test prediction);
 - the outer test of Stage 5.6 and its check;
 - the analyses of Stage 5.7 and their checks;
-- the final models, the external test and their check.
+- the final models, the external test and their check;
+- the machine learning comparison of Stage 7 and its check;
+- the check of the chest pain code in the raw UCI files (the outcome is not read).
 
 ## Contents
 
 | Folder | Contents |
 |---|---|
 | `reports/` | `project_status_tr.md`: the working report (methods, results, decisions, plan; in Turkish). `stage5_7_protocol_tr.md`: approved protocol of Stage 5.7. Earlier stage reports were merged into the working report; their full text is in the git history |
-| `pipeline/` | Data loading, fold plan, membership functions, rule generation, nested cross-validation, sensitivity analyses, final models and external test |
+| `pipeline/` | Data loading, fold plan, membership functions, rule generation, nested cross-validation, sensitivity analyses, final models, external test and machine learning comparison |
 | `validation/` | Validation scripts and their saved outputs (`*_output.txt`) |
 | `analysis/` | Exploratory data analysis from Stages 2–3 and its outputs |
 | `data/raw/` | Original UCI Heart Disease files, unmodified |
@@ -101,8 +127,9 @@ exceptions:
 | `results/stage5_7/` | Diagnostics and sensitivity analyses of Stage 5.7, one folder per package |
 | `results/final_models/` | The three final models, their thresholds and hashes |
 | `results/external_hungarian/` | External test: scores, metrics, DeLong tests, case mix and hashes |
+| `results/stage7_ml/` | Machine learning comparison: `cleveland`, `final` and `external` |
 | `results/figures/` | Figures for the paper, with their own README |
-| `data/freeze/` | Frozen settings, file hashes and ANFIS starting points of the sensitivity analysis |
+| `data/freeze/` | Frozen settings, file hashes, ANFIS starting points of the sensitivity analysis and the protocol of the machine learning comparison |
 | `data/splits/` | Saved nested cross-validation folds shared by all models, with SHA-256 manifest and per-split fingerprints |
 | `data/rules/` | Fold-wise isotonic rule tables (612 tables = 306 training sets x 2 m candidates), summary, fold log and SHA-256 manifest |
 
