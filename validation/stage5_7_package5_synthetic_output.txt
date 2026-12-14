@@ -1,0 +1,59 @@
+Stage 5.7 package 5 tests: synthetic records and tables only, MATLAB not started (Python stand-in)
+1. the 216-rule system
+  [PASS] 216 rules, first input slowest; 540 neighbouring pairs, none between the categories
+  [PASS] each category belongs to exactly one set with degree 1
+  [PASS] firing strengths and scores of 3,000 random inputs against a separate inference
+  [PASS] faulty values refused: cp 0, 5, 2.5, missing; label 3
+2. complete analysis
+  [PASS] all files written and hashed; no p value  (11 files)
+  [PASS] no column with a p or t value
+  [PASS] two MATLAB runs: 500 inner jobs and 50 outer jobs, each test fold once; inputs without the outcome
+  [PASS] only the chest pain column differs from the main inputs
+  [PASS] the selection is locked after the inner run and before the outer run
+  [PASS] 600 tables of 216 rules; 24 of them made again with another isotonic solver  (largest difference 8.3e-15)
+  [PASS] data support of 50 training sets counted again
+  [PASS] 27,270 scores with the stored tables  (largest difference 0.0e+00)
+  [PASS] m and threshold of 50 blocks chosen again in plain Python
+  [PASS] all measures recomputed  (synthetic, not a finding: {'mamdani': {'mean AUC': 0.7101990157258647, 'difference': 0.001563710582514135, 'classes changed': 363, 'records': 149}})
+  [PASS] null test: with two categories only the main analysis comes out again
+  [PASS] second run: byte-identical files
+  [PASS] only synthetic files and the saved fold plan were read
+3. problems stop the run; nothing after the problem is written
+  [PASS] inner run, error
+  [PASS] inner run, nan
+  [PASS] inner run, row missing
+  [PASS] inner run, one score
+  [PASS] inner run, split tie
+  [PASS] inner run, other version
+  [PASS] inner run, 108 rules
+  [PASS] inner run, warning recorded
+  [PASS] inner run, warning printed
+  [PASS] outer run, error
+  [PASS] outer run, nan
+  [PASS] outer run, row missing
+  [PASS] outer run, one score
+  [PASS] outer run, split tie
+  [PASS] outer run, other version
+  [PASS] outer run, 108 rules
+  [PASS] outer run, warning recorded
+  [PASS] outer run, warning printed
+  [PASS] category 5: stopped before any table
+  [PASS] missing category: stopped before any table
+  [PASS] category against the binary input: stopped before any table
+  [PASS] other records refused
+  [PASS] an existing output folder is refused
+  [PASS] nothing was scored in these cases
+4. guards of the real run (no real record is opened)
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] no valid approval date ['--approved', 'yes']: refused
+run on the real data approved by the user on 2000-01-01
+  [PASS] another protocol text: stopped before any record is read
+real exists: the outer test folds are scored only once
+  [PASS] an existing result folder, also one of a failed run, blocks a second run
+  [PASS] no real record was opened
+  [PASS] 67 frozen files unchanged
+
+47 of 47 checks passed
+MATLAB files: NOT EXECUTED, not verified by these tests

@@ -1,0 +1,70 @@
+Stage 5.7 packages 4 and 5 with MATLAB, synthetic records only
+  [PASS] 67 frozen files unchanged before the run
+1. matlab/score_mamdani216.m, faulty inputs: MATLAB must stop, name the reason and leave no score file
+  [PASS] correct input for comparison: complete  (complete: 2 jobs, 98 scores, 216 rules)
+  [PASS] outcome column handed over  (stopped at: reading the files; the input file must hold the line numbers and the five inputs only)
+  [PASS] binary column instead of the category  (stopped at: reading the files; the input file must hold the line numbers and the five inputs only)
+  [PASS] category 5  (stopped at: reading the files; records rejected by input validation)
+  [PASS] category 2.5  (stopped at: reading the files; records rejected by input validation)
+  [PASS] category missing  (stopped at: reading the files; records rejected by input validation)
+  [PASS] age 2000  (stopped at: reading the files; records rejected by input validation)
+  [PASS] job of the final-model block  (stopped at: reading the files; the final-model block is not scored)
+  [PASS] inner and outer jobs in one call  (stopped at: reading the files; inner and outer jobs must not be mixed)
+  [PASS] one job twice  (stopped at: reading the files; a job is listed twice)
+  [PASS] one outer test fold twice with different m  (stopped at: reading the files; an outer test fold is listed twice)
+  [PASS] table with 108 rules  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; rule table is missing or has another rule order)
+  [PASS] another rule order  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; rule table is missing or has another rule order)
+  [PASS] rule table of another training set  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; rule table belongs to another training set)
+  [PASS] output label 4  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; MATLAB:validators:mustBeMember Invalid argument at position 1. Value      2     2     2   )
+  [PASS] one record missing  (stopped at: repeat 1, outer fold 1, inner fold 1, m 0.5; split is missing or refers to records that are not in the data)
+  [PASS] a real MATLAB warning (a column name that readtable has to change)  (stopped at: reading the files; score_mamdani216:warning MATLAB warning: MATLAB:table:ModifiedAndSavedVarnames Column head)
+2. main analysis on the synthetic records with MATLAB (code of steps 5.5 and 5.6)
+    complete: 24846 Mamdani scores, 24846 ANFIS scores, 510 trainings
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 2.1e-12 (limit 1e-06)
+  [PASS] complete  (176 s)
+3. analysis E with MATLAB
+    complete: 500 jobs, 24240 scores, operator min
+    inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 1.2e-13 (limit 1e-06); no gap that would stop the rounding
+    complete: 50 jobs, 3030 scores, operator min
+    outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 1.1e-13 (limit 1e-06); no gap that would stop the rounding
+  [PASS] complete; 27,270 scores against a separate inference  (69 s, largest difference 1.4e-13)
+  [PASS] selection chosen again in plain Python
+  [PASS] all measures recomputed
+    complete: 500 jobs, 24240 scores, operator min
+    inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+    complete: 50 jobs, 3030 scores, operator min
+    outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+  [PASS] null test: with the constrained labels exactly the main analysis
+4. analysis F with MATLAB
+    complete: 24240 Mamdani scores, 24240 ANFIS scores, 500 trainings
+    MATLAB against Python, largest score difference (0-100): Mamdani 1.1e-13, ANFIS recomputed from its parameters 2.0e-12 (limit 1e-06)
+    complete: 3030 Mamdani scores, 3030 ANFIS scores, 50 trainings
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 1.1e-12 (limit 1e-06)
+  [PASS] complete; 27,270 Mamdani scores against a separate inference  (182 s, largest difference 1.1e-13)
+  [PASS] 500 inner and 50 outer ANFIS trainings; scores recomputed from the stored parameters within 1e-6  (1.1e-12)
+  [PASS] selection of three models chosen again in plain Python
+  [PASS] all measures of three models recomputed
+    complete: 24240 Mamdani scores, 24240 ANFIS scores, 500 trainings
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 2.1e-12 (limit 1e-06)
+    complete: 3030 Mamdani scores, 3030 ANFIS scores, 50 trainings
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS recomputed from its parameters 8.0e-13 (limit 1e-06)
+  [PASS] null test: with the HR% of the main analysis all three models are exactly the main analysis, ANFIS too
+  [PASS] null test: identical rows in the inner files of step 5.5  (mamdani_inner.csv, anfis_inner.csv, logreg_inner.csv, anfis_inner_models.csv)
+5. analysis G with MATLAB
+    complete: 500 jobs, 24240 scores, 216 rules
+    inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 1.1e-13 (limit 1e-06); no gap that would stop the rounding
+    complete: 50 jobs, 3030 scores, 216 rules
+    outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+  [PASS] complete; 27,270 scores against a separate inference  (112 s, largest difference 1.1e-13)
+  [PASS] selection chosen again in plain Python
+  [PASS] all measures recomputed
+    complete: 500 jobs, 24240 scores, 216 rules
+    inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+    complete: 50 jobs, 3030 scores, 216 rules
+    outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+  [PASS] null test: with two categories only exactly the main analysis
+6. after the run
+  [PASS] 67 frozen files unchanged; no real result of packages 4 and 5 was touched
+  [PASS] stored results of steps 5.5 and 5.6 unchanged
+
+all 35 checks passed in 17 minutes
