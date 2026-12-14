@@ -2,7 +2,7 @@
 
 **Proje:** Heart Disease Risk Assessment Using Fuzzy Logic
 **Güncelleme:** 14 Aralık 2026
-**Şu anki yer:** Makale öncesindeki bütün işler bitti: ana analiz, duyarlılık analizleri, dış test, hocanın istediği makine öğrenmesi karşılaştırması (4.9–4.11) ve göğüs ağrısı adının düzeltilmesi. Kalan iş makale ve sunum.
+**Şu anki yer:** Makale öncesindeki bütün işler bitti: ana analiz, duyarlılık analizleri, dış test, hocanın istediği makine öğrenmesi karşılaştırması (4.9–4.11) ve göğüs ağrısı adının düzeltilmesi. Ders raporunun (makale) Word metni 14 Aralık'ta yazıldı; PDF'i Word'den alınacak. Kalan iş PDF kontrolü ve sunum.
 
 Bu belge aşama raporlarının yerini alır. Bağlayıcı kayıtlar ayrı dosyalarda durur (Bölüm 8); bu belge ile onlar çelişirse **bağlayıcı kayıt geçerlidir.**
 
@@ -199,7 +199,7 @@ Ortalama AUC neredeyse sabitken tekil skorlar ve sınıflar değişiyor. Yalnız
 ### 4.5 Yön kısıtları, HR% formülü ve göğüs ağrısı kategorileri (5.7, E, F, G)
 
 **E: yön kısıtları kapalı (Mamdani).** Kural tabloları, risk yönlerini zorlayan izotonik adım olmadan kuruldu.
-- Ortalama AUC 0,833 (ana analiz 0,829). Fark +0,005; katların orta %95'i −0,027 ile +0,040 arasında.
+- Ortalama AUC 0,833 (ana analiz 0,829). Fark +0,0045; katların orta %95'i −0,027 ile +0,040 arasında.
 - Kısıt olmayınca kurallar klinik yönle çelişiyor: 270 komşu kural çiftinin 28'inde (m = 2) ya da 49'unda (m = 0,5) risk ters yönde (medyan). Ana modelde bu sayı 0.
 - Kısıtların bu veride ortalama AUC'yi yükselttiği görülmedi. Katkıları, klinik yönle çelişmeyen ve okunabilir bir kural tabanı sağlamaları.
 
@@ -220,7 +220,7 @@ Fark = varyant − ana analiz. Aralık, 50 kat farkının 2,5 ve 97,5 yüzdelikl
 | Analiz | Model | Ortalama AUC farkı | Kat aralığı | Sınıfı değişen tahmin | En az bir kez değişen kayıt |
 |---|---|---|---|---|---|
 | E: kısıtlar kapalı | Mamdani | +0,0045 | −0,027 / +0,040 | 283 (%9,3) | 105 / 303 |
-| F: 220 − yaş | Mamdani | −0,0051 | −0,042 / +0,011 | 140 (%4,6) | 75 / 303 |
+| F: 220 − yaş | Mamdani | −0,0051 | −0,041 / +0,011 | 140 (%4,6) | 75 / 303 |
 | F: 220 − yaş | ANFIS | +0,0008 | −0,014 / +0,014 | 150 (%5,0) | 84 / 303 |
 | F: 220 − yaş | Lojistik regresyon | −0,0002 | −0,003 / +0,001 | 20 (%0,7) | 18 / 303 |
 | G: dört cp kategorisi | Mamdani | −0,0013 | −0,051 / +0,036 | 347 (%11,5) | 109 / 303 |
@@ -249,7 +249,7 @@ Cleveland'ın 303 kaydıyla eğitilmiş üç son model, kendi sabit eşikleriyle
 
 | AUC farkı (DeLong) | Fark | %95 güven aralığı | p |
 |---|---|---|---|
-| Mamdani − ANFIS | +0,010 | −0,025 / +0,045 | 0,59 |
+| Mamdani − ANFIS | +0,010 | −0,025 / +0,044 | 0,59 |
 | **Mamdani − lojistik regresyon** | **−0,025** | −0,044 / −0,006 | **0,008** |
 | ANFIS − lojistik regresyon | −0,035 | −0,070 / +0,000 | 0,053 |
 
@@ -518,7 +518,7 @@ Bu taramada aynı tasarımda bir çalışma bulunmadı. Tarama tek veritabanın�
 | İstenen | Not | Durum |
 |---|---|---|
 | Çalışan `.fis` ya da Python dosyası | %15 | ✅ Hazır: [heart_risk_mamdani.fis](../matlab/models/heart_risk_mamdani.fis), girdi adı düzeltilmiş |
-| Rapor: Title, Abstract, Introduction and Literature Review, Methodology and Application, Results and Discussion, References. Word'den PDF | %25 | ⏳ |
+| Rapor: Title, Abstract, Introduction and Literature Review, Methodology and Application, Results and Discussion, References. Word'den PDF | %25 | Word metni hazır (yalnızca bu bilgisayarda, `paper/`); PDF ⏳ |
 | Sunum, 10 dakika (PPTX ya da PDF) | %10 | ⏳ |
 
 Üç teslim de zorunlu. Ders raporu ile dergi makalesi ayrı metinler olacak: önce ders raporu, sonra dergiye göre genişletilmiş hali.
@@ -528,7 +528,7 @@ Bu taramada aynı tasarımda bir çalışma bulunmadı. Tarama tek veritabanın�
 | Tarih | İş |
 |---|---|
 | 15–16 Aralık | ✅ 14 Aralık'ta bitti: göğüs ağrısı adı, `.fis` kopyası, ekran görüntüleri, makine öğrenmesi karşılaştırması |
-| 17–18 Aralık | Ders raporu |
+| 17–18 Aralık | Ders raporu: metin 14 Aralık'ta yazıldı, PDF kontrolü kaldı |
 | 19 Aralık | Sunum |
 | 20 Aralık | Son kontrol ve PDF |
 
@@ -564,6 +564,8 @@ Ekran görüntüleri 14 Aralık'ta düzeltilmiş girdi adıyla yeniden alındı.
 | Dış katların AUC'leri, dış test ROC eğrileri, duyarlılık analizleri, hasta profili | `results_1` – `results_4` |
 | Altı modelin AUC'si, hasta sıralama, girdi önemi | `results_5` – `results_7` |
 
+Ders raporunda kullanılan sürümler `results/figures/paper/` klasöründe: aynı sistem, A4 sayfada okunacak boyutta. Ayrıntı: [results/figures/README.md](../results/figures/README.md).
+
 ### 6.11 Literatürde açık kalanlar
 - Tam metnine ulaşılamayan çalışmalar 🟡 ya da ⚠️ işaretli. Bunların sayıları makalede ancak "özette bildirildi" diye ya da kütüphaneden doğrulandıktan sonra kullanılabilir.
 - Yalnızca özeti ya da künyesi görülen yöntem kaynakları Ek E'de. En önemlileri: DeLong 1988, Detrano 1989, Jang 1993, Mamdani & Assilian 1975, Youden 1950.
@@ -590,6 +592,9 @@ Ekran görüntüleri 14 Aralık'ta düzeltilmiş girdi adıyla yeniden alındı.
 15. **Yeni modellerin aday listesi küçük.** Çoğu blokta en basit aday seçildi; daha geniş bir aramanın sonucu bilinmiyor. Mamdani'nin iki, yeni modellerin altışar adayı vardı.
 16. **Girdi önemi nedensellik göstermez** ve hiçbir model bu ölçüme göre değiştirilmedi (4.10).
 17. **Okunabilirlik ölçülmedi.** Kuralların hekimler için daha anlaşılır olduğu bu çalışmanın bulgusu değildir (4.11).
+18. **Tipik anjina tek başına güçlü:** Cleveland'da yalnızca bu soruyla hastaların %75,9'u doğru sınıflanıyor (sensitivity 0,755, specificity 0,762, AUC 0,759; geliştirme verisinde, çapraz doğrulamasız). Altı modelin accuracy'si 0,732–0,763. Diğer dört girdi evet/hayır kararına az şey katıyor, asıl katkıları sıralamada (AUC 0,826–0,853).
+19. **Tipik anjina kural tabanını ikiye bölüyor:** Tipik anjina yokken hiçbir kural High değil (skor en çok 50), varken hiçbiri Low değil (skor en az 50). Macaristan'da 123 tipik anjinalı hastanın hepsi bu yüzden pozitif çıkıyor.
+20. **Cinsiyet girdi değil:** Cleveland'da erkeklerin %55'i, kadınların %26'sı hasta. Eklenseydi kural sayısı 216'ya çıkardı; 108 kuralın zaten yalnızca 31'inin desteği yeterli.
 
 ---
 
@@ -652,7 +657,7 @@ Kod açıklamalarında ve README dosyalarında bu adlara yapılan atıflar git g
 | [Villamil ve ark. 2023](https://doi.org/10.3390/computation11070147), Computation 11(7):147 | Mamdani, genetik algoritma | 200 kayıt (Kolombiya) | 5 (kilo, yaş, boy, cinsiyet, sistolik tansiyon) → BMI ve risk | — | — | Risk hedefi benzetimle üretilmiş; accuracy verilmemiş | 🟡 |
 | [Sugeno ve kümeleme, 2025](https://www.sciencedirect.com/science/article/pii/S2666521225000110) | Sugeno | UCI | — | — | — | Erişilemedi | ⚠️ |
 | [Paul & Karn, COMDEM](https://doi.org/10.1922/comdem.v3i2S.18676) | ANFIS, subtractive clustering | Cleveland; 10 katlı CV | — | — | — | Accuracy %99,87 ve AUC 0,996 iddiası (özet); olağan dışı yüksek | ⚠️ |
-| [Rajabzadeh ve ark. 2023](https://doi.org/10.47176/mjiri.37.46), MJIRI 37:46 | ANFIS, lojistik regresyon, FDA | MASHAD kohortu (İran), 7.385; %70/30 ayrım | 18 → koroner hastalık | — | — | AUC: ANFIS %83,4, lojistik regresyon %81,5, FDA %77,7. Accuracy: %83,4 / %72,4 / %77,7 | ✅ |
+| [Rajabzadeh ve ark. 2023](https://doi.org/10.47176/mjiri.37.46), MJIRI 37:46 | ANFIS, lojistik regresyon, FDA | MASHAD kohortu (İran), 7.385; %70/30 ayrım | 18 → koroner hastalık | — | — | AUC: ANFIS %83,4, lojistik regresyon %81,5, FDA %77,6. Accuracy: %83,4 / %72,4 / %77,7 | ✅ |
 | [Casalino ve ark. 2021](https://dissem.in/p/142265523/balancing-accuracy-and-interpretability-through-neuro-fuzzy-models-for-cardiovascular-risk-assessment) | Nöro-bulanık | — | — | — | — | Yalnızca künye | 🟡 |
 
 **Gözlemler:**
