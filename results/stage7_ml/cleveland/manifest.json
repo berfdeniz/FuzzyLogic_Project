@@ -1,0 +1,33 @@
+{
+ "earlier_models": "not trained or scored again",
+ "files_sha256": {
+  "auc_differences.csv": "612941ad35cb9d332f44fb94721a7591ef608f5bf19a9526b948f8c463018a64",
+  "confusion.json": "1feaa3fa379d9820bcc79c80662b6624ab85174f5c6fad2bdf10c5e13d8b3d15",
+  "importance_folds.csv": "6b0e6185a6be7bd2c0005b4b471d8a8caadff28514bcb3483ba49cc9ecd280af",
+  "importance_summary.csv": "7bfbeb4cbbab92ae0db22228abb4b6c3f614727cba517bf0d8e0c5b2b3b05f51",
+  "metrics_folds.csv": "549d9e44dcc9bbcd5d557dd3ddcf5487473b556e243b13e3258e9683d142c78a",
+  "metrics_summary.csv": "bd2c4b79f81cd788b444edd52e60e300488d23f99fd0e930c0998b25a36a9aae",
+  "ml_inner.csv": "2ea5668fa95e7bc8dbe34a365923e5ccf09b27f8da7ff665a125b9037c5bfee3",
+  "predictions.csv": "a57b222df7ce005591ef37e5ce902189162999fbd64353d8e4ed14bca7aa57ff",
+  "ranking_folds.csv": "15e5e822c4f9f6d9a50e7753ea5e32f7f23a3aa970443f90ed6e77d2937fea88",
+  "ranking_summary.csv": "8078d3c79cac6de0d58801366dec455c9c8b1b1510e72ef5f1e9df83f46b2d2e",
+  "selection_locked.json": "20714a7fde48a260bd1e40a62a90c3c54b7f2c56ba7cae6c5ea3e1add2342e55"
+ },
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "outer_folds_scored": "50 per new model, each once",
+ "protocol_sha256": "7bcf92794476c734b055a17c1ce08e82ffc6ce7c9fd5f9ee69672a9633331a3a",
+ "reproduced_earlier_scores": {
+  "anfis": 4.997602331968665e-10,
+  "limit": 1e-06,
+  "logreg": 4.998526037525153e-10,
+  "mamdani": 4.966267397321644e-10
+ },
+ "source": "cleveland",
+ "step": "7 Cleveland, new models"
+}

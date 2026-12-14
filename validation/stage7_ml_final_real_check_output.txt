@@ -1,0 +1,7 @@
+Stage 7, final: stored results against separate calculations
+  [PASS] final: every file equals its hash; protocol unchanged and committed once
+  [PASS] candidates and thresholds are those of the final-model block
+  [PASS] monotonicity of six final models counted again  (mamdani 3.34%, anfis 36.42%, logreg 0.00%, rf 6.83%, svm 17.35%, gb 0.79%)
+  [PASS] own weights: rule base and logistic regression calculated again  (rule base [0.306, 0.796, 0.417, 0.389, 0.389])
+  [PASS] 67 frozen files unchanged
+5 passed, 0 failed

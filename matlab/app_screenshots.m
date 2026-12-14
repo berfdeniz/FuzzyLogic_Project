@@ -1,5 +1,6 @@
 function app_screenshots(outDir)
-% Screenshots of the Fuzzy Logic Designer app with the final Mamdani model (models/heart_risk_mamdani_final.fis).
+% Screenshots of the Fuzzy Logic Designer app with the final Mamdani model (models/heart_risk_mamdani.fis,
+% the copy with the corrected name of the chest pain input, see make_submission_fis.m).
 % The pictures are taken by the app window itself (matlab.internal.webwindow/getScreenshot) and are not edited. The app's
 % documents are reached through undocumented properties, which can change with the MATLAB release (written for R2026b).
 % The light theme is set for this session only. Run: matlab -nodesktop -r "app_screenshots; exit"
@@ -14,7 +15,7 @@ if ~isfolder(outDir)
 end
 s = settings;
 s.matlab.appearance.MATLABTheme.TemporaryValue = 'Light';
-fis = readfis(fullfile(here, 'models', 'heart_risk_mamdani_final.fis'));
+fis = readfis(fullfile(here, 'models', 'heart_risk_mamdani.fis'));
 app = fuzzyLogicDesigner(fis);
 pause(15);
 warning('off', 'MATLAB:structOnObject');
@@ -64,7 +65,7 @@ pause(8);
 m = struct(a.DocumentManager);
 f = m.ControlSurfaceDocument.getDocument().Figure;
 choose(f, "age", "hr_pct");
-choose(f, "cp_asym", "oldpeak");
+choose(f, "exang", "oldpeak");
 e = findall(f, 'Type', 'uieditfield');
 old = e.Value;
 e.Value = "[60 1 NaN NaN 0]";
@@ -116,11 +117,11 @@ end
 
 function x = rule_text(T)
 age = ["Young"; "Middle"; "Old"];
-cp = ["NonAsymptomatic"; "Asymptomatic"];
+cp = ["No"; "Yes"];
 hr = ["Low"; "Reduced"; "Adequate"];
 op = ["Normal"; "Borderline"; "Marked"];
 ex = ["No"; "Yes"];
-x = compose("If age is %s and cp_asym is %s and hr_pct is %s and oldpeak is %s and exang is %s then risk is %s", ...
+x = compose("If age is %s and typical_angina is %s and hr_pct is %s and oldpeak is %s and exang is %s then risk is %s", ...
     [age(T.age_mf), cp(T.cp_mf), hr(T.hr_mf), op(T.op_mf), ex(T.ex_mf), T.label]);
 end
 

@@ -49,7 +49,17 @@ Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Depodaki `checks_pub
 
 `train_final_anfis.m` son ANFIS modelini 303 kayıtla eğitir. `score_final_models.m` sabitlenmiş son modellerle dış testi puanlar ve `pipeline/run_external.py` tarafından çağrılır. Dış test bir kez yapıldı; yeniden çalıştırılmaz.
 
-`make_final_fis.m` gerçek son Mamdani modelini `models/heart_risk_mamdani_final.fis` dosyasına yazar. `app_screenshots.m` bu modelin Fuzzy Logic Designer görüntülerini, `result_figures.m` ise saklanan sonuçlardan dört sonuç şeklini üretir.
+`make_final_fis.m` gerçek son Mamdani modelini `models/heart_risk_mamdani_final.fis` dosyasına yazar. `make_submission_fis.m` bu modelin yalnızca göğüs ağrısı girdisinin adı düzeltilmiş kopyasını `models/heart_risk_mamdani.fis` dosyasına yazar ve bütün sayıların aynı kaldığını denetler. **Teslim ve sunum için bu dosya kullanılır.** `app_screenshots.m` bu kopyanın Fuzzy Logic Designer görüntülerini, `result_figures.m` ise saklanan sonuçlardan yedi sonuç şeklini üretir.
+
+Modeli denemek için (sıra: yaş, tipik anjina 0/1, HR%, oldpeak, egzersiz anjinası 0/1):
+
+```matlab
+fis = readfis('models/heart_risk_mamdani.fis');
+evalfis(fis, [68 1 83 1.8 0])   % 58.16
+fuzzyLogicDesigner(fis)
+```
+
+Puan tanı ya da olasılık değildir.
 
 **Aynı anda yalnızca bir MATLAB açık olmalı.** İki MATLAB birlikte çalışırken biri açılışta bir kez çöktü.
 

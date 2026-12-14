@@ -1,0 +1,20 @@
+{
+ "cleveland_manifest_sha256": "611f57c79d7f021cdc6573f0e21bb9b4b97f129be11eb23751508aa271e1c125",
+ "files_sha256": {
+  "final_models.json": "811fcf16664bc25eb77d0100cde57066400d342e3eda8a955e32b467ce33c05a",
+  "monotonicity.csv": "e3ae4c17374696ceec8a850916191130ea0685fa386cac3b09ab010842a3078f",
+  "own_weights.csv": "05e353523e38d62f4acf34073dfbf06f427ce5e65635bfb27a8a6e88def1b62d"
+ },
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "performance": "not computed",
+ "protocol_sha256": "7bcf92794476c734b055a17c1ce08e82ffc6ce7c9fd5f9ee69672a9633331a3a",
+ "records": 303,
+ "source": "cleveland",
+ "step": "7 final new models"
+}

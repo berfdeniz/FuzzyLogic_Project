@@ -1,0 +1,22 @@
+{
+ "earlier_models": "stored scores read, not scored again",
+ "file_sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796",
+ "files_sha256": {
+  "delong.csv": "3cbc52c812ed354411d337e725f203e78a27786bbf46139d4035e164a0e29d28",
+  "metrics.csv": "ccb565cdeb7ad99de64a727b60ef48ead635f3ad42c65e2343521a6c35ccdb2d",
+  "ranking.csv": "94b7703310f2435b336b0a7a30931f57ff584a29dccc6fcc942ed7607cfeb76d",
+  "scores.csv": "df172ea86d108ee8a2698acb512a7fc52f13250c6430578ed00727352a5ba7b2"
+ },
+ "final_manifest_sha256": "c54e6a3322993c04a175bc5065dc06b45dd13b10f55cbf6534ec74c82abbf662",
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "protocol_sha256": "7bcf92794476c734b055a17c1ce08e82ffc6ce7c9fd5f9ee69672a9633331a3a",
+ "source": "hungarian",
+ "step": "7 external test of the new models",
+ "tuning": "none"
+}

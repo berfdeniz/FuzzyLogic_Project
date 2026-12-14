@@ -1,0 +1,56 @@
+Stage 7: machine learning comparison, synthetic records only
+  [PASS] 67 frozen files and the protocol unchanged before the run
+1. single functions against their definitions
+  [PASS] selection rule with two candidates: equal to the frozen rule of the earlier models (2,000 cases)
+  [PASS] selection rule with six candidates
+  [PASS] Holm correction against its definition (500 cases); known example
+  [PASS] patients captured: mean over every possible order of tied records (60 small data sets)  (largest difference 7.2e-16)
+  [PASS] perfect order, constant score, reversed order
+  [PASS] own weight of the rule base: every pair of rules compared one by one
+  [PASS] permutations: complete, reproducible, different per input, repeat and fold
+  [PASS] input importance: inputs that a model does not use have 0; the used one equals a separate loop  (AUC 0.955, decrease 0.461)
+2. models
+  [PASS] fourth candidate of each model equals a model set up by hand; SVM scaling from the training records only  (rf 0e+00, svm 0e+00, gb 0e+00)
+  [PASS] all 18 candidates train without a warning and have the settings of the protocol
+  [PASS] two scores closer than 1e-8 that stay different: the run stops
+  [PASS] missing score: refused
+3. Cleveland step on synthetic records
+    rf: number of outer blocks per candidate (from the simplest) [43, 7, 0, 0, 0, 0]; final-model block 1
+    svm: number of outer blocks per candidate (from the simplest) [49, 0, 1, 0, 0, 0]; final-model block 1
+    gb: number of outer blocks per candidate (from the simplest) [30, 17, 2, 0, 1, 0]; final-model block 2
+    stored outer scores of the earlier models reproduced from their stored parameters, largest difference (0-100): mamdani 5.0e-10, anfis 5.0e-10, logreg 5.0e-10
+    mamdani: mean AUC 0.7786 (SD 0.0528); captured in the first 10/20/30%: 0.167, 0.339, 0.476; importance age 0.026, cp_asym 0.101, hr_pct 0.010, oldpeak 0.096, exang 0.022
+    anfis: mean AUC 0.7770 (SD 0.0567); captured in the first 10/20/30%: 0.160, 0.325, 0.471; importance age 0.036, cp_asym 0.102, hr_pct 0.017, oldpeak 0.094, exang 0.031
+    logreg: mean AUC 0.8203 (SD 0.0535); captured in the first 10/20/30%: 0.177, 0.345, 0.475; importance age 0.051, cp_asym 0.099, hr_pct 0.011, oldpeak 0.126, exang 0.016
+    rf: mean AUC 0.8003 (SD 0.0525); captured in the first 10/20/30%: 0.179, 0.338, 0.476; importance age 0.035, cp_asym 0.100, hr_pct 0.015, oldpeak 0.097, exang 0.022
+    svm: mean AUC 0.8079 (SD 0.0541); captured in the first 10/20/30%: 0.177, 0.342, 0.474; importance age 0.036, cp_asym 0.116, hr_pct 0.011, oldpeak 0.084, exang 0.022
+    gb: mean AUC 0.7984 (SD 0.0569); captured in the first 10/20/30%: 0.170, 0.334, 0.464; importance age 0.040, cp_asym 0.117, hr_pct 0.004, oldpeak 0.116, exang 0.006
+    mamdani - rf: difference -0.0217, p 0.2056, Holm 0.4112
+    mamdani - svm: difference -0.0293, p 0.1173, Holm 0.3519
+    mamdani - gb: difference -0.0197, p 0.2436, Holm 0.4112
+    manifest.json: SHA-256 f259e03b468e6e03102249b327bf235f96704a7d1c38bc5f6affb086991d0d90
+  [PASS] every file hashed; lock file written before the outer scores, scores before the measures
+  [PASS] candidates and thresholds of 153 blocks made again from the inner scores; inner scores never hold an outer test record
+  [PASS] outer scores of one block made again with the seed of the protocol: identical
+  [PASS] measures made again from the predictions
+  [PASS] second run: byte-identical files
+4. leakage
+  [PASS] other outcomes in the test fold: scores unchanged
+  [PASS] outcome without any relation to the inputs: mean test AUC near 0.5  (rf 0.483, svm 0.488, gb 0.490)
+5. faults
+  [PASS] existing folder
+  [PASS] other records
+  [PASS] changed protocol
+6. final models and external test on a synthetic file in the format of the UCI file
+  [PASS] own weights add up to 100%; logistic regression as calculated by hand
+  [PASS] monotonicity of logistic regression follows from its signs  (shares {'mamdani': 0.0603, 'anfis': 0.4088, 'logreg': 0.0, 'rf': 0.0944, 'svm': 0.1615, 'gb': 0.0079})
+  [PASS] changed file of the step before: refused
+  [PASS] scores written before the outcome is used; 119 and 118 records
+  [PASS] scores, AUC and classes of the new models made again
+  [PASS] DeLong: Mamdani minus each new model, Holm over three; difference equals the difference of the AUCs
+  [PASS] ranking: six models, three shares, two analyses; never above the perfect order
+  [PASS] other Hungarian records than in the stored test: refused
+  [PASS] another final model than the locked one: refused before the external file is scored
+  [PASS] 67 frozen files and the protocol unchanged after the run
+
+ALL 33 CHECKS PASSED (synthetic records only)

@@ -1,0 +1,228 @@
+{
+ "title": "Stage 7: comparison of the fuzzy system with machine learning models",
+ "fixed_on": "2026-12-14",
+ "status_when_fixed": "Written before any of the three new models was trained on real data. The Cleveland and Hungarian results of the Mamdani system, ANFIS and logistic regression were already known. The new models were added on the instructor's request. This order must be stated in the paper.",
+ "question": "What does the readable Mamdani system lose, and what does it offer, against common machine learning models on the same patients and under the same conditions?",
+ "data": {
+  "inputs": [
+   "age",
+   "cp_asym",
+   "hr_pct",
+   "oldpeak",
+   "exang"
+  ],
+  "note": "The same five inputs as in the earlier models, without clipping or imputation. cp_asym is chest pain code 4 of the UCI files, which marks typical angina.",
+  "cleveland": "303 records, the stored plan of 306 splits (10 x 5 outer folds, 5 inner folds, final-model block)",
+  "hungarian": "the same 293 records as in the external test; never used for tuning"
+ },
+ "models": {
+  "rf": {
+   "name": "random forest",
+   "estimator": "sklearn.ensemble.RandomForestClassifier",
+   "score": "100 x predicted probability of disease",
+   "fixed": {
+    "n_estimators": 500,
+    "criterion": "gini",
+    "bootstrap": true,
+    "n_jobs": 1
+   },
+   "candidates_from_simplest": [
+    {
+     "min_samples_leaf": 20,
+     "max_features": 1
+    },
+    {
+     "min_samples_leaf": 20,
+     "max_features": 2
+    },
+    {
+     "min_samples_leaf": 5,
+     "max_features": 1
+    },
+    {
+     "min_samples_leaf": 5,
+     "max_features": 2
+    },
+    {
+     "min_samples_leaf": 1,
+     "max_features": 1
+    },
+    {
+     "min_samples_leaf": 1,
+     "max_features": 2
+    }
+   ]
+  },
+  "svm": {
+   "name": "support vector machine, RBF kernel",
+   "estimator": "sklearn.svm.SVC after sklearn.preprocessing.StandardScaler",
+   "score": "value of the decision function; not a probability and not on a 0-100 scale",
+   "fixed": {
+    "kernel": "rbf",
+    "tol": 1e-06
+   },
+   "scaling": "mean and standard deviation of all five inputs from the training records of the split only",
+   "candidates_from_simplest": [
+    {
+     "C": 0.1,
+     "gamma": 0.05
+    },
+    {
+     "C": 0.1,
+     "gamma": 0.2
+    },
+    {
+     "C": 1.0,
+     "gamma": 0.05
+    },
+    {
+     "C": 1.0,
+     "gamma": 0.2
+    },
+    {
+     "C": 10.0,
+     "gamma": 0.05
+    },
+    {
+     "C": 10.0,
+     "gamma": 0.2
+    }
+   ]
+  },
+  "gb": {
+   "name": "gradient boosting",
+   "estimator": "sklearn.ensemble.GradientBoostingClassifier",
+   "score": "100 x predicted probability of disease",
+   "fixed": {
+    "learning_rate": 0.1,
+    "subsample": 1.0,
+    "loss": "log_loss"
+   },
+   "candidates_from_simplest": [
+    {
+     "max_depth": 1,
+     "n_estimators": 50
+    },
+    {
+     "max_depth": 1,
+     "n_estimators": 100
+    },
+    {
+     "max_depth": 2,
+     "n_estimators": 50
+    },
+    {
+     "max_depth": 2,
+     "n_estimators": 100
+    },
+    {
+     "max_depth": 3,
+     "n_estimators": 50
+    },
+    {
+     "max_depth": 3,
+     "n_estimators": 100
+    }
+   ]
+  },
+  "common": "Other settings are the defaults of scikit-learn 1.9.1; no class weights. Every new model has the same number of candidates (6). The earlier models had fewer (Mamdani 2, ANFIS 2, logistic regression 1), which favours the new models if anything."
+ },
+ "seeds": {
+  "base": 20261214,
+  "model_codes": {
+   "rf": 1,
+   "svm": 2,
+   "gb": 3,
+   "permutation": 9
+  },
+  "rule": "first 32-bit word of numpy.random.SeedSequence([base, code, repeat, outer_fold, inner_fold]); the same seed for all candidates of a split. The support vector machine uses no random number."
+ },
+ "selection": {
+  "measure": "mean AUC over the five inner folds",
+  "margin": 0.005,
+  "rule": "the first candidate in the order above whose mean inner AUC is less than 0.005 below the best one; with two candidates this is the rule of the earlier models",
+  "threshold": "Youden index on the pooled inner scores of the selected candidate, smallest threshold among ties; positive if score >= threshold",
+  "lock": "candidates and thresholds are written and hashed before any outer fold is scored"
+ },
+ "rounding": "scores rounded to 9 decimals; the run stops if two scores of one set are closer than 1e-8 and still different after rounding",
+ "cleveland_comparison": {
+  "measure": "difference of the AUC on the 50 outer folds, Mamdani minus each new model",
+  "test": "Nadeau-Bengio corrected resampled t test, two-sided; approximate",
+  "pairs": [
+   [
+    "mamdani",
+    "rf"
+   ],
+   [
+    "mamdani",
+    "svm"
+   ],
+   [
+    "mamdani",
+    "gb"
+   ]
+  ],
+  "correction": "Holm over the three comparisons",
+  "other_pairs": "reported without a test",
+  "also": "accuracy, sensitivity, specificity, precision, F1 at the locked thresholds, as for the earlier models"
+ },
+ "hungarian_comparison": {
+  "models": "trained once on all 303 Cleveland records with the candidate and the threshold of the final-model block; fixed and committed before the test",
+  "scoring": "the three new models are applied once; the scores of the earlier models are read from results/external_hungarian/scores.csv and are not computed again",
+  "measure": "AUC with DeLong intervals; DeLong test for the same three pairs, Holm over the three comparisons",
+  "also": "threshold measures; the same without the second of two equal records"
+ },
+ "ranking": {
+  "question": "If only the first 10%, 20% or 30% of the patients can be seen, which share of the diseased patients is among them?",
+  "shares": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "definition": "records in descending order of the score; capacity = share x number of records, not rounded; a group of equal scores that does not fit completely counts with the expected number under random order",
+  "cleveland": "computed in each of the 50 outer folds from the stored scores, then averaged",
+  "hungarian": "computed once on the 293 records",
+  "reference": "random order gives the share itself; a perfect order gives min(1, capacity / number of diseased)",
+  "test": "none, descriptive"
+ },
+ "input_importance": {
+  "why": "The weights inside the models are not comparable: logistic regression has coefficients, trees have impurity decreases, a fuzzy system has rules and an RBF kernel has no weights per input. One measure is therefore used for all six models.",
+  "measure": "mean decrease of the outer-fold AUC when the values of one input are exchanged at random among the records of the fold",
+  "repeats": 50,
+  "models": "the locked models of the 50 outer blocks, unchanged. Mamdani, ANFIS and logistic regression are computed in Python from the stored rule tables and parameters after their stored scores have been reproduced within 1e-6; nothing is trained again",
+  "permutations": "the same for all six models",
+  "rounding": "scores rounded to 9 decimals; no stop rule, because the records are artificial",
+  "summary": "mean over the 50 folds, share of each input in the sum of the positive means, rank",
+  "limits": "The inputs are correlated and hr_pct contains age, so exchanged records can be unrealistic. A small value does not show that an input is clinically unimportant. Descriptive, no test; it changes no model."
+ },
+ "own_weights": {
+  "note": "shown in a separate table, as shares of 100%; final models on all 303 records; not comparable between models",
+  "logreg": "|coefficient| x standard deviation of the input",
+  "rf_gb": "impurity decrease (feature_importances_)",
+  "svm": "none",
+  "anfis": "none: 32 constants of rules, no weight per input",
+  "mamdani": "mean change of the output class (Low 0, Medium 1, High 2) when the input moves from its lowest-risk to its highest-risk set, over all combinations of the other inputs; chest pain, which has no order constraint in the rule base, from no to yes. Absolute values are used for the shares. All rule weights are 1"
+ },
+ "monotonicity": {
+  "measure": "share of neighbouring pairs on the artificial grid of step 5.7 (135,864 points) at which the score falls although the risk rises",
+  "models": "the six final models",
+  "directions": "those of the rule base: age, oldpeak and exang upwards, hr_pct downwards; chest pain has no direction there and is not counted",
+  "limits": "artificial grid, not a frequency in patients; descriptive"
+ },
+ "suitability": {
+  "rule": "No single number decides. The criteria are reported side by side.",
+  "discrimination": "one model is called better than the Mamdani system (or the reverse) only if the Holm-adjusted p value is below 0.05 on that data set; otherwise no difference has been shown, which is not evidence of equivalence",
+  "errors": "missed patients and false alarms at the locked thresholds",
+  "ranking": "diseased patients among the first 10%, 20%, 30%",
+  "readability": "can one decision be followed by hand through stated rules or a short formula? Logistic regression counts as readable too",
+  "known_weaknesses": "monotonicity, rules learned from few records, scores outside the range",
+  "not_used": "a machine learning model trained on the fuzzy score itself, because it only shows how well the formula is copied"
+ },
+ "rules_of_conduct": [
+  "no setting is changed after a result is known",
+  "no model is dropped",
+  "every result is reported",
+  "a warning, a missing or infinite score, a changed file or a failed check stops the run",
+  "each real step runs once; a repeated run must be reported"
+ ]
+}
