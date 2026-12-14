@@ -1,0 +1,28 @@
+{
+ "agreement": {
+  "anfis": 1.3322676295501878e-13,
+  "limit": 1e-06,
+  "mamdani": 7.815970093361102e-14
+ },
+ "file_sha256": "d1ad108f785768cd3d7e82dc522e6f5a61eea93cccfb3a46ee8076f73fc3d796",
+ "files_sha256": {
+  "case_mix.csv": "4ed77d0607f54fc5c757b98b7dd4f6e62c495488ab55bcae175548c5d0f937cc",
+  "delong.csv": "7bd93401d90e5f986402c41020b1e0bdeca425f795c466679f9cf92620c17711",
+  "metrics.csv": "bce7c5298e233b5e7bc21358fe1b5b904d54b322dd6ac13214ad06875891f774",
+  "outcome.csv": "a6e01b6b5c8fbc4924806488f079a83434ed41ef40349b2c7b47794f07e4d973",
+  "scores.csv": "7746c0fd459064f1e8b61205560135d51a27a183a599367316f624887b146718",
+  "summary.json": "2cc1ae6ac0a8bc7c3ee6f371d150d416a4542202338879f725d76aaa0d67419e"
+ },
+ "final_models_manifest_sha256": "4d2a68c304803b6ad52741bc9bbd5744a0843323c9af9865e11b4ac8af5daf90",
+ "matlab": {
+  "complete": "yes",
+  "fuzzy_logic_toolbox": "26.2 (R2026b)",
+  "matlab": "26.2.0.3476561 (R2026b) Update 3",
+  "records": "293",
+  "trainings": "0",
+  "warnings": "0"
+ },
+ "source": "hungarian",
+ "step": "external test on the Hungarian records",
+ "tuning": "none"
+}

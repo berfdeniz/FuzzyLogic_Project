@@ -1,0 +1,21 @@
+Stage 6: independent check of the final models and the external test (stored files only, MATLAB not started)
+  [PASS] final models: file list and hashes; no local path  (7 files)
+  [PASS] external test: file list and hashes; no local path  (8 files)
+  [PASS] the external test used exactly these final models and the registered Hungarian file
+  [PASS] final models: frozen rules, folds and lock file
+  [PASS] candidates and thresholds of the final-model block  (anfis 10, 49.797188317; logreg none, 34.798145545; mamdani 2, 47.276907001)
+  [PASS] Mamdani rules made again from the 303 Cleveland records  (Low 12, Medium 65, High 31; supported 31, empty 9)
+  [PASS] logistic regression solves the score equations on the 303 records  (1.1e-14; intercept -1.4306, age 0.0329, cp_asym 1.7059, hr_pct -0.0267, oldpeak 0.6849, exang 0.9370)
+  [PASS] records: only those with a missing model input are left out  (line [91] left out)
+  [PASS] no value outside the model ranges
+  [PASS] scores of three models calculated again from the raw file  (mamdani 5.0e-10, anfis 5.0e-10, logreg 5.0e-10)
+  [PASS] outcome equals the raw file  (106 of 293 with disease)
+  [PASS] records equal to an earlier record in all 13 features  (line [103]; outcome of the pair [0, 0])
+  [PASS] metrics, intervals and DeLong tests of both analyses calculated again  (main mamdani AUC 0.8579; main anfis AUC 0.8483; main logreg AUC 0.8831; without_duplicate mamdani AUC 0.8575; without_duplicate anfis AUC 0.8479; without_duplicate logreg AUC 0.8827)
+  [PASS] rule support counted again  (89 of 293 low support, 2 with an empty rule, 81 with several strongest rules)
+        for comparison, the same share in the 303 Cleveland records: 46 (15.2%)
+  [PASS] raw ANFIS predictions outside [0, 1]  (36 of 293, from -3.760 to 1.352)
+  [PASS] case mix of both data sets calculated again
+  [PASS] 67 frozen files unchanged
+
+17 of 17 checks passed
