@@ -1,0 +1,78 @@
+{
+ "agreement": {
+  "inner": {
+   "anfis": 1.4210854715202004e-12,
+   "limit": 1e-06,
+   "mamdani": 9.947598300641403e-14
+  },
+  "outer": {
+   "anfis": 7.993605777301127e-13,
+   "limit": 1e-06,
+   "mamdani": 9.947598300641403e-14
+  }
+ },
+ "files_sha256": {
+  "F_anfis_outer.csv": "58ff967e47aaf46e8cef516c575f93709b61fa7cd5cb7fc32412cf454234243c",
+  "F_anfis_outer_diagnostics.csv": "513a291e3c0f3350f123044a8909b8641e59a22aa2e0e88d2469e83117b7a7b1",
+  "F_anfis_outer_models.csv": "9747b5a1a6f18bbc7895863b434b4637d6f5f6a33eb8b4a37d99edd69a0da025",
+  "F_auc_differences.csv": "b6304fd3df022648d174767cb7315e70a8fa841a525944ffce7a5ab3429ec0f7",
+  "F_fold_plan.csv": "e83350f0892a6616f0423ba62367d5535967a2d2a695723460641028da858534",
+  "F_folds.csv": "1b30889ec42512bbd08c6bb77bf3394245a987208f2652a1b965760c84d2a437",
+  "F_input_check.json": "d1113a6278af6b470612fd2b6a42a16b94530557bdac7c25a342289aee06e9d0",
+  "F_logreg_outer.csv": "557207916a781fb909c7a06178a83066401d09b6f8d075ec962569d4816bce00",
+  "F_logreg_outer_models.csv": "c449419459aebf77d4be979c07844a1b6bd9b0d666bc3780a2899de2aa466078",
+  "F_mamdani_outer.csv": "b04ab0024f4bb9014f61e25570c63c34128b5427f875cbb0c12de7be61090f1e",
+  "F_metrics_summary.csv": "c558a1fcbd44ca8ab45ada06884af708f60fefe1bbecdfd522947c7fe1208331",
+  "F_predictions.csv": "717911fe769e642e171b2aff45848092f9296dd3053832a460ea21360807b03c",
+  "F_rule_tables.csv": "2951aad3e3a164f3ea3c348a0753acc49e09d544c61fc75a389900c92c2a1637",
+  "F_summary.json": "cd4dcbea39494a68969be7b97c33fd89bc4cac991b791b09c38fbf89dfcc1451",
+  "inner/anfis_inner.csv": "f6d4c21742b6a3482b6ea842e8225f63d489fa8ac0e4b5693a7c6f68e0ec4620",
+  "inner/anfis_inner_diagnostics.csv": "3d62d5e5009045f9ce3c63f91b0a0a8a6bd218d2beddce9f88e16bd7d9e84f42",
+  "inner/anfis_inner_models.csv": "5cfcc6d5b820044bdba73baf1bc813d3669f4348d566cf398b5e813b92e36077",
+  "inner/inputs.csv": "732e3c911f5c33cc4014e425fbab309c8653f0c15b4e80546fb96d41ac453ec0",
+  "inner/logreg_inner.csv": "dce16bb6ef055c1ff7cdc6e8d3c85d826485a9c72cbca29b050069470aa84c56",
+  "inner/logreg_inner_diagnostics.csv": "6dc09526fd99ee9fca42e8a741bfcdecabfa5e1e289885e006f1c30de73c5552",
+  "inner/mamdani_inner.csv": "e63afa6c71a1dee42b22668065bf85cdc811466c0b35d6ac7211572bf19d1051",
+  "inner/manifest.json": "12111572cff7fd37af0881c04915f9f35f510f38270d51d2922044d9f9c1239e",
+  "inner/matlab_info.csv": "6cafd3be946c8817c6ab329f5592d7ce0ce79e5622d5d7ca924bf3f1d206e171",
+  "inner/selection_locked.json": "35fd7bfa06649689434c264c3c304a54f50e0cfb803ed440a977ca68ee693775"
+ },
+ "inner_step": "inner/ was made by the code of step 5.5 (pipeline/run_inner.py) from F_rule_tables.csv and F_fold_plan.csv",
+ "inputs_sha256": {
+  "folds": "6ad79ef664cfc093b9191c1d5c0078af66217b96e7899cb901b0f9b9491189db",
+  "inner_manifest": "c7f0987e48e6ca8097efe87000b2e5e141a83ca7f6ec25de64eba526be68a875",
+  "lock": "74ea1fd209b692692800735702575da3d716133cdc1648dfd67fc3d33a9b3a66",
+  "outer_manifest": "71626c174d3c1753689ab8c1b59720e94cc66992901432891f410b2d2072cdd5",
+  "rules": "b38d6bbd0bbd9267be5037feb35faa70dfc1abb224f82acc0fd6e45b43c07ba2"
+ },
+ "matlab": {
+  "inner": {
+   "anfis_trainings": "500",
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3"
+  },
+  "outer": {
+   "anfis_trainings": "50",
+   "complete": "yes",
+   "fuzzy_logic_toolbox": "26.2 (R2026b)",
+   "matlab": "26.2.0.3476561 (R2026b) Update 3"
+  }
+ },
+ "new_work": {
+  "anfis_trainings": {
+   "inner": 500,
+   "outer": 50
+  },
+  "logistic_fits": {
+   "inner": 250,
+   "outer": 50
+  },
+  "rule_tables": 600
+ },
+ "outer_folds_scored": "50 per model, each once",
+ "p_values": "not computed",
+ "protocol_sha256": "39bc113c3fddc8dbf4e6cfde9f9b82399cadf3b7aa5d441630a7ec971550e3d1",
+ "source": "cleveland",
+ "step": "5.7 package 4 (F): HR% with 220 - age"
+}

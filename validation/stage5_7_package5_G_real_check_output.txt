@@ -1,0 +1,15 @@
+Stage 5.7, analysis G: independent check of the real results (stored files only, MATLAB not started)
+  [PASS] file list and hashes  (12 files)
+  [PASS] inputs are the frozen rule tables and folds and the stored results of steps 5.5 and 5.6
+  [PASS] no p value; no local path in the files
+  [PASS] 303 raw records; every record fires at least one rule
+  [PASS] 600 tables of 216 rules made again from the raw records with another isotonic solver  (largest difference 1.9e-13; labels that differ: 0; the other solver did not converge for 2 tables, see the next line)
+  [PASS] every stored isotonic solution is proved optimal (order kept, optimality conditions solved by linear programming)  (600 tables, largest violation 1.9e-13, largest residual 3.8e-13)
+  [PASS] MATLAB Mamdani scores against a separate inference  (largest difference 9.9e-14)
+  [PASS] each record tested once per repeat, only in its outer test fold
+  [PASS] Mamdani: m and threshold of 50 blocks chosen again
+  [PASS] 6 metrics per fold, summaries, AUC differences, selections and changed classes calculated again  (mamdani: mean AUC 0.8273, difference -0.0013, 347 of 3,030 classes, 109 of 303 records)
+  [PASS] data support of the rules counted again, 50 training sets  (median 28 of 216 supported, 87 empty; main analysis 26 of 108, 13.5 empty)
+  [PASS] 67 frozen files unchanged
+
+12 of 12 checks passed

@@ -1,0 +1,30 @@
+{
+ "agreement": {
+  "anfis": 1.4210854715202004e-12,
+  "limit": 1e-06,
+  "mamdani": 9.947598300641403e-14
+ },
+ "files_sha256": {
+  "anfis_inner.csv": "f6d4c21742b6a3482b6ea842e8225f63d489fa8ac0e4b5693a7c6f68e0ec4620",
+  "anfis_inner_diagnostics.csv": "3d62d5e5009045f9ce3c63f91b0a0a8a6bd218d2beddce9f88e16bd7d9e84f42",
+  "anfis_inner_models.csv": "5cfcc6d5b820044bdba73baf1bc813d3669f4348d566cf398b5e813b92e36077",
+  "inputs.csv": "732e3c911f5c33cc4014e425fbab309c8653f0c15b4e80546fb96d41ac453ec0",
+  "logreg_inner.csv": "dce16bb6ef055c1ff7cdc6e8d3c85d826485a9c72cbca29b050069470aa84c56",
+  "logreg_inner_diagnostics.csv": "6dc09526fd99ee9fca42e8a741bfcdecabfa5e1e289885e006f1c30de73c5552",
+  "mamdani_inner.csv": "e63afa6c71a1dee42b22668065bf85cdc811466c0b35d6ac7211572bf19d1051",
+  "matlab_info.csv": "6cafd3be946c8817c6ab329f5592d7ce0ce79e5622d5d7ca924bf3f1d206e171",
+  "selection_locked.json": "35fd7bfa06649689434c264c3c304a54f50e0cfb803ed440a977ca68ee693775"
+ },
+ "folds_sha256": "e83350f0892a6616f0423ba62367d5535967a2d2a695723460641028da858534",
+ "freeze_sha256": "a917b66542538b64c8af913de2d993699d71fd026601510e06f089769d3adae2",
+ "matlab": {
+  "anfis_trainings": "500",
+  "complete": "yes",
+  "fuzzy_logic_toolbox": "26.2 (R2026b)",
+  "matlab": "26.2.0.3476561 (R2026b) Update 3"
+ },
+ "outer_test_scores": "not produced",
+ "rules_sha256": "2951aad3e3a164f3ea3c348a0753acc49e09d544c61fc75a389900c92c2a1637",
+ "source": "cleveland",
+ "step": "5.5 inner cross-validation"
+}

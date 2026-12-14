@@ -1,0 +1,87 @@
+{
+ "anfis": {
+  "classes": {
+   "predictions": 3030,
+   "predictions_changed": 150,
+   "records": 303,
+   "records_changed_at_least_once": 84,
+   "share_of_predictions": 0.04950495049504951,
+   "share_of_records": 0.27722772277227725,
+   "thresholds": "each side with its own locked threshold",
+   "to_negative": 47,
+   "to_positive": 103
+  },
+  "selection": {
+   "blocks": 50,
+   "blocks_with_another_candidate": 7,
+   "main": {
+    "10": 43,
+    "50": 7
+   },
+   "threshold_absolute_difference": {
+    "max": 29.792284016000004,
+    "median": 3.355237320999997
+   },
+   "variant": {
+    "10": 46,
+    "50": 4
+   }
+  }
+ },
+ "logreg": {
+  "classes": {
+   "predictions": 3030,
+   "predictions_changed": 20,
+   "records": 303,
+   "records_changed_at_least_once": 18,
+   "share_of_predictions": 0.006600660066006601,
+   "share_of_records": 0.0594059405940594,
+   "thresholds": "each side with its own locked threshold",
+   "to_negative": 10,
+   "to_positive": 10
+  },
+  "selection": {
+   "blocks": 50,
+   "blocks_with_another_candidate": 0,
+   "main": {
+    "none": 50
+   },
+   "threshold_absolute_difference": {
+    "max": 8.595197347000003,
+    "median": 0.11076933649999887
+   },
+   "variant": {
+    "none": 50
+   }
+  }
+ },
+ "mamdani": {
+  "classes": {
+   "predictions": 3030,
+   "predictions_changed": 140,
+   "records": 303,
+   "records_changed_at_least_once": 75,
+   "share_of_predictions": 0.0462046204620462,
+   "share_of_records": 0.24752475247524752,
+   "thresholds": "each side with its own locked threshold",
+   "to_negative": 40,
+   "to_positive": 100
+  },
+  "selection": {
+   "blocks": 50,
+   "blocks_with_another_candidate": 18,
+   "main": {
+    "0.5": 23,
+    "2": 27
+   },
+   "threshold_absolute_difference": {
+    "max": 20.18018018,
+    "median": 1.1533411354999998
+   },
+   "variant": {
+    "0.5": 15,
+    "2": 35
+   }
+  }
+ }
+}

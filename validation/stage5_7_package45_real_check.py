@@ -67,12 +67,16 @@ def stored(t, c):
     return np.array([float(r[c]) for r in t])
 
 
-size, gap, near, other = n_cp * 54, 0.0, 0, 0
+size, gap, near, other, unsolved, order, residual = n_cp * 54, 0.0, 0, 0, 0, 0.0, 0.0
 for k, t in tab.items():
     i = training(k[:2], k[2])
     S, p, q = K.table(W[i], y[i].astype(float), k[3], n_cp)
     gap = max(gap, np.abs(S - stored(t, "S")).max(), np.abs(p - stored(t, "p_tilde")).max())
     if L != "E":
+        o = K.optimality(stored(t, "p_star"), p, S + k[3], n_cp)
+        order, residual = max(order, o[0]), max(residual, o[1])
+        if np.isnan(q).any():
+            unsolved, q = unsolved + 1, stored(t, "p_star")
         gap = max(gap, np.abs(q - stored(t, "p_star")).max())
     a = p if L == "E" else q
     want = np.where(a < 0.35, 1, np.where(a > 0.65, 3, 2))
@@ -80,7 +84,10 @@ for k, t in tab.items():
     near += int((d & (np.minimum(abs(a - 0.35), abs(a - 0.65)) < 1e-9)).sum())
     other += int(d.sum())
     size = size if len(t) == size and [int(r["rule"]) for r in t] == list(range(1, size + 1)) else 0
-ck(f"600 tables of {size} rules made again from the raw records" + (" (without order constraints)" if L == "E" else " with another isotonic solver"), len(tab) == 600 and size and gap < 1e-6 and other == near, f"largest difference {gap:.1e}; labels that differ: {other}")
+ck(f"600 tables of {size} rules made again from the raw records" + (" (without order constraints)" if L == "E" else " with another isotonic solver"), len(tab) == 600 and size and gap < 1e-6 and other == near,
+   f"largest difference {gap:.1e}; labels that differ: {other}" + (f"; the other solver did not converge for {unsolved} tables, see the next line" if unsolved else ""))
+if L != "E":
+    ck("every stored isotonic solution is proved optimal (order kept, optimality conditions solved by linear programming)", order < 1e-12 and residual < 1e-9, f"600 tables, largest violation {order:.1e}, largest residual {residual:.1e}")
 
 lab = {k: np.array([int(r["out_mf"]) for r in t]) for k, t in tab.items()}
 names = {"inner": D / ("inner/mamdani_inner.csv" if L == "F" else f"{L}_inner_scores.csv"), "outer": D / ("F_mamdani_outer.csv" if L == "F" else f"{L}_outer_scores.csv")}

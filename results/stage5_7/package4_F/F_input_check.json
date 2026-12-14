@@ -1,0 +1,14 @@
+{
+ "difference_max": 8.16017207970485,
+ "difference_mean": 2.352586801548352,
+ "difference_min": -1.8593779200964065,
+ "formula": "100 * thalach / (220 - age)",
+ "max": 117.46987951807229,
+ "max_main": 114.5710928319624,
+ "min": 46.40522875816993,
+ "min_main": 44.07200496585972,
+ "not_finite_or_outside_40_130": 0,
+ "records": 303,
+ "records_below_85": 92,
+ "records_below_85_main": 105
+}

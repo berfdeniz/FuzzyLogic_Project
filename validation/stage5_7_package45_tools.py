@@ -10,7 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import lsq_linear
+from scipy.optimize import linprog, lsq_linear
 
 SHAPES = {"age": [([45, 55], [1, 0]), ([45, 55, 65, 75], [0, 1, 1, 0]), ([65, 75], [0, 1])], "hr": [([65, 75], [1, 0]), ([65, 75, 80, 90], [0, 1, 1, 0]), ([80, 90], [0, 1])],
           "op": [([.5, 1.5], [1, 0]), ([.5, 1.5, 2.5], [0, 1, 0]), ([1.5, 2.5], [0, 1])]}
@@ -59,8 +59,28 @@ def table(W, y, m, n_cp):
     A = np.zeros((len(e), len(v)))
     for k, (lo, hi) in enumerate(e):
         A[k, lo], A[k, hi] = -1, 1
-    r = lsq_linear((A / np.sqrt(v)).T, -np.sqrt(v) * p, bounds=(0, np.inf), method="bvls", tol=1e-14, max_iter=5000)
-    return S, p, p + A.T @ r.x / v
+    try:
+        x = lsq_linear((A / np.sqrt(v)).T, -np.sqrt(v) * p, bounds=(0, np.inf), method="bvls", tol=1e-14, max_iter=5000).x
+    except np.linalg.LinAlgError:  # the singular value decomposition inside bvls can fail to converge: no solution given
+        return S, p, np.full(len(v), np.nan)
+    return S, p, p + A.T @ x / v
+
+
+def optimality(q, p, v, n_cp):
+    """Proof that q is the isotonic solution: q keeps the order, and v(q - p) is a non-negative combination of the
+    order constraints that hold with equality (found by linear programming). The problem is strictly convex, so these
+    conditions are necessary and sufficient. Returns the largest violation of the order and the largest residual."""
+    e = np.array(pairs(n_cp))
+    tied = e[np.abs(q[e[:, 1]] - q[e[:, 0]]) < 1e-9]
+    n, k = len(q), len(tied)
+    B = np.zeros((n, k + 2 * n))
+    B[tied[:, 1], np.arange(k)] += 1
+    B[tied[:, 0], np.arange(k)] -= 1
+    B[:, k:k + n], B[:, k + n:] = np.eye(n), -np.eye(n)
+    r = linprog(np.r_[np.zeros(k), np.ones(2 * n)], A_eq=B, b_eq=v * (q - p), bounds=(0, None), method="highs")
+    if not r.success:
+        return np.inf, np.inf
+    return max(0.0, (q[e[:, 0]] - q[e[:, 1]]).max()), np.abs(v * (q - p) - B[:, :k] @ r.x[:k]).max()
 
 
 def rd(path):

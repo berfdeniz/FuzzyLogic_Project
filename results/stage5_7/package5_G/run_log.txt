@@ -1,0 +1,27 @@
+run on the real data approved by the user on 2026-12-14
+frozen settings and 67 frozen files unchanged before the run
+10 files of step 5.5 and 16 files of step 5.6 unchanged; same rule tables, folds and lock file
+1. rule tables with 216 rules; records per category: cp 1: 23, cp 2: 50, cp 3: 86, cp 4: 144
+G_rule_tables.csv: written
+G_support.csv: written
+2. inner folds
+complete: 500 jobs, 24240 scores, 216 rules
+inner: 500 score sets, 24240 scores; MATLAB against Python, largest difference 1.1e-13 (limit 1e-06); no gap that would stop the rounding
+G_inner_scores.csv: written
+selection_locked.json: written
+selection of 50 blocks locked before any outer score: SHA-256 6a76720107a16e5869053d923067d555dd2b2e49fbeafd9343640154bc51a80d
+3. outer test folds, once
+complete: 50 jobs, 3030 scores, 216 rules
+outer: 50 score sets, 3030 scores; MATLAB against Python, largest difference 9.9e-14 (limit 1e-06); no gap that would stop the rounding
+G_outer_scores.csv: written
+4. measures
+G_folds.csv: written
+G_metrics_summary.csv: written
+G_auc_differences.csv: written
+G_predictions.csv: written
+G_summary.json: written
+mamdani: mean AUC 0.8273 (main analysis 0.8285), 347 of 3030 classes changed
+median over 50 training sets: 28 of 216 rules supported, 87 empty; main analysis 26 of 108 supported, 13.5 empty
+frozen settings and 67 frozen files unchanged after the run; stored results unchanged
+manifest.json: written
+no error; no fold skipped; every outer test fold scored once per model

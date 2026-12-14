@@ -1,0 +1,20 @@
+Stage 5.7, analysis F: independent check of the real results (stored files only, MATLAB not started)
+  [PASS] file list and hashes  (26 files)
+  [PASS] inputs are the frozen rule tables and folds and the stored results of steps 5.5 and 5.6
+  [PASS] no p value; no local path in the files
+  [PASS] 303 raw records; every record fires at least one rule
+  [PASS] 600 tables of 108 rules made again from the raw records with another isotonic solver  (largest difference 1.9e-14; labels that differ: 0)
+  [PASS] every stored isotonic solution is proved optimal (order kept, optimality conditions solved by linear programming)  (600 tables, largest violation 3.2e-15, largest residual 1.0e-14)
+  [PASS] MATLAB Mamdani scores against a separate inference  (largest difference 9.9e-14)
+  [PASS] each record tested once per repeat, only in its outer test fold
+  [PASS] Mamdani: m and threshold of 50 blocks chosen again
+  [PASS] anfis: candidate and threshold of 50 blocks chosen again
+  [PASS] logreg: candidate and threshold of 50 blocks chosen again
+  [PASS] 500 ANFIS models, 24240 scores calculated again from the 50 parameters  (largest difference 1.4e-12)
+  [PASS] 50 ANFIS models, 3030 scores calculated again from the 50 parameters  (largest difference 1.4e-12)
+  [PASS] 50 logistic models solve the score equations and give the stored scores  (7.3e-10, 2.2e-16)
+  [PASS] HR% with 220 - age: all values finite and from 40 to 130  (46.4 to 117.5)
+  [PASS] 6 metrics per fold, summaries, AUC differences, selections and changed classes calculated again  (mamdani: mean AUC 0.8234, difference -0.0051, 140 of 3,030 classes, 75 of 303 records; anfis: mean AUC 0.8264, difference +0.0008, 150 of 3,030 classes, 84 of 303 records; logreg: mean AUC 0.8531, difference -0.0002, 20 of 3,030 classes, 18 of 303 records)
+  [PASS] 67 frozen files unchanged
+
+17 of 17 checks passed
