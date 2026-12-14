@@ -1,0 +1,23 @@
+run on the real data approved by the user on 2026-12-14
+protocol unchanged: SHA-256 7bcf92794476c734b055a17c1ce08e82ffc6ce7c9fd5f9ee69672a9633331a3a
+frozen settings and 67 frozen files unchanged before the run
+new final models trained again from the locked settings; identical to the locked ones on the grid
+293 records, the same as in the stored external test; outcome not read yet
+scores.csv: SHA-256 df172ea86d108ee8a2698acb512a7fc52f13250c6430578ed00727352a5ba7b2
+metrics.csv: SHA-256 ccb565cdeb7ad99de64a727b60ef48ead635f3ad42c65e2343521a6c35ccdb2d
+delong.csv: SHA-256 3cbc52c812ed354411d337e725f203e78a27786bbf46139d4035e164a0e29d28
+ranking.csv: SHA-256 94b7703310f2435b336b0a7a30931f57ff584a29dccc6fcc942ed7607cfeb76d
+main, rf: AUC 0.8748 (0.8317 to 0.9180), sensitivity 0.7075, specificity 0.9037, accuracy 0.8328, n 293
+main, svm: AUC 0.8725 (0.8275 to 0.9175), sensitivity 0.6509, specificity 0.9251, accuracy 0.8259, n 293
+main, gb: AUC 0.8830 (0.8417 to 0.9242), sensitivity 0.7453, specificity 0.8128, accuracy 0.7884, n 293
+without_duplicate, rf: AUC 0.8743 (0.8310 to 0.9176), sensitivity 0.7075, specificity 0.9032, accuracy 0.8322, n 292
+without_duplicate, svm: AUC 0.8719 (0.8268 to 0.9171), sensitivity 0.6509, specificity 0.9247, accuracy 0.8253, n 292
+without_duplicate, gb: AUC 0.8824 (0.8410 to 0.9238), sensitivity 0.7453, specificity 0.8118, accuracy 0.7877, n 292
+main, mamdani - rf: difference -0.0169 (-0.0399 to +0.0060), p 0.1481, Holm 0.2962
+main, mamdani - svm: difference -0.0146 (-0.0353 to +0.0061), p 0.1668, Holm 0.2962
+main, mamdani - gb: difference -0.0250 (-0.0449 to -0.0052), p 0.0135, Holm 0.0405
+without_duplicate, mamdani - rf: difference -0.0168 (-0.0397 to +0.0062), p 0.1518, Holm 0.3037
+without_duplicate, mamdani - svm: difference -0.0144 (-0.0351 to +0.0063), p 0.1732, Holm 0.3037
+without_duplicate, mamdani - gb: difference -0.0249 (-0.0448 to -0.0050), p 0.0142, Holm 0.0425
+protocol, frozen settings, 67 frozen files and the stored results of the earlier models unchanged after the run
+manifest.json: SHA-256 9f9f430c0b6de851c2c0ed485c43cb27efc74bcad7d89bb6d2e90c1906041d5b

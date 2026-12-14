@@ -1,0 +1,9 @@
+Stage 7, external: stored results against separate calculations
+  [PASS] external: every file equals its hash; protocol unchanged and committed once
+  [PASS] 293 records, the same lines as in the stored external test
+  [PASS] scores from models trained again with scikit-learn directly and inputs taken from the raw columns  ({'rf': 4.999662905902369e-10, 'svm': 4.974423095660541e-10, 'gb': 4.994546998204896e-10})
+  [PASS] AUC, intervals and measures of both analyses  (292 records without the second of two equal ones)
+  [PASS] DeLong tests from the pairwise differences, Holm by hand
+  [PASS] patients captured, six models
+  [PASS] 67 frozen files unchanged
+7 passed, 0 failed
