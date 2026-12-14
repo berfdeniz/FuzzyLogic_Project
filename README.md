@@ -8,9 +8,19 @@ This is an academic prototype, not a clinically validated diagnostic system.
 
 ## Status
 
-All settings of the evaluation are frozen (Stage 5.4). The inner
-cross-validation (Stage 5.5) and the outer test (Stage 5.6) on the Cleveland data
-are complete.
+All analyses are complete: the nested cross-validation on the Cleveland data (the
+main result), the prespecified sensitivity analyses, and one external test on the
+Hungarian data. The paper is not written yet.
+
+| Mean AUC | Mamdani | ANFIS | Logistic regression |
+|---|---|---|---|
+| Cleveland, 50 outer test folds (SD) | 0.829 (0.053) | 0.826 (0.053) | 0.853 (0.041) |
+| Hungary, 293 records (95% CI) | 0.858 (0.813-0.903) | 0.848 (0.796-0.900) | 0.883 (0.841-0.926) |
+
+No AUC difference was shown statistically on the Cleveland data, which does not
+prove that the models are equivalent. On the Hungarian data, logistic regression
+discriminated better than the Mamdani system (difference 0.025, DeLong p = 0.008;
+three comparisons, no correction planned beforehand).
 
 - The fold plan for the Cleveland data is saved in `data/splits/`: 306 splits.
   These are 10 repeats x 5 outer folds, each with 5 inner folds, plus a
@@ -48,11 +58,19 @@ are complete.
   computed; the whole analysis was repeated, so its outer folds were scored a
   second time, with byte-identical scores
   (`results/stage5_7/package3_stopped_run_record.txt`).
-
-Not done yet:
-
-- the remaining prespecified sensitivity analyses (Stage 5.7, packages 4 and 5);
-- external test on the Hungarian data.
+- Stage 5.7, packages 4 and 5: Mamdani without order constraints (mean AUC
+  difference from the main analysis +0.005), HR% with 220 - age (Mamdani -0.005,
+  ANFIS +0.001, logistic regression 0.000) and four chest pain categories with 216
+  rules (-0.001). The mean AUC hardly changes, but 5-12% of the Mamdani class
+  predictions do. No variant was selected.
+- Final models: trained on all 303 Cleveland records and fixed, with their
+  thresholds, before the external test (`results/final_models/`).
+- External test: 293 Hungarian records, scored once with the fixed models and
+  thresholds (`results/external_hungarian/`). It is a test of transportability, not
+  a clinical validation. The case mix differs, and for 30.4% of the records the
+  strongest rule of the Mamdani system has little support in the Cleveland data.
+- Figures: screenshots of the real final model in the MATLAB Fuzzy Logic Designer
+  and four result figures (`results/figures/`).
 
 All test results in this repository come from synthetic data, with these
 exceptions:
@@ -65,14 +83,15 @@ exceptions:
 - the inner cross-validation of Stage 5.5 and its check (selection only, no outer
   test prediction);
 - the outer test of Stage 5.6 and its check;
-- the analyses of Stage 5.7 and their checks.
+- the analyses of Stage 5.7 and their checks;
+- the final models, the external test and their check.
 
 ## Contents
 
 | Folder | Contents |
 |---|---|
 | `reports/` | `project_status_tr.md`: the working report (methods, results, decisions, plan; in Turkish). `stage5_7_protocol_tr.md`: approved protocol of Stage 5.7. Earlier stage reports were merged into the working report; their full text is in the git history |
-| `pipeline/` | Nested cross-validation infrastructure: data loading, fold plan, membership functions, per-fold rule generation |
+| `pipeline/` | Data loading, fold plan, membership functions, rule generation, nested cross-validation, sensitivity analyses, final models and external test |
 | `validation/` | Validation scripts and their saved outputs (`*_output.txt`) |
 | `analysis/` | Exploratory data analysis from Stages 2–3 and its outputs |
 | `data/raw/` | Original UCI Heart Disease files, unmodified |
@@ -80,6 +99,9 @@ exceptions:
 | `results/stage5_5/` | Inner validation scores, locked selections, diagnostics and hashes of Stage 5.5 |
 | `results/stage5_6/` | Outer test scores, metrics, predictions and hashes of Stage 5.6 |
 | `results/stage5_7/` | Diagnostics and sensitivity analyses of Stage 5.7, one folder per package |
+| `results/final_models/` | The three final models, their thresholds and hashes |
+| `results/external_hungarian/` | External test: scores, metrics, DeLong tests, case mix and hashes |
+| `results/figures/` | Figures for the paper, with their own README |
 | `data/freeze/` | Frozen settings, file hashes and ANFIS starting points of the sensitivity analysis |
 | `data/splits/` | Saved nested cross-validation folds shared by all models, with SHA-256 manifest and per-split fingerprints |
 | `data/rules/` | Fold-wise isotonic rule tables (612 tables = 306 training sets x 2 m candidates), summary, fold log and SHA-256 manifest |

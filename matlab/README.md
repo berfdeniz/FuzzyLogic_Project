@@ -45,7 +45,13 @@ Sonuçlar `matlab/results/checks.csv` dosyasına yazılır. Depodaki `checks_pub
 
 `score_outer.m`, Aşama 5.6'da 50 dış test katını kilitli seçimlerle puanlar ve `pipeline/run_outer.py` tarafından çağrılır (`reports/stage5_6_outer_test_tr.md`).
 
-`score_grid.m`, `score_mamdani.m` ve `score_anfis_starts.m`, Aşama 5.7 analizlerinin skorlarını üretir.
+`score_grid.m`, `score_mamdani.m` ve `score_anfis_starts.m`, Aşama 5.7 analizlerinin skorlarını üretir. `build_mamdani216.m` ve `score_mamdani216.m`, dört göğüs ağrısı kategorili 216 kurallı varyant içindir (G analizi).
+
+`train_final_anfis.m` son ANFIS modelini 303 kayıtla eğitir. `score_final_models.m` sabitlenmiş son modellerle dış testi puanlar ve `pipeline/run_external.py` tarafından çağrılır. Dış test bir kez yapıldı; yeniden çalıştırılmaz.
+
+`make_final_fis.m` gerçek son Mamdani modelini `models/heart_risk_mamdani_final.fis` dosyasına yazar. `app_screenshots.m` bu modelin Fuzzy Logic Designer görüntülerini, `result_figures.m` ise saklanan sonuçlardan dört sonuç şeklini üretir.
+
+**Aynı anda yalnızca bir MATLAB açık olmalı.** İki MATLAB birlikte çalışırken biri açılışta bir kez çöktü.
 
 Diğer `.m` dosyaları yardımcı fonksiyonlardır. `fixtures/` klasörünü `validation/stage5_2_matlab_fixtures_synthetic.py` üretir.
 
