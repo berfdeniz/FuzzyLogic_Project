@@ -1,0 +1,104 @@
+Stage 6: final models and external test with MATLAB, synthetic records only
+  [PASS] 67 frozen files unchanged before the run
+1. DeLong
+  [PASS] AUCs and covariance matrices of 200 data sets with many ties against the definition (all pairs)  (largest difference 3.3e-16)
+  [PASS] equal true AUCs, 3,000 simulations: about 5% p values below 0.05; about 95% of the intervals hold the true AUC  (5.0%, 94.4%)
+  [PASS] order of the two curves: only the sign changes
+  [PASS] identical curves: difference 0, p 1
+  [PASS] one class only or missing scores: refused
+2. final models
+    frozen settings and 67 frozen files unchanged before the run
+    locked choices of the final-model block: {'mamdani': {'candidate': '0.5', 'threshold': 60.232999717}, 'anfis': {'candidate': '10', 'threshold': 61.154819452}, 'logreg': {'candidate': 'none', 'threshold': 50.376195159}}
+    complete: 1 training on 303 records, 10 epochs
+    ANFIS recomputed from its 50 parameters in Python: largest difference 4.4e-14 (0-100, limit 1e-06); .fis file against the model 6.4e-13
+    logistic regression: converged, classes not separated, largest residual of the score equations 4.6e-14
+    mamdani_rules.csv: SHA-256 01d0612c5d1d99a3bc66b3947d24d8e29a636db0482eac1ab05926843273a9be
+    anfis_parameters.csv: SHA-256 7a8689fde6c7e53c747268a635a4c025e53f64290089b219bbb23cf474cfa620
+    heart_risk_anfis_final.fis: SHA-256 7d8a01343944fa7acdb2d4c5b9001667247a04040453de1cc0420f9c287be130
+    logreg_coefficients.csv: SHA-256 bb2f6edbd2ba7e49f52279b6eb7c936710bc8ae99af15d9dda9ddab670968a41
+    thresholds.json: SHA-256 4abd7b6d326cabf692342e7d9e519897d7d6993e3ebfd8ad8ffe997477a66d80
+    frozen settings and 67 frozen files unchanged after the run
+    manifest.json: SHA-256 ad9285927ec0ab0c8823c93da6d064cf2de858eef55783a73ec56dbad31211ea
+  [PASS] every file hashed; no performance in the files
+  [PASS] candidates and thresholds are those of the final-model block of the lock file  ({'anfis': {'candidate': '10', 'threshold': 61.154819452}, 'logreg': {'candidate': 'none', 'threshold': 50.376195159}, 'mamdani': {'candidate': '0.5', 'threshold': 60.232999717}})
+  [PASS] Mamdani rules made again from the 303 records with another isotonic solver
+  [PASS] logistic regression solves the score equations
+  [PASS] second MATLAB training: byte-identical files
+  [PASS] an existing folder is refused
+  [PASS] other records are refused
+3. faulty inputs: MATLAB must stop, name the reason and leave no result file
+  [PASS] training without the outcome  (stopped at: reading the files the input file has other columns)
+  [PASS] training with 11 epochs  (stopped at: reading the files unknown number of epochs)
+  [PASS] training with a missing value  (stopped at: reading the files records rejected)
+  [PASS] outcome handed over for scoring  (stopped at: reading the files the input file must hold the line numbers and the five inputs only)
+  [PASS] 107 rules  (stopped at: reading the files the rule table is not complete or has another order)
+  [PASS] output label 4  (stopped at: Mamdani MATLAB:validators:mustBeMember Invalid argument at position 1. Value 1 2 2 2 4 3 1 1 2 2 3 3 1 1 1 2 2 3 2 3 .)
+  [PASS] missing ANFIS parameter  (stopped at: reading the files the ANFIS parameters are not complete)
+  [PASS] missing input value  (stopped at: reading the files records rejected by input validation)
+  [PASS] a real MATLAB warning (a column name that readtable has to change)  (stopped at: Mamdani score_final_models:warning MATLAB warning: MATLAB:table:ModifiedAndSavedVarnames Column headers from the file )
+4. external test on a synthetic file in the format of the UCI file
+    frozen settings and 67 frozen files unchanged before the run
+    final models unchanged: manifest SHA-256 ad9285927ec0ab0c8823c93da6d064cf2de858eef55783a73ec56dbad31211ea
+    1. records, read without the outcome
+    {'file_records': 294, 'lines_with_missing_input': [91], 'records': 293, 'lines_equal_to_an_earlier_line': [102], 'outside_model_range': {'age': 1, 'hr_pct': 0, 'oldpeak': 0}, 'clipped': 0}
+    2. case mix, before any performance
+    case_mix.csv: SHA-256 be48bdf4f9fb5b453c43766bee894d21d6d9bfd227b9f555724b96c97c1e2c5d
+    3. scores of the final models, once; the outcome has not been read yet
+    complete: 293 records, 2 models, no training
+    MATLAB against Python, largest score difference (0-100): Mamdani 9.9e-14, ANFIS 8.9e-14 (limit 1e-06)
+    scores.csv: SHA-256 723c58bc40a7d0d91c31813ef0b2013737b563c4c38debaed07e219aefbba2bb
+    4. outcome and performance
+    outcome.csv: SHA-256 610f754d967141c0cdd14f04a6f36d7e77fe13e42099003969724fa594f144bc
+    metrics.csv: SHA-256 4e9979031824764ba776ba06a671b7b728101284a2fa1bfb22f8e399c8c7760d
+    delong.csv: SHA-256 03d2e8371d640803ef168ef35ac5216c6a911a4a83ffc5bacfb8a1076156f6bc
+    summary.json: SHA-256 1588c991bbd7a123cdc09e9cb370ab8b9fbcde8949cdeed93d39d661e0cca503
+    main, mamdani: AUC 0.7273 (0.6684 to 0.7863), sensitivity 0.5868, specificity 0.7302, accuracy 0.6485, n 293
+    main, anfis: AUC 0.6861 (0.6240 to 0.7482), sensitivity 0.4970, specificity 0.7937, accuracy 0.6246, n 293
+    main, logreg: AUC 0.7335 (0.6760 to 0.7910), sensitivity 0.6766, specificity 0.6746, accuracy 0.6758, n 293
+    without_duplicate, mamdani: AUC 0.7264 (0.6674 to 0.7855), sensitivity 0.5843, specificity 0.7302, accuracy 0.6473, n 292
+    without_duplicate, anfis: AUC 0.6846 (0.6223 to 0.7469), sensitivity 0.4940, specificity 0.7937, accuracy 0.6233, n 292
+    without_duplicate, logreg: AUC 0.7322 (0.6745 to 0.7899), sensitivity 0.6747, specificity 0.6746, accuracy 0.6747, n 292
+    main, mamdani - anfis: difference +0.0413 (-0.0013 to +0.0838), p 0.0571
+    main, mamdani - logreg: difference -0.0062 (-0.0384 to +0.0261), p 0.7087
+    main, anfis - logreg: difference -0.0474 (-0.0924 to -0.0025), p 0.0387
+    without_duplicate, mamdani - anfis: difference +0.0418 (-0.0008 to +0.0845), p 0.0544
+    without_duplicate, mamdani - logreg: difference -0.0057 (-0.0381 to +0.0266), p 0.7279
+    without_duplicate, anfis - logreg: difference -0.0476 (-0.0927 to -0.0025), p 0.0387
+    frozen settings and 67 frozen files and the final models unchanged after the run; every record scored once per model, none skipped
+    manifest.json: SHA-256 0e5c1ab1613ca32f468b9997b594ef1bf5ac5f7ff8a9b6e90baa4981f1d4081f
+  [PASS] every file hashed  (case_mix.csv, delong.csv, metrics.csv, outcome.csv, scores.csv, summary.json)
+  [PASS] record with missing inputs left out, equal pair found, value outside the range counted and not clipped
+  [PASS] scores of three models against a separate calculation from the raw columns  (mamdani 5.0e-10, anfis 5.0e-10, logreg 5.0e-10)
+  [PASS] rule support counted again, ties included  (148 of 293, 84 with more than one strongest rule)
+  [PASS] metrics, intervals and DeLong tests of both analyses calculated again (293 and 292 records)
+  [PASS] case mix: shares and quartiles
+  [PASS] with the opposite outcome the scores and the case mix stay byte-identical
+  [PASS] the scores are on disk before the outcome is read
+  [PASS] second run: byte-identical files
+5. problems stop the external test
+  [PASS] one score  (RunStopped: MATLAB and Python scores differ: {'mamdani': 9.947598300641403e-14, 'anfis': 0.001000000000001})
+  [PASS] NaN  (RunStopped: MATLAB scores are not complete)
+  [PASS] row missing  (RunStopped: MATLAB scores are not complete)
+  [PASS] warning  (RunStopped: MATLAB printed a warning
+Warning: something
+
+	Trial License -- for use to evaluate programs for possible pur)
+  [PASS] unknown chest pain category: stopped, record not left out silently
+  [PASS] changed model file or another manifest: refused
+  [PASS] an existing folder is refused
+6. guards of the real runs (no real record is opened)
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] run_final_models, no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] run_final_models, no valid approval date ['--approved', 'yes']: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] run_external, no valid approval date []: refused
+real data are blocked: give the date of the user's approval with --approved YYYY-MM-DD
+  [PASS] run_external, no valid approval date ['--approved', 'yes']: refused
+run on the real data approved by the user on 2000-01-01
+  [PASS] external test without final models: stopped, record written without local paths
+real_external exists: this step runs only once
+  [PASS] an existing result folder, also one of a failed run, blocks a second run
+  [PASS] 67 frozen files unchanged
+
+all 45 checks passed
