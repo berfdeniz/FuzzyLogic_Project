@@ -10,8 +10,8 @@ This is an academic prototype, not a clinically validated diagnostic system.
 
 All analyses are complete: the nested cross-validation on the Cleveland data (the
 main result), the prespecified sensitivity analyses, one external test on the
-Hungarian data, and a comparison with three machine learning models. The paper is
-not written yet.
+Hungarian data, and a comparison with three machine learning models. The course
+report is written; it is not part of this repository.
 
 | AUC | Cleveland, mean of 50 outer test folds (SD) | Hungary, 293 records (95% CI) |
 |---|---|---|

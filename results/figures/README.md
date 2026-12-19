@@ -27,6 +27,24 @@ never used. The small dips of the surface are real: the score is not fully monot
 Check M6: the Rule Editor lists all 108 rules; every text and weight equals the stored table (compared by the script),
 and all rules were also looked at in the pictures.
 
+## Figures of the course report (`paper/`)
+
+The same model and the same stored results, drawn or photographed in a size that is readable on an A4 page.
+
+| File | Content | Made by |
+|---|---|---|
+| `fig1_design.png` | Study design | `matlab/paper_figures.m` |
+| `fig3_fis_plot.png` | System plot, screenshot | `matlab/paper_app_screenshots.m` |
+| `fig4a_membership.png` | All membership functions, evaluated from the FIS file | `matlab/paper_figures.m` |
+| `fig4b_mf_editor_hr_pct.png` | Membership Function Editor with the sets of HR%, screenshot | `matlab/paper_app_screenshots.m` |
+| `fig5a_rule_editor.png` | Rule Editor, rules 61 to 76, screenshot | `matlab/paper_app_screenshots.m` |
+| `fig5b_rule_inference.png` | Rule Inference view for [68 1 83 1.8 0], last rules, screenshot | `matlab/paper_app_screenshots.m` |
+| `fig6_surface.png` | Two control surfaces, evaluated from the FIS file | `matlab/paper_figures.m` |
+| `fig8_roc.png` | ROC curves of the six models in the external test, from the stored scores | `matlab/paper_figures.m` |
+
+Empty space at the right of `fig3` and `fig5b` is cut off. Nothing else in the screenshots is edited. Figures 2, 7 and 9 of the
+report are `results_4`, `results_5` and `results_7` below.
+
 ## Results
 
 Drawn by `matlab/result_figures.m` from the stored result files only. The script scores and selects nothing, and it
